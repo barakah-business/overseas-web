@@ -49,11 +49,9 @@ function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
   );
 }
 
-function distForWidth(w: number) {
-  if (w < 640) return 10.9;
-  if (w < 768) return 8.5;
-  if (w < 1024) return 7.45;
-  return 8.3;
+/* viewport-based sizing removed — renderer sized from mount container */
+function defaultCameraDist() {
+  return 8;
 }
 
 interface Arc {
@@ -81,8 +79,9 @@ export function createGlobe(
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   // Neutral route origin (first destination) — no HQ claim is made.
   const origin = points[0];
-  const startDist = distForWidth(container.clientWidth || window.innerWidth);
-  camera.position.copy(latLngToVec3(origin.lat, origin.lng, startDist));
+  const startDist = defaultCameraDist();
+  camera.position.set(0, 0, startDist);
+  camera.lookAt(0, 0, 0);
   camera.lookAt(0, 0, 0);
   scene.add(camera);
 
@@ -169,6 +168,24 @@ export function createGlobe(
     interacting = false;
   });
 
+  // ResizeObserver — re-fit globe when column resizes (lg breakpoint toggles, etc.)
+  const resizeRO = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.target === container) {
+        const w = entry.contentRect.width;
+        const h = entry.contentRect.height;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        markDirty();
+      }
+    }
+  });
+  resizeRO.observe(container);
+
   // ── Markers (DOM, projected each dirty frame) ──────────────────────────
   const layer = document.createElement('div');
   layer.className = 'absolute inset-0 overflow-hidden';
@@ -183,6 +200,8 @@ export function createGlobe(
     btn.type = 'button';
     btn.className = 'ax-globe-marker';
     btn.setAttribute('aria-label', p.label);
+    btn.dataset.id = p.id;
+    btn.setAttribute('aria-label', p.label);
     btn.innerHTML = `<span class="ax-marker-dot"></span><span class="ax-marker-label">${p.label}</span>`;
     btn.addEventListener('click', () => onMarkerClick?.(p.id));
     layer.appendChild(btn);
@@ -191,14 +210,14 @@ export function createGlobe(
   });
 
   const tmpV = new THREE.Vector3();
+  let activeId: string | undefined;
   function updateMarkers() {
     const w = container.clientWidth;
     const h = container.clientHeight;
     if (!w || !h) return;
     points.forEach((p) => {
-      const el = markerEls.get(p.id);
-      const local = markerLocal.get(p.id);
-      if (!el || !local) return;
+      const el = markerEls.get(p.id)!;
+      const local = markerLocal.get(p.id)!;
       tmpV.copy(local).project(camera);
       const behind = tmpV.z > 1;
       const x = (tmpV.x * 0.5 + 0.5) * w;
@@ -212,12 +231,15 @@ export function createGlobe(
         const distToMarker = camera.position.distanceTo(local);
         occluded = Boolean(hit && hit.distance < distToMarker - RADIUS * 0.06);
       }
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.style.opacity = occluded ? '0' : '1';
-      el.style.visibility = occluded ? 'hidden' : 'visible';
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      el.classList.toggle('is-active', p.id === activeId);
+      el.classList.toggle('is-occluded', occluded);
       el.style.pointerEvents = occluded ? 'none' : 'auto';
     });
+  }
+  function setActive(id: string) {
+    activeId = id;
+    markDirty();
   }
 
   // ── Arcs (HQ → market tubes with travelling beads) ─────────────────────
@@ -374,7 +396,7 @@ export function createGlobe(
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     camera.aspect = w / h;
-    const targetDist = distForWidth(w);
+    const targetDist = defaultCameraDist();
     const current = camera.position.length();
     if (Math.abs(current - targetDist) > 0.01) {
       camera.position.setLength(targetDist);
@@ -399,8 +421,7 @@ export function createGlobe(
   const api: GlobeApi = {
     focus,
     setActive(id) {
-      markerEls.forEach((el, key) => el.classList.toggle('is-active', key === id));
-      markDirty();
+      setActive(id);
     },
     drawArc(id) {
       const arc = arcs.get(id);

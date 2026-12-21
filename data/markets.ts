@@ -24,6 +24,19 @@ const img = (id: string) =>
 /** Four advisory markets. Dubai is covered inside the UAE market. */
 export const markets: Market[] = [
   {
+    id: 'united-kingdom',
+    label: 'United Kingdom',
+    slug: 'united-kingdom',
+    cities: ['London', 'Manchester', 'Birmingham', 'Liverpool', 'Leeds', 'Nottingham'],
+    summary:
+      'Regional city markets and London neighbourhoods — leasehold explained, yield context, and solicitor-led conveyancing introductions.',
+    heroImage: img('photo-1513635269975-59663e0ac1ad'),
+    status: 'available',
+    lat: 51.5074,
+    lng: -0.1278,
+    note: 'United Kingdom — London and the major regional city markets.',
+  },
+  {
     id: 'turkiye',
     label: 'Türkiye',
     slug: 'turkiye',
@@ -41,7 +54,6 @@ export const markets: Market[] = [
     label: 'UAE',
     slug: 'uae',
     cities: [
-      'Downtown Dubai',
       'Dubai Marina',
       'Palm Jumeirah',
       'Business Bay',
@@ -64,19 +76,6 @@ export const markets: Market[] = [
     note: 'UAE — Dubai and the wider emirates, from the marina to Abu Dhabi.',
   },
   {
-    id: 'united-kingdom',
-    label: 'United Kingdom',
-    slug: 'united-kingdom',
-    cities: ['London', 'Manchester', 'Birmingham', 'Liverpool', 'Leeds', 'Nottingham'],
-    summary:
-      'Regional city markets and London neighbourhoods — leasehold explained, yield context, and solicitor-led conveyancing introductions.',
-    heroImage: img('photo-1513635269975-59663e0ac1ad'),
-    status: 'available',
-    lat: 51.5074,
-    lng: -0.1278,
-    note: 'United Kingdom — London and the major regional city markets.',
-  },
-  {
     id: 'greece',
     label: 'Greece',
     slug: 'greece',
@@ -84,15 +83,20 @@ export const markets: Market[] = [
     summary:
       'Island and mainland destinations discussed through partner coverage — cities, availability and process confirmed on enquiry.',
     heroImage: img('photo-1613395877344-13d4a8e0d49e'),
-    status: 'available',
+    status: 'coming-soon',
     lat: 37.9838,
     lng: 23.7275,
     note: 'Greece — island and mainland destinations, confirmed on enquiry.',
   },
 ];
 
-/** Globe-tour visiting order (no HQ — neutral route). */
-export const tourMarkets: Market[] = markets;
+/** Globe-tour visiting order (no HQ — neutral route, west → east). */
+export const tourMarkets: Market[] = [
+  markets[0], // United Kingdom
+  markets[1], // Türkiye
+  markets[2], // UAE
+  markets[3], // Greece
+];
 
 export const availableMarkets = markets.filter((m) => m.status === 'available');
 export const marketById = (id: string) => markets.find((m) => m.id === id);
