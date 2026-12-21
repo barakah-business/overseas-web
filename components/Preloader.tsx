@@ -6,15 +6,15 @@ import { LogoMark } from './Logo';
 import { waapi, wait } from '@/lib/motion';
 import { markPreloaderDone, prefersReducedMotion } from '@/lib/utils';
 
-// Versioned per brand/reskin so a timestamp saved by an earlier build on the
-// same origin doesn't suppress this preloader's first run.
-const STORAGE_KEY = 'opbc-preloader-at-v1';
-const DAY_MS = 24 * 60 * 60 * 1000;
+// Once per browser session (sessionStorage), per the reskin brief's
+// "sessionStorage logic" — a new tab/session replays it, reloads don't.
+// Versioned key so timestamps from earlier builds don't suppress it.
+const STORAGE_KEY = 'opbc-preloader-session-v1';
 const WIPE_EASE = 'cubic-bezier(.65,0,.35,1)';
 
 /**
- * Preloader (once per 24h — localStorage timestamp, versioned key for
- * this brand; `?preloader=1` forces a replay, `no-preloader` class /
+ * Preloader (once per browser session — sessionStorage, versioned key
+ * for this brand; `?preloader=1` forces a replay, `no-preloader` class /
  * config flag disables it; <noscript> hides it in layout).
  * Two night panels + film grain; frame strokes in, shimmer meta fades,
  * the greyscale mark sits while the counter runs, then colour blooms
@@ -50,7 +50,7 @@ export default function Preloader() {
       if (cancelled) return;
       unlock();
       try {
-        localStorage.setItem(STORAGE_KEY, String(Date.now()));
+        sessionStorage.setItem(STORAGE_KEY, '1');
       } catch {
         /* private mode — preloader simply replays next visit */
       }
@@ -65,8 +65,7 @@ export default function Preloader() {
 
     const seenRecently = () => {
       try {
-        const at = Number(localStorage.getItem(STORAGE_KEY) ?? 0);
-        return at > 0 && Date.now() - at < DAY_MS;
+        return sessionStorage.getItem(STORAGE_KEY) === '1';
       } catch {
         return false;
       }

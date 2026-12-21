@@ -150,10 +150,12 @@ export default function SpaceGlobeTour() {
       {/* Left haze so copy stays legible over the globe limb */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#02040c]/85 via-[#02040c]/35 to-transparent" aria-hidden="true" />
 
-      <div className="ax-container relative z-10 flex h-full flex-col">
+      {/* pointer-events-none on the overlay shell so drags reach the canvas;
+          interactive children re-enable them below */}
+      <div className="ax-container pointer-events-none relative z-10 flex h-full flex-col">
         <div className="grid flex-1 items-center gap-6 pb-4 pt-24 lg:grid-cols-12 lg:pt-16">
           {/* Overlay copy */}
-          <div className="relative lg:col-span-5">
+          <div className="pointer-events-auto relative lg:col-span-5">
             <span className="ax-vertical-label absolute -start-2 top-0 hidden text-[10px] font-semibold uppercase text-white/45 xl:block" aria-hidden="true">
               {siteConfig.brand.fullName} — our destinations
             </span>
@@ -252,8 +254,8 @@ export default function SpaceGlobeTour() {
       <div ref={mountRef} data-globe className="ax-globe-wrap" aria-label="Interactive globe of advisory destinations" role="img" />
 
       {/* Destination strip (neutral — replaces the old distance timeline) */}
-      <div className="ax-container relative z-10 pb-10">
-        <div className="relative">
+      <div className="ax-container pointer-events-none relative z-10 pb-10">
+        <div className="pointer-events-auto relative">
           <div className="absolute inset-x-0 top-[5px] h-px bg-white/15" aria-hidden="true" />
           <div
             className="absolute top-[5px] h-px bg-gradient-to-r from-brand-blue to-brand-teal transition-all duration-1000 ease-reveal"
