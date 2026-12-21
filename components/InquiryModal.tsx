@@ -278,7 +278,7 @@ export default function InquiryModal() {
                     >
                       {markets.map((m) => (
                         <option key={m.id} value={m.label}>
-                          {m.status === 'coming-soon' ? `${m.label} (coming soon)` : m.label}
+                          {m.label}
                         </option>
                       ))}
                     </select>

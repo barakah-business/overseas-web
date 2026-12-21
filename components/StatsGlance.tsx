@@ -35,8 +35,8 @@ export default function StatsGlance() {
           </h2>
           <p data-reveal className="mx-auto mt-6 max-w-xl leading-relaxed text-ink-2">
             Overseas Property &amp; Business Consultants is an advisory and facilitation business. Rather than
-            headline numbers, here is the standard every enquiry is handled to — across Türkiye, Dubai, the
-            wider UAE and the United Kingdom, with Greece coming soon.
+            headline numbers, here is the standard every enquiry is handled to — across Türkiye, the
+            UAE and the United Kingdom, and Greece.
           </p>
         </div>
 

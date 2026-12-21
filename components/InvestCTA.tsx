@@ -51,7 +51,7 @@ export default function InvestCTA() {
             </h2>
             <p data-reveal className="mt-6 max-w-xl leading-relaxed text-white/72">
               Practical guides and a dedicated advisor — so payment plans, fees and timelines are confirmed
-              with the relevant parties before you commit, in Türkiye, Dubai, the wider UAE and the UK.
+              with the relevant parties before you commit, in Türkiye, the UAE and the UK.
             </p>
             <div data-reveal className="mt-9 flex flex-wrap gap-3">
               <button onClick={openInquiry} className="ax-btn ax-btn-brand">

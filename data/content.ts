@@ -17,7 +17,7 @@ export const servicePrinciples = [
   },
   {
     title: 'Partner coverage by market',
-    text: 'Coverage in Türkiye, Dubai, the wider UAE and the United Kingdom, with local representatives who check details in-market. Greece is coming soon.',
+    text: 'Coverage across Türkiye, the UAE, the United Kingdom and Greece, with local representatives who check details in-market.',
   },
   {
     title: 'Clear next steps, in writing',
@@ -88,7 +88,7 @@ export const insightGuides: InsightGuide[] = [
   {
     id: 'guide-dubai-areas',
     title: 'Dubai areas compared: established vs new districts',
-    market: 'Dubai',
+    market: 'UAE',
     excerpt: 'Marina, Downtown, Creek Harbour and beyond — who each area suits, and what to confirm before reserving.',
     image: img('photo-1512453979798-5ea266f8880c'),
     date: null,
@@ -112,16 +112,16 @@ export const insightGuides: InsightGuide[] = [
   {
     id: 'guide-offplan-checks',
     title: 'Off-plan, explained: payments, escrow and timelines',
-    market: 'Türkiye · Dubai · UAE',
+    market: 'Türkiye · UAE',
     excerpt: 'How stage payments typically work, what escrow protects, and which dates are promises vs estimates.',
     image: img('photo-1545324418-cc1a3fa10c00'),
     date: null,
   },
   {
     id: 'guide-greece-register',
-    title: 'Greece coverage: register interest',
-    market: 'Greece — coming soon',
-    excerpt: 'Our Greece advisory coverage is being established. Register interest and we will share details when cities are cleared for publication.',
+    title: 'Greece: island and mainland destinations',
+    market: 'Greece',
+    excerpt: 'Island and mainland destinations discussed through partner coverage — cities and availability confirmed on enquiry.',
     image: img('photo-1613395877344-13d4a8e0d49e'),
     date: null,
   },

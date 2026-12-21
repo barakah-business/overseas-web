@@ -15,7 +15,7 @@ export const siteConfig = {
     heroEyebrow: 'International Property & Business Advisory',
     heroTitle: 'Your Gateway to Global Property Investment',
     heroBody:
-      'Buying across borders raises legal, tax and market questions in every jurisdiction. We help international buyers and investors explore opportunities in Türkiye, Dubai and the wider UAE, and the United Kingdom — with clear next steps, local guidance through partner coverage, and every detail confirmed before you commit.',
+      'Buying across borders raises legal, tax and market questions in every jurisdiction. We help international buyers and investors explore opportunities in Türkiye, the UAE and the United Kingdom — with clear next steps, local guidance through partner coverage, and every detail confirmed before you commit.',
     marketsLine: 'Türkiye · UAE · United Kingdom · Greece',
     utilityBarText:
       'International Property & Business Advisory | Türkiye · UAE · United Kingdom · Greece',
@@ -54,17 +54,21 @@ export const siteConfig = {
 
   media: {
     heroPoster:
-      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2400&auto=format&fit=crop',
-    // Royalty-free placeholder film; replace with licensed hero film in production.
+      'https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=2400&auto=format&fit=crop',
+    // Hero film: Pexels "Aerial View of Coastal Mediterranean Village Homes"
+    // (royalty-free). Alternates supplied by client, ready to swap in:
+    //  - Lagos, Portugal:  https://videos.pexels.com/video-files/27535861/12162205_1920_1080_30fps.mp4
+    //  - Riviera estates:  https://videos.pexels.com/video-files/15413622/15413622-hd_1920_1080_30fps.mp4
+    //  - Foggy aerial city (Pixabay): https://cdn.pixabay.com/video/2019/05/21/23857-337674800_large.mp4
     heroVideoMp4:
-      'https://cdn.pixabay.com/video/2022/02/01/106340-672600365_large.mp4',
+      'https://videos.pexels.com/video-files/39638881/16898513_1920_1080_60fps.mp4',
     heroVideoWebm: '',
   },
 
   seo: {
     title: 'Overseas Property Investment | Türkiye and the UAE & UK',
     description:
-      'Explore property opportunities in Türkiye, Dubai and the wider UAE, and the United Kingdom with Overseas Property & Business Consultants. Greece coming soon. All prices and availability subject to confirmation.',
+      'Explore property opportunities in Türkiye, the UAE and the United Kingdom with Overseas Property & Business Consultants. All prices and availability subject to confirmation.',
     url: 'https://overseasproperty.example',
   },
 

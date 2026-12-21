@@ -19,8 +19,6 @@ export interface GlobePoint {
   lat: number;
   lng: number;
   hub?: boolean;
-  /** Greyed "coming soon" marker (Greece). */
-  disabled?: boolean;
 }
 
 export interface GlobeApi {
@@ -183,9 +181,9 @@ export function createGlobe(
   points.forEach((p) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `ax-globe-marker${p.disabled ? ' is-soon' : ''}`;
-    btn.setAttribute('aria-label', p.disabled ? `${p.label} — coming soon` : p.label);
-    btn.innerHTML = `<span class="ax-marker-dot"></span><span class="ax-marker-label">${p.label}${p.disabled ? ' · Coming soon' : ''}</span>`;
+    btn.className = 'ax-globe-marker';
+    btn.setAttribute('aria-label', p.label);
+    btn.innerHTML = `<span class="ax-marker-dot"></span><span class="ax-marker-label">${p.label}</span>`;
     btn.addEventListener('click', () => onMarkerClick?.(p.id));
     layer.appendChild(btn);
     markerEls.set(p.id, btn);

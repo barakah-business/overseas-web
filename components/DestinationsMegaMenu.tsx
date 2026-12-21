@@ -9,8 +9,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * Destinations mega-menu (layout/interaction unchanged from the previous
- * build). Left: "Explore Markets" rows (Greece = Coming soon badge, no
- * counts) + stage chips. Right: stacked panels — Featured properties by
+ * build). Left: "Explore Markets" rows (no counts) + stage chips. Right: stacked panels — Featured properties by
  * default, crossfading per market on hover/focus.
  */
 export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
@@ -25,7 +24,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
     window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: id }));
   };
 
-  const renderPanel = (id: string, title: string, subtitle: string, comingSoon = false) => {
+  const renderPanel = (id: string, title: string, subtitle: string) => {
     const cards = cardsFor(id);
     const market = id !== 'featured' ? marketById(id) : undefined;
     const isActive = active === id;
@@ -36,40 +35,23 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
             <h3 className="font-display text-[28px] font-light leading-none text-ink">{title}</h3>
             <p className="mt-1.5 max-w-md text-sm text-ink-2">{subtitle}</p>
           </div>
-          {!comingSoon && (
-            <a
+          <a
               href="#properties"
               onClick={onNavigate}
               tabIndex={isActive ? 0 : -1}
               className="group inline-flex shrink-0 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep"
             >
-              View all properties
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
-            </a>
-          )}
+            View all properties
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
+          </a>
         </div>
 
-        {comingSoon ? (
-          <div className="ax-mega-card rounded-[14px] border border-dashed border-[var(--line)] bg-paper-2 p-6" style={{ '--i': 0 } as React.CSSProperties}>
-            <span className="ax-coming-badge">Coming soon</span>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-2">
-              Greece coverage is being established. No Greek cities or listings are published yet —
-              speak to an advisor to register interest.
+        <>
+          {cards.length === 0 && (
+            <p className="ax-mega-card mb-4 text-sm leading-relaxed text-ink-2" style={{ '--i': 0 } as React.CSSProperties}>
+              Opportunities in {title} are confirmed on enquiry — speak to an advisor for current coverage.
             </p>
-            <button
-              onClick={() =>
-                window.dispatchEvent(
-                  new CustomEvent('ax:open-inquiry', { detail: { subject: 'Sales', projectName: 'Greece — register interest' } }),
-                )
-              }
-              tabIndex={isActive ? 0 : -1}
-              className="ax-btn ax-btn-teal mt-6 !h-11"
-            >
-              Register interest
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-          </div>
-        ) : (
+          )}
           <div className="grid grid-cols-4 gap-4">
             {cards.map((p, i) => (
               <a
@@ -121,7 +103,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
               </span>
             </button>
           </div>
-        )}
+          </>
       </div>
     );
   };
@@ -145,14 +127,10 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
                   <span>
                     <span className="block font-display text-[24px] font-light leading-tight">{m.label}</span>
                     <span className="mt-0.5 block max-w-[240px] truncate text-xs text-ink-2">
-                      {m.status === 'coming-soon' ? 'Coming soon' : m.cities.join(' · ')}
+                      {m.cities.length ? m.cities.join(' · ') : 'Cities confirmed on enquiry'}
                     </span>
                   </span>
-                  {m.status === 'coming-soon' ? (
-                    <span className="ax-coming-badge">Coming soon</span>
-                  ) : (
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-brand-teal" />
-                  )}
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-brand-teal" />
                 </button>
               </li>
             ))}
@@ -191,7 +169,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
         {/* Right: stacked panels */}
         <div className="relative col-span-7">
           {renderPanel('featured', 'Featured properties', 'Selected for your consideration — details subject to confirmation.')}
-          {markets.map((m) => renderPanel(m.id, m.label, m.summary, m.status === 'coming-soon'))}
+          {markets.map((m) => renderPanel(m.id, m.label, m.summary))}
         </div>
       </div>
     </div>

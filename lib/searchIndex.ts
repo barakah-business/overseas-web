@@ -13,7 +13,7 @@ export interface SearchEntry {
 
 const PAGES: Array<Omit<SearchEntry, 'id'>> = [
   { kind: 'Page', title: 'Featured Property Opportunities', subtitle: 'Selected for your consideration', href: '#properties' },
-  { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · Dubai · UAE · United Kingdom · Greece (coming soon)', href: '#destinations' },
+  { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · UAE · United Kingdom · Greece', href: '#destinations' },
   { kind: 'Page', title: 'About Us', subtitle: 'International Property & Business Advisory', href: '#about' },
   { kind: 'Page', title: 'Our Expertise', subtitle: 'How we help buyers across borders', href: '#expertise' },
   { kind: 'Page', title: 'Partnerships', subtitle: 'Become a Partner', href: '#partnerships' },
@@ -24,7 +24,7 @@ const PAGES: Array<Omit<SearchEntry, 'id'>> = [
 /**
  * Search index generated from the same typed data that renders the
  * mega-menu, globe markers and property cards — one source of truth.
- * Greece appears as a market with a "Coming soon" label and no cities.
+ * Greece has no published cities yet, so its subtitle says so plainly.
  */
 export const searchIndex: SearchEntry[] = [
   ...properties.map<SearchEntry>((p) => ({
@@ -38,11 +38,8 @@ export const searchIndex: SearchEntry[] = [
   ...markets.map<SearchEntry>((m) => ({
     id: `market-${m.id}`,
     kind: 'Market',
-    title: m.status === 'available' ? m.label : `${m.label} — Coming soon`,
-    subtitle:
-      m.status === 'available'
-        ? m.cities.join(' · ')
-        : 'Coming soon — register interest with an advisor',
+    title: m.label,
+    subtitle: m.cities.length ? m.cities.join(' · ') : 'Explore opportunities in Greece — confirmed on enquiry',
     href: '#destinations',
     image: m.heroImage,
   })),

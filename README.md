@@ -36,7 +36,7 @@ web/
 │   └── api/forms/inquiry/  # stub POST endpoint (honeypot + reCAPTCHA slot)
 ├── styles/components.css   # ax- CSS incl. the logo swoosh/bloom hover system
 ├── data/
-│   ├── markets.ts          # Türkiye · Dubai · UAE · United Kingdom · Greece (coming-soon)
+│   ├── markets.ts          # Türkiye · UAE (incl. Dubai) · United Kingdom · Greece
 │   ├── properties.ts       # typed placeholder opportunities + six H07 categories
 │   └── content.ts          # service principles, H08 disciplines, H09 journey, H10 guides
 ├── lib/                    # motion (WAAPI + spring), search index (generated), utils
@@ -77,7 +77,7 @@ The preloader runs the same swoosh-draw + bloom while its counter runs.
   footer and under property listings).
 - No verified statistics, offices, phone/email, socials, partner names or testimonials
   exist yet, so none are rendered. The stats slot shows four service principles instead
-  of numbers; Greece shows “Coming soon” with no cities or inventory anywhere.
+  of numbers; Greece has no published cities yet, so its rows read “confirmed on enquiry”.
 - Property records are typed placeholders (`isPlaceholder`, `sourceStatus`,
   `lastVerifiedAt`, `priceOnRequest`) — prices are never invented; cards read
   “Price on request · Verification pending · Subject to confirmation” until the CMS

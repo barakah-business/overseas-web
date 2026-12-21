@@ -105,14 +105,7 @@ export default function Footer() {
           <nav className="lg:col-span-3" aria-label="Markets">
             <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-[#7FD1AE]">Markets</h3>
             <ul className="mt-5 space-y-3">
-              {markets.map((m) =>
-                m.status === 'coming-soon' ? (
-                  <li key={m.id} className="flex items-center gap-2.5 text-sm text-paper/55">
-                    <span className="inline-block h-px w-4 bg-brand-teal" aria-hidden="true" />
-                    {m.label}
-                    <span className="ax-coming-badge !border-paper/30 !bg-transparent !text-[#7FD1AE]">Coming soon</span>
-                  </li>
-                ) : (
+              {markets.map((m) => (
                   <li key={m.id}>
                     <a
                       href="#properties"
@@ -122,8 +115,7 @@ export default function Footer() {
                       <AccentLine /> <span className="link-line">{m.label}</span>
                     </a>
                   </li>
-                ),
-              )}
+              ))}
             </ul>
           </nav>
 

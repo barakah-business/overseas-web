@@ -88,11 +88,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
                             className="inline-flex flex-wrap items-center gap-2 text-ink-2 hover:text-brand-blue-deep"
                           >
                             <span className="link-line font-medium text-ink">{m.label}</span>
-                            {m.status === 'coming-soon' ? (
-                              <span className="ax-coming-badge">Coming soon</span>
-                            ) : (
-                              <span className="text-xs">{m.cities.join(' · ')}</span>
-                            )}
+                            <span className="text-xs">{m.cities.length ? m.cities.join(' · ') : 'Cities confirmed on enquiry'}</span>
                           </a>
                         </li>
                       ))}

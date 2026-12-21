@@ -13,7 +13,7 @@ import { pad, prefersReducedMotion, cn } from '@/lib/utils';
  * three.js globe (dynamically imported, only on this mount) with DOM
  * markers + route arcs from the first destination (no HQ claim);
  * auto-tour every 7s, hover pauses, destination-strip/marker clicks jump.
- * First stop auto-starts at 30% visibility. Greece is greyed "coming soon".
+ * First stop auto-starts at 30% visibility.
  */
 export default function SpaceGlobeTour() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -57,7 +57,6 @@ export default function SpaceGlobeTour() {
             label: m.label,
             lat: m.lat,
             lng: m.lng,
-            disabled: m.status === 'coming-soon',
           })),
           (id) => select(id, true),
         );
@@ -131,11 +130,10 @@ export default function SpaceGlobeTour() {
     return () => clearTimeout(id);
   }, [touring, paused, index, dwell, goTo, reduced]);
 
-  const comingSoon = market.status === 'coming-soon';
   const facts = [
-    { label: 'Cities advised on', value: comingSoon ? '—' : String(market.cities.length) },
-    { label: 'Coverage', value: comingSoon ? 'Soon' : 'Partner' },
-    { label: 'Status', value: comingSoon ? 'Coming soon' : 'Published' },
+    { label: 'Cities advised on', value: market.cities.length ? String(market.cities.length) : 'On enquiry' },
+    { label: 'Coverage', value: 'Partner' },
+    { label: 'Status', value: 'Published' },
   ];
 
   return (
@@ -170,19 +168,15 @@ export default function SpaceGlobeTour() {
               <article className="mt-5 overflow-hidden rounded-[18px] border border-white/14 bg-white/[0.06] backdrop-blur-md" data-cursor="View">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <div key={market.id} className="ax-globe-img-in absolute inset-0">
-                    <Image src={market.heroImage} alt={market.label} fill sizes="400px" className={cn('object-cover', comingSoon && 'opacity-70 grayscale-[35%]')} />
+                    <Image src={market.heroImage} alt={market.label} fill sizes="400px" className="object-cover" />
                   </div>
-                  {comingSoon ? (
-                    <span className="ax-coming-badge absolute start-3 top-3 !bg-paper/92">Coming soon</span>
-                  ) : (
-                    <span className="absolute start-3 top-3 rounded-full bg-brand-teal px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
-                      Advisory coverage
-                    </span>
-                  )}
+                  <span className="absolute start-3 top-3 rounded-full bg-brand-teal px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                    Advisory coverage
+                  </span>
                 </div>
                 <div className="p-5">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7FD1AE]">
-                    {comingSoon ? 'Coming soon' : market.cities.join(' · ')}
+                    {market.cities.length ? market.cities.join(' · ') : 'Cities confirmed on enquiry'}
                   </p>
                   <h3 className="mt-1.5 font-display text-[34px] font-light leading-none">{market.label}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/65">{market.summary}</p>
@@ -194,21 +188,6 @@ export default function SpaceGlobeTour() {
                       </div>
                     ))}
                   </dl>
-                  {comingSoon ? (
-                    <button
-                      onClick={() =>
-                        window.dispatchEvent(
-                          new CustomEvent('ax:open-inquiry', { detail: { subject: 'Sales', projectName: 'Greece — register interest' } }),
-                        )
-                      }
-                      className="group mt-4 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7FD1AE]"
-                    >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-green/60 transition-all group-hover:bg-brand-teal group-hover:text-white">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                      Register interest
-                    </button>
-                  ) : (
                     <a
                       href="#properties"
                       onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: market.id }))}
@@ -219,7 +198,6 @@ export default function SpaceGlobeTour() {
                       </span>
                       Explore {market.label} opportunities
                     </a>
-                  )}
                 </div>
               </article>
 
@@ -288,13 +266,11 @@ export default function SpaceGlobeTour() {
                 <button
                   onClick={() => goTo(i, true)}
                   aria-current={i === index}
-                  aria-label={m.status === 'coming-soon' ? `${m.label} — coming soon` : m.label}
+                  aria-label={m.label}
                   className={cn(
                     'h-[11px] w-[11px] rounded-full border-2 transition-all duration-500',
                     i <= index
-                      ? m.status === 'coming-soon'
-                        ? 'border-dashed border-white/40 bg-white/25'
-                        : 'border-brand-green bg-brand-teal'
+                      ? 'border-brand-green bg-brand-teal'
                       : 'border-white/50 bg-transparent hover:border-brand-green',
                     i === index && 'scale-150 shadow-[0_0_14px_rgba(14,155,120,.8)]',
                   )}
@@ -303,14 +279,14 @@ export default function SpaceGlobeTour() {
                   {m.label}
                 </span>
                 <span className="text-[11px] tabular-nums text-white/40">
-                  {m.status === 'coming-soon' ? 'Coming soon' : `${m.cities.length} cities`}
+                  {m.cities.length ? `${m.cities.length} cities` : 'On enquiry'}
                 </span>
               </li>
             ))}
           </ol>
         </div>
         <p className="mt-5 pe-16 text-center text-xs uppercase tracking-[0.16em] text-white/40 lg:pe-0">
-          Türkiye · Dubai · UAE · United Kingdom · Greece (coming soon) — drag the globe to look around
+          Türkiye · UAE · United Kingdom · Greece — drag the globe to look around
         </p>
       </div>
     </section>

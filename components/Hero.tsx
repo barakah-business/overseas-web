@@ -227,13 +227,7 @@ export default function Hero() {
         <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3">
           <nav aria-label="Markets" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Markets</span>
-            {markets.map((m) =>
-              m.status === 'coming-soon' ? (
-                <span key={m.id} className="inline-flex items-center gap-2 text-[13px] font-medium text-white/55" aria-label={`${m.label} — coming soon`}>
-                  {m.label}
-                  <span className="ax-coming-badge !border-white/35 !bg-transparent !text-[#7FD1AE]">Coming soon</span>
-                </span>
-              ) : (
+            {markets.map((m) => (
                 <a
                   key={m.id}
                   href="#properties"
@@ -242,8 +236,7 @@ export default function Hero() {
                 >
                   <span className="link-line">{m.label}</span>
                 </a>
-              ),
-            )}
+            ))}
           </nav>
           <div className="flex items-center gap-5">
             <span className="hidden items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55 sm:inline-flex" aria-hidden="true">
