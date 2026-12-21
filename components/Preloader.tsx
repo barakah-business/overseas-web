@@ -6,13 +6,16 @@ import { LogoMark, LogoSwooshStroke } from './Logo';
 import { waapi, wait } from '@/lib/motion';
 import { markPreloaderDone, prefersReducedMotion } from '@/lib/utils';
 
-const STORAGE_KEY = 'ax-preloader-at';
+// Versioned per brand/reskin so a timestamp saved by an earlier build on the
+// same origin doesn't suppress this preloader's first run.
+const STORAGE_KEY = 'opbc-preloader-at-v1';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WIPE_EASE = 'cubic-bezier(.65,0,.35,1)';
 
 /**
- * Preloader (once per 24h — localStorage timestamp; `no-preloader`
- * class / config flag disables it; <noscript> hides it in layout).
+ * Preloader (once per 24h — localStorage timestamp, versioned key for
+ * this brand; `?preloader=1` forces a replay, `no-preloader` class /
+ * config flag disables it; <noscript> hides it in layout).
  * Two night panels + film grain; frame strokes in, shimmer meta fades,
  * the swoosh draws itself and colour blooms from the oval while the
  * counter runs, then the mark flies to the header logo and panels split.
@@ -26,6 +29,7 @@ export default function Preloader() {
   const counterRef = useRef<HTMLSpanElement>(null);
   const logoWrapRef = useRef<HTMLDivElement>(null);
   const colourRef = useRef<HTMLDivElement>(null);
+  const swooshRef = useRef<HTMLDivElement>(null);
   const shineRef = useRef<HTMLDivElement>(null);
   const taglineRef = useRef<HTMLSpanElement>(null);
   const [done, setDone] = useState(false);
@@ -68,10 +72,12 @@ export default function Preloader() {
       }
     };
 
+    const params = new URLSearchParams(window.location.search);
+    const forceReplay = params.get('preloader') === '1' || params.has('preloader') && params.get('preloader') !== '0';
     if (
       !siteConfig.features.preloader ||
       document.documentElement.classList.contains('no-preloader') ||
-      seenRecently()
+      (!forceReplay && seenRecently())
     ) {
       skip();
       return;
@@ -144,6 +150,10 @@ export default function Preloader() {
           }
           if (colourRef.current) {
             colourRef.current.style.clipPath = `circle(${(eased * 130).toFixed(1)}% at 22% 48%)`;
+          }
+          if (swooshRef.current) {
+            // Trace lines fade away as the colour bloom takes over.
+            swooshRef.current.style.opacity = String(1 - eased * 0.88);
           }
           if (t < 1) requestAnimationFrame(tick);
           else resolve();
@@ -290,7 +300,9 @@ export default function Preloader() {
           <div className="ax-pre-logo-base" aria-hidden="true">
             <LogoMark className="h-full w-full" />
           </div>
-          <LogoSwooshStroke className="ax-pre-swoosh absolute inset-0 h-full w-full" />
+          <div ref={swooshRef} className="absolute inset-0" aria-hidden="true">
+            <LogoSwooshStroke className="ax-pre-swoosh absolute inset-0 h-full w-full" />
+          </div>
           <div ref={colourRef} className="ax-pre-logo-top" role="img" aria-label={brand.fullName}>
             <LogoMark className="h-full w-full" />
           </div>

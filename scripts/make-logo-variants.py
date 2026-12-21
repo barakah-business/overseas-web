@@ -3,8 +3,8 @@
 Keys out the opaque off-white background, trims, and writes:
   public/logo-dark.png        colour lockup (paper surfaces)   1200px wide
   public/logo-light.png       pale recolour (night surfaces)   1200px wide
-  public/logo-mark.png        swoosh-O crop, colour            460px wide
-  public/logo-mark-light.png  swoosh-O crop, pale              460px wide
+  public/logo-mark.png        swoosh-O crop, colour            600px wide
+  public/logo-mark-light.png  swoosh-O crop, pale              600px wide
   public/favicon.png          favicon tile (mark on paper)     512px
 
 Usage:  pip install pillow numpy  (or --target a local dir)
@@ -59,6 +59,50 @@ def to_light(rgba: np.ndarray) -> np.ndarray:
     return out
 
 
+def swoosh_only(arr: np.ndarray) -> np.ndarray:
+    """Keep only connected components in the swoosh zone (centroid x < 33% of
+    width, y < 62% of height) — separates the O from the following 'v', which
+    overlaps it in x-projection and defeats a rectangular crop."""
+    from collections import deque
+
+    mask = arr[..., 3] > 40
+    h, w = mask.shape
+    labels = np.zeros((h, w), dtype=np.int32)
+    current = 0
+    for sy in range(h):
+        row = mask[sy]
+        for sx in range(w):
+            if not row[sx] or labels[sy, sx]:
+                continue
+            current += 1
+            queue = deque([(sy, sx)])
+            labels[sy, sx] = current
+            while queue:
+                y, x = queue.popleft()
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = y + dy, x + dx
+                    if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not labels[ny, nx]:
+                        labels[ny, nx] = current
+                        queue.append((ny, nx))
+    keep = np.zeros(h * w, dtype=bool)
+    for cid in range(1, current + 1):
+        ys, xs = np.where(labels == cid)
+        if len(xs) < 80:  # ignore dust
+            continue
+        if xs.mean() < w * 0.33 and ys.mean() < h * 0.62:
+            keep[cid] = True
+    keep_mask = keep[labels]
+    # Dilate by 1px so anti-aliased fringe pixels survive.
+    dil = keep_mask.copy()
+    dil[1:, :] |= keep_mask[:-1, :]
+    dil[:-1, :] |= keep_mask[1:, :]
+    dil[:, 1:] |= keep_mask[:, :-1]
+    dil[:, :-1] |= keep_mask[:, 1:]
+    out = arr.copy()
+    out[..., 3] = np.where(dil, out[..., 3], 0)
+    return out
+
+
 def save(arr: np.ndarray, path: Path, max_w: int):
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
     if im.width > max_w:
@@ -73,11 +117,24 @@ def main():
     save(dark, ROOT / 'public' / 'logo-dark.png', 1200)
     save(light, ROOT / 'public' / 'logo-light.png', 1200)
 
-    h, w = dark.shape[:2]
-    mark_dark = trim(dark[: int(h * 0.68), : int(w * 0.335)])
-    mark_light = trim(light[: int(h * 0.68), : int(w * 0.335)])
-    save(mark_dark, ROOT / 'public' / 'logo-mark.png', 460)
-    save(mark_light, ROOT / 'public' / 'logo-mark-light.png', 460)
+    def clip_v_zone(arr: np.ndarray) -> np.ndarray:
+        # The 'v' touches the swoosh (one connected component) and overlaps it
+        # in x-projection. The v stem is blue while the swoosh band it crosses
+        # is teal, so mask only blue-dominant pixels in the v zone
+        # (x > 29% of width, y > 32% of height) — teal stays intact.
+        out = arr.copy()
+        h, w = out.shape[:2]
+        r, g, b = out[..., 0].astype(int), out[..., 1].astype(int), out[..., 2].astype(int)
+        blue = (b > r + 30) & (b > g + 10)
+        zone = np.zeros((h, w), dtype=bool)
+        zone[int(h * 0.32) :, int(w * 0.29) :] = True
+        out[..., 3] = np.where(zone & blue, 0, out[..., 3])
+        return out
+
+    mark_dark = trim(clip_v_zone(swoosh_only(dark)))
+    mark_light = trim(clip_v_zone(swoosh_only(light)))
+    save(mark_dark, ROOT / 'public' / 'logo-mark.png', 600)
+    save(mark_light, ROOT / 'public' / 'logo-mark-light.png', 600)
 
     mark_im = Image.fromarray(np.clip(mark_dark, 0, 255).astype(np.uint8), 'RGBA')
     tile = Image.new('RGBA', (512, 512), (247, 245, 240, 255))

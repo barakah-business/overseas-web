@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
  * Never triggered by scroll or header state.
  */
 const LOCKUP = { width: 1200, height: 405 };
-const MARK = { width: 460, height: 298 };
+const MARK = { width: 435, height: 298 };
 
 /** Swoosh stroke paths (blue upper arc, teal lower arcs) — draw on hover/preloader. */
 export function LogoSwooshStroke({
@@ -31,31 +31,31 @@ export function LogoSwooshStroke({
   const blue = variant === 'light' ? '#7FC3EF' : '#0B6FB8';
   const teal = variant === 'light' ? '#2BAE85' : '#0E9B78';
   return (
-    <svg viewBox="0 0 140 84" className={className} aria-hidden="true" focusable="false" preserveAspectRatio="none">
+    <svg viewBox="0 0 435 298" className={className} aria-hidden="true" focusable="false" preserveAspectRatio="none">
       <path
         className="ax-swoosh-path ax-swoosh-blue"
-        d="M10 48 C16 22 48 8 78 10 C94 12 108 22 112 36"
+        d="M25 177 C43 71 155 21 261 32 C317 39 366 78 379 135"
         fill="none"
         stroke={blue}
-        strokeWidth="5"
+        strokeWidth="16"
         strokeLinecap="round"
         pathLength={1}
       />
       <path
         className="ax-swoosh-path ax-swoosh-teal"
-        d="M16 40 C24 60 50 72 76 70 C98 68 114 56 118 40"
+        d="M43 142 C68 220 162 270 249 263 C317 256 373 206 385 142"
         fill="none"
         stroke={teal}
-        strokeWidth="5"
+        strokeWidth="16"
         strokeLinecap="round"
         pathLength={1}
       />
       <path
         className="ax-swoosh-path ax-swoosh-teal"
-        d="M28 48 C44 62 70 66 92 56 C102 51 108 44 110 36"
+        d="M81 170 C137 227 236 241 305 199 C335 177 354 152 360 124"
         fill="none"
         stroke={teal}
-        strokeWidth="3.5"
+        strokeWidth="11"
         strokeLinecap="round"
         pathLength={1}
       />

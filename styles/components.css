@@ -183,7 +183,7 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-pre-logo-wrap {
   position: relative;
   width: clamp(190px, 30vw, 310px);
-  aspect-ratio: 460 / 298;
+  aspect-ratio: 435 / 298;
   opacity: 0;
 }
 .ax-pre-logo-base {
