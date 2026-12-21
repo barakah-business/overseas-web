@@ -166,3 +166,25 @@ awareness, not failure. Zero detector findings in TSX.
 You can ask me to run these one at a time, all at once, or in any order you prefer.
 
 Re-run `$impeccable audit` after fixes to see your score improve.
+
+---
+
+## Resolution — `$impeccable adapt` pass (responsive header only)
+
+Both P1 header findings fixed; no other components touched.
+
+- **Cascade root cause:** `styles/components.css` is now wrapped in `@layer components`
+  (keyframes extracted and kept global), so Tailwind's layered utilities — notably
+  `hidden` / responsive display variants — correctly win over `.ax-btn` at equal
+  specificity. The 390px mobile CTA clip is gone.
+- **Desktop fit (content-driven breakpoints):** full nav + “Become a Partner” now show
+  only where they genuinely fit — nav at ≥1440px with tighter spacing/type
+  (gap 32→20px, .75rem/.2em → .72rem/.12em, restored at ≥1680px), partner link at
+  ≥1920px, CTA padding reduced, logo one step smaller below 1440px, and the burger
+  breakpoint raised to match (drawer available <1440px, incl. destinations accordion).
+- **Validation (headless Chrome, measured):** 360/390/640/768/1024/1280/1440/1670/1920 —
+  zero horizontal overflow at every width; no header element extends past the viewport
+  at any tested width (remaining “offenders” are the intentionally clipped globe wrap
+  and a footer button at exactly 1024px, out of scope for this pass). Drawer opens/Esc
+  closes at 1280px; destinations mega-menu opens on hover at 1440px. Remaining from the
+  audit: P1 contrast, P2 targets/drawer trap/globe tablet order, P2 hero payloads.

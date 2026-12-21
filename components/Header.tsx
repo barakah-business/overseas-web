@@ -91,9 +91,9 @@ export default function Header() {
         {/* Main bar */}
         <div onMouseLeave={scheduleCloseMega}>
           <div className="ax-container flex h-[72px] items-center justify-between gap-5 md:h-[84px]">
-            <Logo />
+            <Logo className="h-10 min-[1440px]:h-11" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-8 min-[1200px]:flex">
+            <nav aria-label="Primary" className="hidden items-center gap-5 min-[1440px]:flex min-[1680px]:gap-7">
               {siteConfig.nav.map((link) =>
                 'mega' in link && link.mega ? (
                   <button
@@ -127,14 +127,14 @@ export default function Header() {
               </button>
               <button
                 onClick={() => openInquiry({ subject: 'Partnerships' })}
-                className="hidden items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep lg:inline-flex"
+                className="hidden items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
               >
                 Become a Partner
                 <ArrowUpRight className="h-3.5 w-3.5 text-brand-teal" />
               </button>
               <button
                 onClick={() => openInquiry()}
-                className="ax-btn ax-btn-brand hidden !h-[2.9rem] !px-6 min-[640px]:inline-flex"
+                className="ax-btn ax-btn-brand hidden !h-[2.9rem] !px-5 min-[640px]:inline-flex"
               >
                 Speak to an Advisor
                 <ArrowUpRight className="h-3.5 w-3.5" />

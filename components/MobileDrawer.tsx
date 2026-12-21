@@ -41,7 +41,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
   };
 
   return (
-    <div ref={panelRef} className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div ref={panelRef} className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col min-[1440px]:hidden" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="flex h-[72px] items-center justify-between border-b border-[var(--line-soft)] px-5">
         <Logo />
         <button
