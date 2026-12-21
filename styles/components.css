@@ -186,7 +186,7 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-pre-logo-wrap {
   position: relative;
   width: clamp(170px, 26vw, 260px);
-  aspect-ratio: 120 / 72;
+  aspect-ratio: 460 / 298;
   opacity: 0;
 }
 .ax-pre-logo-base { position: absolute; inset: 0; opacity: .14; }

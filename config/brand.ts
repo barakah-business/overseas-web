@@ -36,15 +36,17 @@ export const brandConfig = {
   },
 
   /**
-   * Primary site lockup is the inline SVG recreation in components/Logo.tsx
-   * (B/W by default → colour on hover). These public/ files are matching
-   * standalone variants for external use (documents, social, favicon source);
-   * drop the supplied master files over them to rebrand instantly.
+   * Supplied logo artwork. Master file: public/image.png (kept untouched).
+   * Variants derived from it (background-keyed + trimmed):
+   * logo-dark.png (colour, paper), logo-light.png (pale, night),
+   * logo-mark.png / logo-mark-light.png (swoosh crop). Re-derive with the
+   * make_logo_variants.py recipe in the README if the master is replaced.
    */
   logo: {
-    light: '/logo-light.svg',
-    dark: '/logo-dark.svg',
-    mark: '/logo-mark.svg',
+    light: '/logo-light.png',
+    dark: '/logo-dark.png',
+    mark: '/logo-mark.png',
+    markLight: '/logo-mark-light.png',
     alt: 'Overseas Property & Business Consultants',
   },
 

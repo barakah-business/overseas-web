@@ -93,14 +93,14 @@ Container max 1600px (100rem), padding 1rem → 2rem (≥1024) → 5rem (≥1280
 
 ## How to…
 
-- **Swap the logo:** the site lockup is an inline SVG recreation of the supplied artwork in
-  `components/Logo.tsx` (swoosh “O” + script wordmark; artwork wording kept as-is). It renders
-  black-and-white by default and animates to full colour on hover/focus (`.ax-logo-svg` in
-  `styles/components.css`); the night variant is a white silhouette until hovered. Matching
-  standalone files live at `public/logo-{light,dark,mark}.svg` — overwrite them with the
-  supplied masters for documents/social use, or edit the SVG paths/fills in `Logo.tsx`.
-  The preloader mark flies to the swoosh portion of `[data-nav-logo]`, so keep that
-  attribute on the header logo wrapper.
+- **Swap the logo:** the supplied master is `public/image.png` (kept untouched). Transparent
+  variants are derived from it — `public/logo-dark.png` (colour lockup, paper), `logo-light.png`
+  (pale recolour for night surfaces), `logo-mark.png` / `logo-mark-light.png` (swoosh crop) and
+  the `app/icon.png` favicon — by `scripts/make-logo-variants.py` (needs Pillow + NumPy).
+  Re-run that script after replacing `image.png`, and keep the width/height constants in
+  `components/Logo.tsx` in sync with its output. The lockup renders black-and-white by default
+  and animates to full colour on hover/focus (`.ax-logo-svg`); the preloader mark flies to the
+  swoosh portion of `[data-nav-logo]`, so keep that attribute on the header logo wrapper.
 - **Change palette/fonts:** tokens live in `app/globals.css` (`:root` + `@theme`); fonts are
   loaded in `app/layout.tsx`. Mirror hex changes in `config/brand.ts → palette`.
 - **Add a market:** append to `data/markets.ts` (id/label/slug/cities/summary/heroImage/status,
