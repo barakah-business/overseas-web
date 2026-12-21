@@ -1,23 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import Logo from './Logo';
 import { markets } from '@/data/markets';
-import { siteConfig } from '@/config/site';
+import { brandConfig } from '@/config/brand';
 import { waapi } from '@/lib/motion';
 import { cn, getLenis } from '@/lib/utils';
 
-/** Full-height mobile drawer: staggered serif links, Markets accordion, bottom CTAs. */
-export default function MobileDrawer({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
+/** Full-height paper mobile drawer: staggered serif links, Destinations accordion, advisor CTAs. */
+export default function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const [marketsOpen, setMarketsOpen] = useState(false);
+  const [destinationsOpen, setDestinationsOpen] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -26,11 +20,7 @@ export default function MobileDrawer({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     if (panelRef.current) {
-      void waapi(
-        panelRef.current,
-        [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }],
-        { duration: 550 },
-      );
+      void waapi(panelRef.current, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: 550 });
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -45,57 +35,70 @@ export default function MobileDrawer({
 
   if (!open) return null;
 
-  const openInquiry = () => {
+  const openInquiry = (subject?: string) => {
     onClose();
-    window.dispatchEvent(new CustomEvent('ax:open-inquiry'));
+    window.dispatchEvent(new CustomEvent('ax:open-inquiry', { detail: subject ? { subject } : undefined }));
   };
 
   return (
-    <div ref={panelRef} className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-      <div className="flex h-[72px] items-center justify-between px-5">
+    <div
+      ref={panelRef}
+      className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col lg:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+    >
+      <div className="flex h-[72px] items-center justify-between border-b border-[var(--line-soft)] px-5">
         <Logo />
         <button
           onClick={onClose}
           aria-label="Close menu"
-          className="rounded-full border border-white/25 p-3 text-[#f5f2ec] transition-colors hover:border-gold-light hover:text-gold-light"
+          className="rounded-full border border-[var(--line)] p-3 text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-6">
-        <ul className="divide-y divide-white/10">
-          {siteConfig.nav.map((link, i) => (
+        <ul className="divide-y divide-[var(--line-soft)]">
+          {brandConfig.nav.map((link, i) => (
             <li key={link.label} className="ax-mobile-link" style={{ '--i': i } as React.CSSProperties}>
               {'mega' in link && link.mega ? (
                 <>
                   <button
-                    onClick={() => setMarketsOpen((v) => !v)}
-                    aria-expanded={marketsOpen}
+                    onClick={() => setDestinationsOpen((v) => !v)}
+                    aria-expanded={destinationsOpen}
                     className="flex w-full items-center justify-between py-4"
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="font-display text-sm italic text-gold-light">0{i + 1}</span>
-                      <span className="font-display text-[clamp(1.45rem,5.2vh,2rem)] leading-tight text-[#f5f2ec]">{link.label}</span>
+                      <span className="font-display text-sm italic text-brand-teal">0{i + 1}</span>
+                      <span className="font-display text-[clamp(1.45rem,5vh,2rem)] leading-tight">{link.label}</span>
                     </span>
-                    <ChevronDown className={cn('h-5 w-5 text-gold-light transition-transform duration-300', marketsOpen && 'rotate-180')} />
+                    <ChevronDown className={cn('h-5 w-5 text-brand-teal transition-transform duration-300', destinationsOpen && 'rotate-180')} />
                   </button>
                   <div
                     className="grid transition-all duration-500 ease-reveal"
-                    style={{ gridTemplateRows: marketsOpen ? '1fr' : '0fr', opacity: marketsOpen ? 1 : 0 }}
+                    style={{ gridTemplateRows: destinationsOpen ? '1fr' : '0fr', opacity: destinationsOpen ? 1 : 0 }}
                   >
-                    <ul className="overflow-hidden ps-10 pb-4">
+                    <ul className="overflow-hidden pb-4 ps-9">
                       {markets.map((m) => (
-                        <li key={m.slug} className="py-1.5">
+                        <li key={m.id} className="py-1.5">
                           <a
-                            href="#projects"
+                            href={m.status === 'coming-soon' ? '#destinations' : '#properties'}
                             onClick={() => {
                               onClose();
-                              window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.slug }));
+                              if (m.status !== 'coming-soon') {
+                                window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }));
+                              }
                             }}
-                            className="inline-flex items-baseline gap-2 text-white/80 hover:text-gold-light"
+                            className="inline-flex flex-wrap items-center gap-2 text-ink-2 hover:text-brand-blue-deep"
                           >
-                            {m.name} <sup className="text-gold-light">{m.projectCount}</sup>
+                            <span className="link-line font-medium text-ink">{m.label}</span>
+                            {m.status === 'coming-soon' ? (
+                              <span className="ax-coming-badge">Coming soon</span>
+                            ) : (
+                              <span className="text-xs">{m.cities.join(' · ')}</span>
+                            )}
                           </a>
                         </li>
                       ))}
@@ -104,8 +107,8 @@ export default function MobileDrawer({
                 </>
               ) : (
                 <a href={link.href} onClick={onClose} className="flex items-baseline gap-3 py-4">
-                  <span className="font-display text-sm italic text-gold-light">0{i + 1}</span>
-                  <span className="font-display text-[clamp(1.45rem,5.2vh,2rem)] leading-tight text-[#f5f2ec]">{link.label}</span>
+                  <span className="font-display text-sm italic text-brand-teal">0{i + 1}</span>
+                  <span className="font-display text-[clamp(1.45rem,5vh,2rem)] leading-tight">{link.label}</span>
                 </a>
               )}
             </li>
@@ -113,23 +116,16 @@ export default function MobileDrawer({
         </ul>
       </nav>
 
-      <div className="space-y-3 border-t border-white/10 px-6 py-5">
-        <div className="ax-mobile-link flex flex-wrap gap-2.5" style={{ '--i': 7 } as React.CSSProperties}>
-          <button onClick={openInquiry} className="ax-btn ax-btn-gold !h-12 flex-1">
-            Get in touch
+      <div className="space-y-3 border-t border-[var(--line-soft)] px-6 py-5">
+        <div className="ax-mobile-link flex flex-wrap gap-2.5" style={{ '--i': 9 } as React.CSSProperties}>
+          <button onClick={() => openInquiry()} className="ax-btn ax-btn-primary !h-12 flex-1">
+            Speak to an Advisor
           </button>
-          <a href="#contact" onClick={onClose} className="ax-btn ax-btn-glass !h-12 flex-1">
-            Broker portal
+          <button onClick={() => openInquiry('Partnerships')} className="ax-btn ax-btn-outline !h-12 flex-1">
+            Become a Partner
             <ArrowUpRight className="h-4 w-4" />
-          </a>
+          </button>
         </div>
-        <a
-          href={siteConfig.brand.phoneHref}
-          className="ax-mobile-link flex items-center justify-center gap-2 py-1 text-sm text-white/70 hover:text-gold-light"
-          style={{ '--i': 8 } as React.CSSProperties}
-        >
-          <Phone className="h-4 w-4 text-gold-light" /> {siteConfig.brand.phoneDisplay}
-        </a>
       </div>
     </div>
   );

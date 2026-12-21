@@ -1,53 +1,57 @@
 @import "tailwindcss";
 
-/* ── Design tokens (single source; mirrored in config/site.ts) ────────── */
+/* ── Design tokens — Overseas Property & Business Consultants ─────────── */
 @theme {
-  --color-ink: #3b3e40;
-  --color-ink-2: #6b6e70;
-  --color-bronze: #978b81;
-  --color-bronze-d: #7d7168;
-  --color-sand: #e6e4e0;
-  --color-sand-2: #efede9;
-  --color-card: #dfddd7;
-  --color-night: #121314;
-  --color-gold: #c9a77c;
-  --color-gold-light: #e2c08f;
-  --color-inkdeep: #171717;
+  --color-brand-blue: #0b6fb8;
+  --color-brand-blue-deep: #064c84;
+  --color-brand-teal: #0e9b78;
+  --color-brand-green: #2bae85;
+  --color-ink: #172a36;
+  --color-ink-2: #52616b;
+  --color-paper: #f7f5f0;
+  --color-paper-2: #eef3f4;
+  --color-card: #e3e8ea;
+  --color-night: #0b1f2a;
+  --color-night-2: #102f3d;
+  --color-accent: var(--brand-teal);
+  --color-accent-strong: var(--brand-blue);
 
-  --font-display: var(--font-display-next), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans-next), "Vazirmatn", ui-sans-system, system-ui, sans-serif;
+  --font-display: var(--font-display-next), "Newsreader", Georgia, serif;
+  --font-sans: var(--font-sans-next), "Manrope", ui-sans-system, system-ui, sans-serif;
 
   --ease-reveal: cubic-bezier(.22, 1, .36, 1);
-  --radius-card: 18px;
-  --radius-mid: 12px;
+  --radius-card: 14px;
+  --radius-mid: 10px;
   --radius-sm: 8px;
 }
 
 :root {
-  --ink: #3b3e40;
-  --ink-2: #6b6e70;
-  --bronze: #978b81;
-  --bronze-d: #7d7168;
-  --sand: #e6e4e0;
-  --sand-2: #efede9;
-  --card: #dfddd7;
-  --line: rgba(59, 62, 64, .16);
-  --line-soft: rgba(59, 62, 64, .11);
-  --night: #121314;
-  --gold: #c9a77c;
-  --gold-light: #e2c08f;
-  --gold-grad: linear-gradient(112deg, #f3dcb4 0%, #e2c08f 48%, #c79a5e 100%);
+  --brand-blue: #0b6fb8;
+  --brand-blue-deep: #064c84;
+  --brand-teal: #0e9b78;
+  --brand-green: #2bae85;
+  --ink: #172a36;
+  --ink-2: #52616b;
+  --paper: #f7f5f0;
+  --paper-2: #eef3f4;
+  --card: #e3e8ea;
+  --line: rgba(23, 42, 54, .14);
+  --line-soft: rgba(23, 42, 54, .09);
+  --night: #0b1f2a;
+  --night-2: #102f3d;
+  --accent: var(--brand-teal);
+  --accent-strong: var(--brand-blue);
+  --brand-grad: linear-gradient(100deg, #0b6fb8 0%, #0e9b78 100%);
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --container: 100rem;
+  --container: 100rem; /* 1600px */
 }
 
 html {
-  background: #171717;
-  scroll-behavior: auto;
+  background: var(--paper);
 }
 
 body {
-  background: var(--sand);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -55,45 +59,56 @@ body {
   overflow-x: clip;
 }
 
+/* Arabic locale: IBM Plex Sans Arabic covers body copy in RTL. */
+[dir="rtl"] body {
+  font-family: var(--font-arabic-next), var(--font-sans-next), "IBM Plex Sans Arabic", sans-serif;
+}
+
 ::selection {
-  background: var(--gold);
-  color: #171717;
+  background: var(--brand-teal);
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #171717; }
-::-webkit-scrollbar-thumb { background: #3a3a3a; border: 2px solid #171717; border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+::-webkit-scrollbar-track { background: var(--paper-2); }
+::-webkit-scrollbar-thumb { background: #b9c4c9; border: 2px solid var(--paper-2); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-blue); }
 
-/* TYPE SCALE (brief §2) */
+/* TYPE SCALE */
 .ax-h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); }
 .ax-h2 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
 
+/* Eyebrow: .75rem uppercase .22em + short teal rule drawing in on reveal */
 .ax-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: .9rem;
+  gap: .85rem;
   font-size: .75rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .26em;
+  letter-spacing: .22em;
 }
 .ax-eyebrow::after {
   content: "";
-  width: 3.5rem;
-  height: 1px;
-  background: linear-gradient(to right, currentColor, transparent);
+  width: 2.4rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-teal);
+  transform: scaleX(0);
   transform-origin: left;
+  transition: transform .9s var(--ease) .15s;
 }
-[dir="rtl"] .ax-eyebrow::after { transform-origin: right; background: linear-gradient(to left, currentColor, transparent); }
+[dir="rtl"] .ax-eyebrow::after { transform-origin: right; }
+.ax-eyebrow.ax-in::after,
+[data-reveal].ax-in .ax-eyebrow::after { transform: scaleX(1); }
 
-/* Container: 100rem max, padding 1rem → 2rem (≥1024) → 5rem (≥1280) */
+/* Container: max 100rem (1600px), 1rem → 2rem (≥1024) → 5rem (≥1280) */
 .ax-container {
   max-width: var(--container);
   margin-inline: auto;
@@ -103,7 +118,7 @@ body {
 @media (min-width: 1024px) { .ax-container { padding-inline: 2rem; } }
 @media (min-width: 1280px) { .ax-container { padding-inline: 5rem; } }
 
-/* Touch / small screens: NO backdrop-filter anywhere (brief §16) */
+/* Touch / small screens: NO backdrop-filter anywhere */
 @media (pointer: coarse), (max-width: 1279px) {
   *, *::before, *::after {
     -webkit-backdrop-filter: none !important;

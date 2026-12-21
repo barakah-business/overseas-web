@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="120" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B6FB8"/>
+      <stop offset="1" stop-color="#0E9B78"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 44 C34 14 72 8 110 26 C74 30 48 42 28 62 C20 70 14 58 23 48 C29 41 36 39 42 41" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="102" cy="24" r="5" fill="#2BAE85"/>
+  <text x="124" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#172A36">Overseas Property</text>
+  <text x="125" y="57" font-family="Arial, sans-serif" font-size="9.5" letter-spacing="2.6" fill="#52616B">&amp; BUSINESS CONSULTANTS</text>
+</svg>

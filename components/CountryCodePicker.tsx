@@ -75,7 +75,7 @@ export default function CountryCodePicker({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Country code ${value.dial} (${value.name}). Change country code`}
-        className="flex h-full min-h-[48px] items-center gap-2 border-b border-[var(--line)] py-3 text-sm font-semibold text-ink transition-colors hover:border-gold"
+        className="flex h-full min-h-[48px] items-center gap-2 border-b border-[var(--line)] py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-teal"
       >
         <span aria-hidden="true" className="text-base leading-none">{flag(value.iso)}</span>
         <span className="tabular-nums">{value.dial}</span>
@@ -108,14 +108,14 @@ export default function CountryCodePicker({
                     setQuery('');
                   }}
                   className={cn(
-                    'flex w-full items-center gap-3 px-3.5 py-2.5 text-start text-sm transition-colors hover:bg-sand',
+                    'flex w-full items-center gap-3 px-3.5 py-2.5 text-start text-sm transition-colors hover:bg-paper-2',
                     c.iso === value.iso && c.dial === value.dial ? 'text-ink' : 'text-ink-2',
                   )}
                 >
                   <span aria-hidden="true">{flag(c.iso)}</span>
                   <span className="flex-1">{c.name}</span>
                   <span className="tabular-nums text-ink-2">{c.dial}</span>
-                  {c.iso === value.iso && c.dial === value.dial && <Check className="h-4 w-4 text-bronze-d" />}
+                  {c.iso === value.iso && c.dial === value.dial && <Check className="h-4 w-4 text-brand-blue-deep" />}
                 </button>
               </li>
             ))}

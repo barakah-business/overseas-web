@@ -1,49 +1,51 @@
 import { markets } from '@/data/markets';
-import { news } from '@/data/content';
-import { projects } from '@/data/projects';
+import { properties } from '@/data/properties';
 
 export interface SearchEntry {
   id: string;
-  kind: 'Project' | 'News' | 'Market' | 'Page';
+  kind: 'Property' | 'Market' | 'Page';
   title: string;
   subtitle: string;
   href: string;
   image?: string;
 }
 
+const PAGES: Array<Omit<SearchEntry, 'id'>> = [
+  { kind: 'Page', title: 'Featured Property Opportunities', subtitle: 'Selected for your consideration', href: '#properties' },
+  { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · Dubai · UAE · United Kingdom · Greece (coming soon)', href: '#destinations' },
+  { kind: 'Page', title: 'About Us', subtitle: 'International Property & Business Advisory', href: '#about' },
+  { kind: 'Page', title: 'Our Expertise', subtitle: 'How we help buyers across borders', href: '#expertise' },
+  { kind: 'Page', title: 'Partnerships', subtitle: 'Become a Partner', href: '#partnerships' },
+  { kind: 'Page', title: 'News & Insights', subtitle: 'Guides and market notes', href: '#news' },
+  { kind: 'Page', title: 'Careers', subtitle: 'Join the advisory team', href: '#careers' },
+];
+
 /**
  * Search index generated from the same typed data that renders the
- * cards, menus, globe markers and tabs — one source of truth.
+ * mega-menu, destination index and property rail — one source of truth.
+ * Greece appears as a market with a "Coming soon" label and no cities.
  */
 export const searchIndex: SearchEntry[] = [
-  ...projects.map<SearchEntry>((p) => ({
-    id: `project-${p.id}`,
-    kind: 'Project',
+  ...properties.map<SearchEntry>((p) => ({
+    id: `property-${p.id}`,
+    kind: 'Property',
     title: p.name,
-    subtitle: `${p.location} · ${p.status}`,
-    href: '#projects',
-    image: p.image,
+    subtitle: `${p.city}, ${p.country} · ${p.status}`,
+    href: '#properties',
+    image: p.images[0],
   })),
-  ...news.map<SearchEntry>((n) => ({
-    id: `news-${n.id}`,
-    kind: 'News',
-    title: n.headline,
-    subtitle: `${n.date} · ${n.tag}`,
-    href: '#news',
-    image: n.image,
-  })),
-  ...markets.map<SearchEntry>((m) => ({
-    id: `market-${m.slug}`,
-    kind: 'Market',
-    title: `${m.name} projects`,
-    subtitle: `${m.projectCount} developments`,
-    href: '#projects',
-    image: m.image,
-  })),
-  { id: 'page-about', kind: 'Page', title: 'About AURELIA — At a Glance', subtitle: 'Since 2008', href: '#about' },
-  { id: 'page-expertise', kind: 'Page', title: 'One Vision, Diverse Developments', subtitle: 'Our expertise', href: '#expertise' },
-  { id: 'page-invest', kind: 'Page', title: 'Invest With Us', subtitle: 'Guides & advisor', href: '#invest' },
-  { id: 'page-contact', kind: 'Page', title: 'Start a Conversation', subtitle: 'Get in touch', href: '#contact' },
+  ...markets.map<SearchEntry>((m) => {
+    const available = m.status === 'available';
+    return {
+      id: `market-${m.id}`,
+      kind: 'Market',
+      title: available ? m.label : `${m.label} — Coming soon`,
+      subtitle: available ? m.cities.join(' · ') : 'Coming soon — register interest with an advisor',
+      href: '#destinations',
+      image: m.heroImage,
+    };
+  }),
+  ...PAGES.map<SearchEntry>((p, i) => ({ ...p, id: `page-${i}` })),
 ];
 
 export function searchEntries(query: string, limit = 8): SearchEntry[] {
