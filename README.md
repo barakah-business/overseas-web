@@ -6,11 +6,12 @@ hand-written component stylesheet (`styles/components.css`, prefix `ax-`). Motio
 **Web Animations API** + a small spring helper (`lib/motion.ts`) and an IntersectionObserver
 reveal engine. **Lenis** runs only on fine-pointer desktops ≥1280px.
 
-> **Phase 1 (this build):** config/tokens, layout + providers, the loading-state system,
-> paper preloader, header (destinations mega-menu, search, mobile drawer), editorial split
-> hero with video, and the Featured Property Opportunities rail. Lower homepage sections are
-> **not** built yet — only their typed data contracts (`data/content.ts`) and the
-> animation/loading primitives exist. Branch: `revamp/overseas`.
+> **Phase 1 + Phase 2 (this build):** config/tokens, layout + providers, the loading-state
+> system, paper preloader, header (destinations mega-menu, search, mobile drawer), editorial
+> split hero with video, Featured Property Opportunities rail, plus the lower homepage —
+> About, Expertise, Destinations detail, How Guidance Works, Insights (honest
+> in-preparation state from the typed contract), FAQ and the Partnerships/Careers CTA.
+> Branch: `revamp/overseas`.
 
 ## Run
 
@@ -34,7 +35,7 @@ web/
 │   ├── layout.tsx          # Newsreader + Manrope + IBM Plex Sans Arabic, metadata/
 │   │                       # hreflang/JSON-LD, noscript fallback, shell (header/footer/modal)
 │   ├── globals.css         # Tailwind v4 @theme + :root design tokens (brand blue/teal)
-│   ├── page.tsx            # Phase 1: Hero (incl. Destination Index) + FeaturedProperties
+│   ├── page.tsx            # Hero + FeaturedProperties + Phase-2 lower sections (footer in layout)
 │   └── api/forms/inquiry/  # stub POST endpoint (honeypot + reCAPTCHA slot)
 ├── styles/components.css   # ★ hand-written ax- CSS: buttons, reveals, skeletons,
 │                             #   preloader, header/mega/drawer/search, hero, rail, modal
@@ -63,6 +64,13 @@ web/
     │                       # word-rise H1, Destination Index with route line
     ├── FeaturedProperties.tsx    # CMS cards: status chip, Price on request, verification
     │                             # line; skeleton + factual empty states; disclaimer
+    ├── AboutSection.tsx          # who we are: advisory positioning + text-only dossier facts
+    ├── ExpertiseSection.tsx      # five advisory services + advisor CTA tile
+    ├── DestinationsSection.tsx   # one dossier card per market; Greece = coming-soon card
+    ├── HowItWorks.tsx            # 5-step process on a drawing route line
+    ├── InsightsSection.tsx       # renders data/content.ts contract; empty → in-preparation
+    ├── FaqSection.tsx            # accessible accordion, guardrail-safe answers
+    ├── PartnershipCta.tsx        # night band: Become a Partner + careers-interest routing
     ├── LoadingPrimitives.tsx     # PropertyCard/PropertyGrid/Search skeletons, Spinner
     ├── Footer.tsx          # slim night footer: exact tagline + disclaimer, no invented
     │                       # contact details or socials

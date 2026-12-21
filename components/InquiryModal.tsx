@@ -8,7 +8,7 @@ import { brandConfig } from '@/config/brand';
 import { getLenis } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
-const SUBJECTS = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers', 'Partnerships'];
+const SUBJECTS = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers', 'Partnerships', 'Careers'];
 const LEFT_IMAGE =
   'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop';
 

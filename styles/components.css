@@ -494,5 +494,16 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-consent-box svg path { stroke-dasharray: 20; stroke-dashoffset: 20; }
 .ax-consent-box.is-on svg path { animation: ax-tick .4s var(--ease) forwards; }
 @keyframes ax-tick { to { stroke-dashoffset: 0; } }
+/* ════════════════════════════════════════════════════════════════════════
+   PHASE 2 — lower homepage sections
+   ════════════════════════════════════════════════════════════════════════ */
+.ax-service-card { transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s var(--ease); }
+.ax-service-card:hover { transform: translateY(-5px); border-color: rgba(14,155,120,.45); box-shadow: 0 18px 40px rgba(11,31,42,.12); }
+.ax-service-card:hover .ax-service-arrow { transform: rotate(-45deg); background: var(--brand-teal); border-color: var(--brand-teal); color: #fff; }
+.ax-service-arrow { transition: transform .5s var(--ease), background .4s var(--ease), color .4s var(--ease); }
+.ax-destination-img { transition: transform 1.4s var(--ease); }
+.ax-destination-card:hover .ax-destination-img { transform: scale(1.06); }
+.ax-faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .55s var(--ease), opacity .45s var(--ease); }
+.ax-faq-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
 .ax-success-circle { stroke-dasharray: 220; stroke-dashoffset: 220; animation: ax-tick .8s var(--ease) forwards; }
 .ax-success-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: ax-tick .5s var(--ease) .45s forwards; }
