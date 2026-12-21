@@ -78,7 +78,7 @@ export const properties: PropertyOpportunity[] = [
     stage: 'New Launches',
     unitTypes: '1–4 bedroom apartments',
     summary: 'New-release tower opportunities near the Burj Khalifa district — availability confirmed with the relevant developer.',
-    images: [img('photo-1512453979798-5ea266f8880c'), img('photo-1502672260266-1c1e5ee2ee9e')],
+    images: [img('photo-1512453979798-5ea266f8880c'), img('photo-1518684079-3c830dcef090')],
     sellerOrDeveloper: 'To be confirmed',
     lastVerifiedAt: null,
     sourceStatus: 'placeholder',

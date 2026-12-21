@@ -159,7 +159,7 @@ export default function SpaceGlobeTour() {
             <span className="ax-vertical-label absolute -start-2 top-0 hidden text-[10px] font-semibold uppercase text-white/45 xl:block" aria-hidden="true">
               {siteConfig.brand.fullName} — our destinations
             </span>
-            <div className="max-w-[23rem]">
+            <div className="mx-auto max-w-[23rem] lg:mx-0">
               <p data-reveal className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7FD1AE]">
                 Our Destinations
               </p>
@@ -309,7 +309,7 @@ export default function SpaceGlobeTour() {
             ))}
           </ol>
         </div>
-        <p className="mt-5 text-center text-xs uppercase tracking-[0.16em] text-white/40">
+        <p className="mt-5 pe-16 text-center text-xs uppercase tracking-[0.16em] text-white/40 lg:pe-0">
           Türkiye · Dubai · UAE · United Kingdom · Greece (coming soon) — drag the globe to look around
         </p>
       </div>

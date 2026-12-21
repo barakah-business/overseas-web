@@ -19,7 +19,7 @@ export default function StatsGlance() {
   return (
     <section id="about" ref={rootRef} className="ax-hero-next relative overflow-hidden bg-paper py-24 md:py-32" aria-labelledby="glance-title">
       <div className="ax-glance-art pointer-events-none absolute inset-0 opacity-50" aria-hidden="true">
-        <Image src={GLANCE_ART} alt="" fill sizes="100vw" className="object-cover opacity-[0.35] grayscale" />
+        <Image src={GLANCE_ART} alt="" fill sizes="100vw" className="object-cover opacity-[0.22] grayscale" />
       </div>
       <div className="ax-container relative">
         <div className="text-center">

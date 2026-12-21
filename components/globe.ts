@@ -89,23 +89,26 @@ export function createGlobe(
   scene.add(camera);
 
   // Lights: ambient + directional attached to the camera.
-  scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-  const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+  const sun = new THREE.DirectionalLight(0xfff2dd, 1.75);
   sun.position.set(4, 2, 6);
   camera.add(sun);
 
-  // Earth (day map + bump + specular), falls back to a plain sphere offline.
+  // Earth (day map + gentle bump/specular), falls back to a plain sphere offline.
+  // Near-white tint lets the day texture read vivid (blue oceans, green land);
+  // specular kept very low — the specular map otherwise speckles coastlines.
   const dayMat = new THREE.MeshPhongMaterial({
-    color: 0x9db8d8,
-    shininess: 14,
-    specular: new THREE.Color(0x2a2f36),
+    color: 0xe8f1f7,
+    shininess: 6,
+    specular: new THREE.Color(0x11151a),
+    bumpScale: 0.6,
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 72, 72), dayMat);
   scene.add(earth);
 
   const clouds = new THREE.Mesh(
     new THREE.SphereGeometry(RADIUS * 1.006, 64, 64),
-    new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false }),
+    new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false }),
   );
   scene.add(clouds);
 
@@ -159,6 +162,14 @@ export function createGlobe(
   controls.minPolarAngle = 0.85;
   controls.maxPolarAngle = 2.25;
   controls.addEventListener('change', markDirty);
+  // Idle rotation pauses while the user is dragging.
+  let interacting = false;
+  controls.addEventListener('start', () => {
+    interacting = true;
+  });
+  controls.addEventListener('end', () => {
+    interacting = false;
+  });
 
   // ── Markers (DOM, projected each dirty frame) ──────────────────────────
   const layer = document.createElement('div');
@@ -280,6 +291,9 @@ export function createGlobe(
 
   // ── Camera focus tween ─────────────────────────────────────────────────
   let focusRaf = 0;
+  let tweening = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const UP = new THREE.Vector3(0, 1, 0);
   const focus = (lat: number, lng: number, ms = 1600, zoom = 1) => {
     const targetDir = latLngToVec3(lat, lng, 1);
     const targetDist = THREE.MathUtils.clamp(
@@ -296,6 +310,7 @@ export function createGlobe(
     while (dTheta < -Math.PI) dTheta += Math.PI * 2;
     const start = performance.now();
     cancelAnimationFrame(focusRaf);
+    tweening = true;
     controls.enabled = false;
     const step = (now: number) => {
       const t = Math.min((now - start) / ms, 1);
@@ -309,7 +324,10 @@ export function createGlobe(
       camera.lookAt(0, 0, 0);
       markDirty();
       if (t < 1) focusRaf = requestAnimationFrame(step);
-      else controls.enabled = true;
+      else {
+        tweening = false;
+        controls.enabled = true;
+      }
     };
     focusRaf = requestAnimationFrame(step);
   };
@@ -321,9 +339,19 @@ export function createGlobe(
   function markDirty() {
     dirty = true;
   }
-  const tick = () => {
+  let lastTick = performance.now();
+  const tick = (now: number) => {
     rafId = requestAnimationFrame(tick);
+    const dt = Math.min((now - lastTick) / 1000, 0.05);
+    lastTick = now;
     if (!running || document.hidden) return;
+    // Continuous idle rotation (like the reference globe) — paused during
+    // focus tweens, user drags, and for reduced-motion users.
+    if (!tweening && !interacting && !reducedMotion) {
+      camera.position.applyAxisAngle(UP, dt * 0.05);
+      camera.lookAt(0, 0, 0);
+      dirty = true;
+    }
     const anyBead = [...arcs.values()].some((a) => a.visible && a.progress > 0);
     if (!dirty && !anyBead) return;
     controls.update();
