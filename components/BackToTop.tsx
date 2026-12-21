@@ -55,7 +55,7 @@ export default function BackToTop() {
           cy="24"
           r={R}
           fill="none"
-          stroke="#0E9B78"
+          stroke="#0B7A5F"
           strokeWidth="2"
           strokeLinecap="round"
           strokeDasharray={CIRC}

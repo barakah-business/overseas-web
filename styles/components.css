@@ -559,12 +559,12 @@ html.no-preloader [data-preloader] { display: none !important; }
 }
 
 .ax-globe-wrap {
-  position: absolute;
-  top: 50%;
-  inset-inline-end: -38vh;
-  width: 140vh;
-  height: 140vh;
-  transform: translateY(-50%);
+  position: relative;
+  top: auto;
+  inset-inline-end: auto;
+  width: auto;
+  height: auto;
+  transform: none;
   pointer-events: none;
 }
 .ax-globe-wrap canvas { pointer-events: auto; touch-action: pan-y; display: block; }

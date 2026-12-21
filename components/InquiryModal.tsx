@@ -201,7 +201,7 @@ export default function InquiryModal() {
           {status === 'sent' ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center px-4 text-center">
               <svg viewBox="0 0 80 80" className="h-24 w-24" aria-hidden="true">
-                <circle cx="40" cy="40" r="35" fill="none" stroke="#0E9B78" strokeWidth="2.5" className="ax-success-circle" />
+                <circle cx="40" cy="40" r="35" fill="none" stroke="#0B7A5F" strokeWidth="2.5" className="ax-success-circle" />
                 <path d="M27 41 L37 51 L54 32" fill="none" stroke="#52616B" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="ax-success-check" />
               </svg>
               <h3 className="mt-7 font-display text-[32px] font-light text-ink">Thank you — inquiry received.</h3>

@@ -119,14 +119,14 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-[#7FD1AE]">Advisory Desk</h3>
             <p className="mt-5 text-sm leading-relaxed text-paper/65">
               Tell us the destination and what you are considering. We confirm current availability, prices
               and next steps with the relevant parties — no obligation.
             </p>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <button onClick={() => openInquiry()} className="ax-btn ax-btn-teal !h-12">
+              <button onClick={() => openInquiry()} className="ax-btn ax-btn-teal">
                 Speak to an Advisor
                 <ArrowUpRight className="h-4 w-4" />
               </button>

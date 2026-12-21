@@ -270,7 +270,7 @@ export default function Preloader() {
         <defs>
           <linearGradient id="ax-pre-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#0B6FB8" stopOpacity="0.7" />
-            <stop offset="1" stopColor="#0E9B78" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#0B7A5F" stopOpacity="0.7" />
           </linearGradient>
         </defs>
         <rect

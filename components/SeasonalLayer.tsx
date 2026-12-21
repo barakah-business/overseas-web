@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { siteConfig } from '@/config/site';
 import { prefersReducedMotion } from '@/lib/utils';
 
-const BALLOON_COLORS = ['#0E9B78', '#2BAE85', '#52616B', '#7FC3EF', '#8fa3bf', '#d9c9a8'];
+const BALLOON_COLORS = ['#0B7A5F', '#2BAE85', '#52616B', '#7FC3EF', '#8fa3bf', '#d9c9a8'];
 
 function makeBalloonSprite(color: string): HTMLCanvasElement {
   const c = document.createElement('canvas');

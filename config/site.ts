@@ -63,20 +63,24 @@ export const siteConfig = {
      */
     heroVideos: [
       {
-        src: 'https://videos.pexels.com/video-files/27535861/12162204_1280_720_30fps.mp4',
-        label: 'Lagos, Portugal',
+        webm: "/videos/london_lagos.webm",
+        mp4: "/videos/london_lagos.mp4",
+        label: "Lagos, Portugal",
       },
       {
-        src: 'https://videos.pexels.com/video-files/15413622/15413622-hd_1920_1080_30fps.mp4',
-        label: 'Riviera estates',
+        webm: "/videos/london_riviera.webm",
+        mp4: "/videos/london_riviera.mp4",
+        label: "Riviera estates",
       },
       {
-        src: 'https://videos.pexels.com/video-files/39638881/16898513_1920_1080_60fps.mp4',
-        label: 'Coastal Mediterranean village',
+        webm: "/videos/london_mediterranean.webm",
+        mp4: "/videos/london_mediterranean.mp4",
+        label: "Coastal Mediterranean village",
       },
       {
-        src: 'https://cdn.pixabay.com/video/2019/05/21/23857-337674800_large.mp4',
-        label: 'Aerial city in fog',
+        webm: "/videos/london_pixabay.webm",
+        mp4: "/videos/london_pixabay.mp4",
+        label: "Aerial city in fog",
       },
     ],
   },

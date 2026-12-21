@@ -155,7 +155,7 @@ export default function SpaceGlobeTour() {
       <div className="ax-container pointer-events-none relative z-10 flex h-full flex-col">
         <div className="grid flex-1 items-center gap-6 pb-4 pt-24 lg:grid-cols-12 lg:pt-16">
           {/* Overlay copy */}
-          <div className="pointer-events-auto relative lg:col-span-5">
+          <div className="pointer-events-auto relative lg:col-span-7">
             <span className="ax-vertical-label absolute -start-2 top-0 hidden text-[10px] font-semibold uppercase text-white/45 xl:block" aria-hidden="true">
               {siteConfig.brand.fullName} — our destinations
             </span>
@@ -185,7 +185,7 @@ export default function SpaceGlobeTour() {
                   <dl className="mt-5 grid grid-cols-3 divide-x divide-white/12 border-y border-white/12">
                     {facts.map((f) => (
                       <div key={f.label} className="px-3 py-3.5 first:ps-0">
-                        <dd className={cn('font-display leading-none tabular-nums', /^\d+$/.test(f.value) ? 'text-[26px]' : 'text-[19px]')}>{f.value}</dd>
+                        <dd className={cn('font-display leading-none tabular-nums', /^\d+/.test(f.value) ? 'text-[26px]' : 'text-[19px]')}>{f.value}</dd>
                         <dt className="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/50">{f.label}</dt>
                       </div>
                     ))}
@@ -244,14 +244,11 @@ export default function SpaceGlobeTour() {
             </div>
           </div>
 
-          <div className="lg:col-span-7" aria-hidden="false">
-            {/* Globe mount (three.js renders here on lg; stacked above card on mobile via order) */}
+          <div className="relative lg:col-span-5">
+            <div ref={mountRef} data-globe className="ax-globe-wrap" aria-label="Interactive globe of advisory destinations. Use the destination buttons to explore each market." role="group" />
           </div>
         </div>
       </div>
-
-      {/* Globe mount — absolutely positioned right (desktop) / stacked (mobile) */}
-      <div ref={mountRef} data-globe className="ax-globe-wrap" aria-label="Interactive globe of advisory destinations. Use the destination buttons to explore each market." role="group" />
 
       {/* Destination strip (neutral — replaces the old distance timeline) */}
       <div className="ax-container pointer-events-none relative z-10 pb-10">

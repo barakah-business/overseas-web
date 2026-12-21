@@ -169,10 +169,8 @@ export default function Hero() {
             ref={videoRef}
             autoPlay
             muted
-            loop={videos.length < 2 && siteConfig.features.heroLoop}
             playsInline
-            preload="auto"
-            src={videos[videoIndex].src}
+            preload="metadata"
             className={cn(
               'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-reveal',
               videoFading ? 'opacity-0' : 'opacity-100',
@@ -196,7 +194,10 @@ export default function Hero() {
               advancingRef.current = false;
               advanceVideo();
             }}
-          />
+          >
+            <source src={videos[videoIndex].webm} type="video/webm" />
+            <source src={videos[videoIndex].mp4} type="video/mp4" />
+          </video>
         )}
       </div>
       <div className="ax-hero-shade-top absolute inset-0" aria-hidden="true" />
