@@ -19,17 +19,41 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
     lenis?.stop();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Move focus into the drawer and restore it to the trigger on close.
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(
+        panelRef.current?.querySelectorAll<HTMLElement>(
+          'button, [href], input, [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+    const focusTimer = window.setTimeout(() => focusables()[0]?.focus(), 60);
     if (panelRef.current) {
       void waapi(panelRef.current, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: 550 });
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab') {
+        const list = focusables();
+        if (!list.length) return;
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       lenis?.start();
       window.removeEventListener('keydown', onKey);
+      previouslyFocused?.focus?.();
     };
   }, [open, onClose]);
 
@@ -85,7 +109,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
                                 window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }));
                               }
                             }}
-                            className="inline-flex flex-wrap items-center gap-2 text-ink-2 hover:text-brand-blue-deep"
+                            className="ax-hit-area inline-flex flex-wrap items-center gap-2 text-ink-2 hover:text-brand-blue-deep"
                           >
                             <span className="link-line font-medium text-ink">{m.label}</span>
                             <span className="text-xs">{m.cities.length ? m.cities.join(' · ') : 'Cities confirmed on enquiry'}</span>

@@ -85,6 +85,14 @@
 [dir="rtl"] .link-line::after { transform-origin: right; }
 a:hover > .link-line::after, a:hover .link-line::after { transform: scaleX(1); }
 
+/* Expand a link's hit area to ≥44px tall without changing its layout box */
+.ax-hit-area { position: relative; }
+.ax-hit-area::after {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
 /* ── Reveal engine states (RevealProvider adds .ax-in) ───────────────── */
 [data-reveal] {
   opacity: 0;
@@ -283,10 +291,16 @@ html.no-preloader [data-preloader] { display: none !important; }
   letter-spacing: .12em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding-block: .4rem;
+  padding-block: .85rem; /* ≥44px touch height in the desktop bar */
 }
 @media (min-width: 1680px) {
   .ax-nav-link { font-size: .78rem; letter-spacing: .18em; }
+}
+/* Hit-area width for short labels (e.g. "Home" at 38px) without layout change */
+.ax-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
 }
 .ax-nav-link::after {
   content: "";
@@ -375,6 +389,7 @@ html.no-preloader [data-preloader] { display: none !important; }
   letter-spacing: .1em;
   text-transform: uppercase;
   padding: .45rem .8rem;
+  min-height: 44px;
   border-radius: 999px;
   border: 1px solid var(--line);
   color: var(--ink-2);
@@ -425,7 +440,7 @@ html.no-preloader [data-preloader] { display: none !important; }
   color: var(--ink);
 }
 .ax-search-input:focus { outline: none; border-bottom-color: var(--brand-teal); }
-.ax-search-input::placeholder { color: rgba(59,62,64,.35); }
+.ax-search-input::placeholder { color: rgba(23,42,54,.62); }
 .ax-search mark { background: transparent; color: var(--brand-blue-deep); font-weight: 700; }
 .ax-search-kind {
   font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
@@ -575,7 +590,7 @@ html.no-preloader [data-preloader] { display: none !important; }
   pointer-events: auto;
   background: none;
   border: 0;
-  padding: 10px;
+  padding: 17px; /* 44px hit area around the 10px dot (visuals unchanged) */
 }
 .ax-globe-marker .ax-marker-dot {
   position: relative;
@@ -820,17 +835,24 @@ html.no-preloader [data-preloader] { display: none !important; }
   transition: border-color .3s var(--ease);
 }
 .ax-field:focus { outline: none; border-bottom-color: var(--brand-teal); }
-.ax-field::placeholder { color: rgba(59,62,64,.35); }
+.ax-field::placeholder { color: rgba(23,42,54,.58); }
 .ax-field.is-invalid { border-bottom-color: #c0392b; }
 .ax-consent-box {
-  width: 22px; height: 22px; flex: none;
+  /* 44px hit area; the visible 22px box is drawn inset via ::before */
+  width: 44px; height: 44px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent;
+  position: relative;
+}
+.ax-consent-box::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
   border: 1.5px solid var(--line);
   border-radius: 6px;
-  display: inline-flex; align-items: center; justify-content: center;
   transition: background .3s var(--ease), border-color .3s var(--ease);
-  background: transparent;
 }
-.ax-consent-box.is-on { background: var(--brand-grad-blue); border-color: transparent; }
+.ax-consent-box.is-on::before { background: var(--brand-grad-blue); border-color: transparent; }
 .ax-consent-box svg path { stroke-dasharray: 20; stroke-dashoffset: 20; }
 .ax-consent-box.is-on svg path { animation: ax-tick .4s var(--ease) forwards; }
 

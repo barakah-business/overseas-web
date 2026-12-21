@@ -219,7 +219,7 @@ export default function SpaceGlobeTour() {
                   )}
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={() => goTo(index - 1, true)} aria-label="Previous market" className="rounded-full border border-white/30 p-2.5 text-white transition-colors hover:border-brand-green hover:text-brand-green">
+                  <button onClick={() => goTo(index - 1, true)} aria-label="Previous market" className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green">
                     <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
                   </button>
                   <button
@@ -229,11 +229,11 @@ export default function SpaceGlobeTour() {
                     }}
                     aria-label={paused ? 'Resume tour' : 'Pause tour'}
                     aria-pressed={paused}
-                    className="rounded-full border border-white/30 p-2.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
+                    className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
                   >
                     {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
                   </button>
-                  <button onClick={() => goTo(index + 1, true)} aria-label="Next market" className="rounded-full border border-white/30 p-2.5 text-white transition-colors hover:border-brand-green hover:text-brand-green">
+                  <button onClick={() => goTo(index + 1, true)} aria-label="Next market" className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green">
                     <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
                   </button>
                 </div>
@@ -251,7 +251,7 @@ export default function SpaceGlobeTour() {
       </div>
 
       {/* Globe mount — absolutely positioned right (desktop) / stacked (mobile) */}
-      <div ref={mountRef} data-globe className="ax-globe-wrap" aria-label="Interactive globe of advisory destinations" role="img" />
+      <div ref={mountRef} data-globe className="ax-globe-wrap" aria-label="Interactive globe of advisory destinations. Use the destination buttons to explore each market." role="group" />
 
       {/* Destination strip (neutral — replaces the old distance timeline) */}
       <div className="ax-container pointer-events-none relative z-10 pb-10">

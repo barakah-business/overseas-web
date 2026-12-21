@@ -31,7 +31,7 @@ export const siteConfig = {
   tokens: {
     brandBlue: '#0B6FB8',
     brandBlueDeep: '#064C84',
-    brandTeal: '#0E9B78',
+    brandTeal: '#0B7A5F',
     brandGreen: '#2BAE85',
     ink: '#172A36',
     ink2: '#52616B',

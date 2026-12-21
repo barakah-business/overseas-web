@@ -91,7 +91,7 @@ export default function Header() {
         {/* Main bar */}
         <div onMouseLeave={scheduleCloseMega}>
           <div className="ax-container flex h-[72px] items-center justify-between gap-5 md:h-[84px]">
-            <Logo className="h-10 min-[1440px]:h-11" />
+            <Logo className="h-11" />
 
             <nav aria-label="Primary" className="hidden items-center gap-5 min-[1440px]:flex min-[1680px]:gap-7">
               {siteConfig.nav.map((link) =>
@@ -120,14 +120,14 @@ export default function Header() {
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search (press /)"
-                className="rounded-full border p-3 transition-colors"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border p-3 transition-colors"
                 style={{ borderColor: 'rgba(150,150,150,.45)' }}
               >
                 <Search className="h-4 w-4" />
               </button>
               <button
                 onClick={() => openInquiry({ subject: 'Partnerships' })}
-                className="hidden items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
+                className="hidden min-h-[44px] items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
               >
                 Become a Partner
                 <ArrowUpRight className="h-3.5 w-3.5 text-brand-teal" />
@@ -143,7 +143,7 @@ export default function Header() {
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
-                className={cn('ax-burger flex-col items-center justify-center gap-[6px] rounded-full border p-3', mobileOpen && 'is-open')}
+                className={cn('ax-burger min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[6px] rounded-full border p-3', mobileOpen && 'is-open')}
                 style={{ borderColor: 'rgba(150,150,150,.45)' }}
               >
                 <span className="ax-burger-line" />

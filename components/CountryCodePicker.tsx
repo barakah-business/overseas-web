@@ -90,7 +90,7 @@ export default function CountryCodePicker({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search country or code"
               aria-label="Search countries"
-              className="w-full bg-transparent text-sm text-ink placeholder:text-ink-2/60 focus:outline-none"
+              className="w-full bg-transparent text-sm text-ink placeholder:text-ink-2 focus:outline-none"
             />
           </div>
           <ul role="listbox" aria-label="Countries" className="max-h-60 overflow-y-auto py-1">

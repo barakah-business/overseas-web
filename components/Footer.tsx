@@ -94,7 +94,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="ax-footer-link group inline-flex items-center gap-2.5 text-sm text-paper/70">
+                  <a href={l.href} className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70">
                     <AccentLine /> <span className="link-line">{l.label}</span>
                   </a>
                 </li>
@@ -110,7 +110,7 @@ export default function Footer() {
                     <a
                       href="#properties"
                       onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }))}
-                      className="ax-footer-link group inline-flex items-center gap-2.5 text-sm text-paper/70"
+                      className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70"
                     >
                       <AccentLine /> <span className="link-line">{m.label}</span>
                     </a>
@@ -148,16 +148,16 @@ export default function Footer() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-7">
           <p className="text-xs text-paper/45">© {year} {siteConfig.brand.fullName}. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-paper/55">
-            <a href="#home" onClick={(e) => e.preventDefault()} className="transition-colors hover:text-[#7FD1AE]">
+            <a href="#home" onClick={(e) => e.preventDefault()} className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
               <span className="link-line">Privacy Policy</span>
             </a>
-            <a href="#home" onClick={(e) => e.preventDefault()} className="transition-colors hover:text-[#7FD1AE]">
+            <a href="#home" onClick={(e) => e.preventDefault()} className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
               <span className="link-line">Terms &amp; Conditions</span>
             </a>
-            <a href="#disclaimer" className="transition-colors hover:text-[#7FD1AE]">
+            <a href="#disclaimer" className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
               <span className="link-line">Disclaimer</span>
             </a>
-            <a href="#home" onClick={(e) => e.preventDefault()} className="transition-colors hover:text-[#7FD1AE]">
+            <a href="#home" onClick={(e) => e.preventDefault()} className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
               <span className="link-line">Cookie Policy</span>
             </a>
           </nav>

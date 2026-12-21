@@ -192,7 +192,7 @@ export default function FootprintBento() {
                   aria-selected={stageFilter === t.slug}
                   onClick={() => setStageFilter(t.slug)}
                   className={cn(
-                    'rounded-full border px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] transition-all',
+                    'inline-flex min-h-[44px] items-center justify-center rounded-full border px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] transition-all',
                     stageFilter === t.slug
                       ? 'border-ink bg-ink text-paper'
                       : 'border-[var(--line)] bg-transparent text-ink-2 hover:border-brand-teal hover:text-ink',

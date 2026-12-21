@@ -52,7 +52,7 @@ export default function LaunchRail({ ready }: { ready: boolean }) {
       aria-label="Featured property opportunities"
     >
       <div className="mb-4 flex items-center justify-between">
-        <span className="inline-flex items-center gap-2.5 text-[9px] font-bold uppercase leading-tight tracking-[0.2em] text-[#7FD1AE]">
+        <span className="inline-flex items-center gap-3.5 text-[9px] font-bold uppercase leading-tight tracking-[0.2em] text-[#7FD1AE]">
           <span className="ax-pulse-dot" aria-hidden="true" />
           Featured Property Opportunities
         </span>
@@ -124,14 +124,14 @@ export default function LaunchRail({ ready }: { ready: boolean }) {
           <button
             onClick={() => go(index - 1)}
             aria-label={`Previous opportunity — ${activeProject.title}`}
-            className="rounded-full border border-white/30 p-2.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
+            className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
           >
             <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
           </button>
           <button
             onClick={() => go(index + 1)}
             aria-label="Next opportunity"
-            className="rounded-full border border-white/30 p-2.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
+            className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
           >
             <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
           </button>

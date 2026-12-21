@@ -157,7 +157,7 @@ export default function InquiryModal() {
 
   const fieldErr = (key: keyof Errors) =>
     errors[key] ? (
-      <p className="mt-1.5 text-xs font-medium text-[#b03a2e]" role="alert">{errors[key]}</p>
+      <p id={`inq-${key}-error`} className="mt-1.5 text-xs font-medium text-[#b03a2e]" role="alert">{errors[key]}</p>
     ) : null;
 
   const labelCls = 'block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep';
@@ -193,7 +193,7 @@ export default function InquiryModal() {
           <button
             onClick={close}
             aria-label="Close"
-            className="absolute end-5 top-5 z-10 rounded-full border border-[var(--line)] p-2.5 text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep"
+            className="absolute end-5 top-5 z-10 rounded-full border border-[var(--line)] p-3.5 text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep"
           >
             <X className="h-4 w-4" />
           </button>
@@ -229,12 +229,12 @@ export default function InquiryModal() {
 
                 <div>
                   <label htmlFor="inq-name" className={labelCls}>Full name *</label>
-                  <input ref={firstFieldRef} id="inq-name" name="name" autoComplete="name" placeholder="Your full name" className={cn('ax-field', errors.name && 'is-invalid')} />
+                  <input ref={firstFieldRef} id="inq-name" name="name" autoComplete="name" placeholder="Your full name" aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'inq-name-error' : undefined} className={cn('ax-field', errors.name && 'is-invalid')} />
                   {fieldErr('name')}
                 </div>
                 <div>
                   <label htmlFor="inq-email" className={labelCls}>Email *</label>
-                  <input id="inq-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" className={cn('ax-field', errors.email && 'is-invalid')} />
+                  <input id="inq-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-required="true" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'inq-email-error' : undefined} className={cn('ax-field', errors.email && 'is-invalid')} />
                   {fieldErr('email')}
                 </div>
                 <div>
@@ -248,6 +248,9 @@ export default function InquiryModal() {
                       autoComplete="tel"
                       placeholder="Phone number"
                       aria-label="Phone number"
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'inq-phone-error' : undefined}
                       className={cn('ax-field flex-1', errors.phone && 'is-invalid')}
                     />
                   </div>
@@ -292,6 +295,9 @@ export default function InquiryModal() {
                     name="message"
                     rows={3}
                     placeholder="Which project or market are you interested in?"
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'inq-message-error' : undefined}
                     className={cn('ax-field resize-none', errors.message && 'is-invalid')}
                   />
                   {fieldErr('message')}
@@ -304,6 +310,8 @@ export default function InquiryModal() {
                       type="button"
                       role="checkbox"
                       aria-checked={privacyConsent}
+                      aria-invalid={Boolean(errors.privacy)}
+                      aria-describedby={errors.privacy ? 'inq-privacy-error' : undefined}
                       aria-label="Privacy policy consent (required)"
                       onClick={() => setPrivacyConsent((v) => !v)}
                       className={cn('ax-consent-box mt-0.5', privacyConsent && 'is-on')}

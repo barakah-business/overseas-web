@@ -4,7 +4,7 @@
 @theme {
   --color-brand-blue: #0b6fb8;
   --color-brand-blue-deep: #064c84;
-  --color-brand-teal: #0e9b78;
+  --color-brand-teal: #0b7a5f; /* darkened from #0E9B78: 4.86:1 on paper (was 3.22:1) */
   --color-brand-green: #2bae85;
   --color-ink: #172a36;
   --color-ink-2: #52616b;
@@ -29,7 +29,7 @@
 :root {
   --brand-blue: #0b6fb8;
   --brand-blue-deep: #064c84;
-  --brand-teal: #0e9b78;
+  --brand-teal: #0b7a5f; /* accessible text teal: 4.86:1 on paper, 5.3:1 white-on-teal */
   --brand-green: #2bae85;
   --ink: #172a36;
   --ink-2: #52616b;
@@ -42,7 +42,7 @@
   --night-2: #102f3d;
   --accent: var(--brand-teal);
   --accent-strong: var(--brand-blue);
-  --brand-grad: linear-gradient(112deg, #0b6fb8 0%, #0e9b78 100%);
+  --brand-grad: linear-gradient(112deg, #0b6fb8 0%, #0b7a5f 100%);
   --brand-grad-blue: linear-gradient(112deg, #1283cc 0%, #0b6fb8 48%, #064c84 100%);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --container: 100rem;

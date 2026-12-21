@@ -120,7 +120,7 @@ export default function SearchOverlay({
       <button
         onClick={onClose}
         aria-label="Close search"
-        className="absolute end-6 top-6 rounded-full border border-[var(--line)] p-3 text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep md:end-10 md:top-8"
+        className="absolute end-6 top-6 rounded-full border border-[var(--line)] p-3.5 text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep md:end-10 md:top-8"
       >
         <X className="h-5 w-5" />
       </button>

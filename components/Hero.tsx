@@ -264,7 +264,7 @@ export default function Hero() {
                   key={m.id}
                   href="#properties"
                   onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }))}
-                  className="group text-[13px] font-medium text-white/85 transition-colors hover:text-[#7FD1AE]"
+                  className="group inline-flex min-h-[44px] items-center text-[13px] font-medium text-white/85 transition-colors hover:text-[#7FD1AE]"
                 >
                   <span className="link-line">{m.label}</span>
                 </a>
@@ -279,7 +279,7 @@ export default function Hero() {
               <button
                 onClick={togglePlay}
                 aria-label={playing && !userPaused ? 'Pause hero video' : 'Play hero video'}
-                className="rounded-full border border-white/30 p-3 text-white transition-colors hover:border-brand-green hover:text-brand-green"
+                className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
               >
                 {playing && !userPaused ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </button>
