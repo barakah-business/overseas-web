@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ── Design tokens (single source; mirrored in config/site.ts) ────────── */
+@theme {
+  --color-ink: #3b3e40;
+  --color-ink-2: #6b6e70;
+  --color-bronze: #978b81;
+  --color-bronze-d: #7d7168;
+  --color-sand: #e6e4e0;
+  --color-sand-2: #efede9;
+  --color-card: #dfddd7;
+  --color-night: #121314;
+  --color-gold: #c9a77c;
+  --color-gold-light: #e2c08f;
+  --color-inkdeep: #171717;
+
+  --font-display: var(--font-display-next), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans-next), "Vazirmatn", ui-sans-system, system-ui, sans-serif;
+
+  --ease-reveal: cubic-bezier(.22, 1, .36, 1);
+  --radius-card: 18px;
+  --radius-mid: 12px;
+  --radius-sm: 8px;
+}
+
+:root {
+  --ink: #3b3e40;
+  --ink-2: #6b6e70;
+  --bronze: #978b81;
+  --bronze-d: #7d7168;
+  --sand: #e6e4e0;
+  --sand-2: #efede9;
+  --card: #dfddd7;
+  --line: rgba(59, 62, 64, .16);
+  --line-soft: rgba(59, 62, 64, .11);
+  --night: #121314;
+  --gold: #c9a77c;
+  --gold-light: #e2c08f;
+  --gold-grad: linear-gradient(112deg, #f3dcb4 0%, #e2c08f 48%, #c79a5e 100%);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --container: 100rem;
+}
+
+html {
+  background: #171717;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--gold);
+  color: #171717;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #171717; }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border: 2px solid #171717; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* TYPE SCALE (brief §2) */
+.ax-h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); }
+.ax-h2 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
+
+.ax-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+}
+.ax-eyebrow::after {
+  content: "";
+  width: 3.5rem;
+  height: 1px;
+  background: linear-gradient(to right, currentColor, transparent);
+  transform-origin: left;
+}
+[dir="rtl"] .ax-eyebrow::after { transform-origin: right; background: linear-gradient(to left, currentColor, transparent); }
+
+/* Container: 100rem max, padding 1rem → 2rem (≥1024) → 5rem (≥1280) */
+.ax-container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  width: 100%;
+}
+@media (min-width: 1024px) { .ax-container { padding-inline: 2rem; } }
+@media (min-width: 1280px) { .ax-container { padding-inline: 5rem; } }
+
+/* Touch / small screens: NO backdrop-filter anywhere (brief §16) */
+@media (pointer: coarse), (max-width: 1279px) {
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

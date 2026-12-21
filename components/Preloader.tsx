@@ -1,0 +1,298 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { siteConfig } from '@/config/site';
+import { waapi, wait } from '@/lib/motion';
+import { markPreloaderDone, prefersReducedMotion } from '@/lib/utils';
+
+const STORAGE_KEY = 'ax-preloader-at';
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WIPE_EASE = 'cubic-bezier(.65,0,.35,1)';
+
+/**
+ * Preloader (once per 24h — localStorage timestamp; `no-preloader`
+ * class / config flag disables it; <noscript> hides it in layout).
+ * Two dark panels + film grain; frame strokes in, shimmer meta fades,
+ * masked-gold logo reveals while the counter runs, then the logo flies
+ * to the header mark and the panels split apart.
+ * On finish it dispatches `preloader-done` — every entrance waits for it.
+ */
+export default function Preloader() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelStartRef = useRef<HTMLDivElement>(null);
+  const panelEndRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<SVGRectElement>(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const logoWrapRef = useRef<HTMLDivElement>(null);
+  const goldRef = useRef<HTMLDivElement>(null);
+  const shineRef = useRef<HTMLDivElement>(null);
+  const taglineRef = useRef<HTMLSpanElement>(null);
+  const [done, setDone] = useState(false);
+  const lockedRef = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const { brand } = siteConfig;
+
+    const unlock = () => {
+      if (!lockedRef.current) return;
+      lockedRef.current = false;
+      document.documentElement.removeAttribute('data-preloading');
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
+
+    const finish = () => {
+      if (cancelled) return;
+      unlock();
+      try {
+        localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      } catch {
+        /* private mode — preloader simply replays next visit */
+      }
+      setDone(true);
+      markPreloaderDone();
+    };
+
+    const skip = () => {
+      setDone(true);
+      markPreloaderDone();
+    };
+
+    const seenRecently = () => {
+      try {
+        const at = Number(localStorage.getItem(STORAGE_KEY) ?? 0);
+        return at > 0 && Date.now() - at < DAY_MS;
+      } catch {
+        return false;
+      }
+    };
+
+    if (
+      !siteConfig.features.preloader ||
+      document.documentElement.classList.contains('no-preloader') ||
+      seenRecently()
+    ) {
+      skip();
+      return;
+    }
+
+    const root = rootRef.current;
+    if (!root) return;
+
+    if (prefersReducedMotion()) {
+      // Simple 300ms fade only.
+      waapi(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).then(() => {
+        if (!cancelled) finish();
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    // Lock scroll (compensate scrollbar width so layout doesn't jump).
+    lockedRef.current = true;
+    document.documentElement.dataset.preloading = 'true';
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarW > 0) document.body.style.paddingRight = `${scrollbarW}px`;
+
+    const run = async () => {
+      const metas = Array.from(root.querySelectorAll<HTMLElement>('.ax-pre-meta'));
+      const alive = () => !cancelled && root.isConnected;
+
+      // 1 · Frame rectangle strokes itself (dashoffset 1 → 0, 1.4s).
+      if (frameRef.current) {
+        void waapi(
+          frameRef.current,
+          [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+          { duration: 1400, easing: WIPE_EASE },
+        );
+      }
+      // 2 · Corner meta fades in, 0.1s stagger from 0.5s.
+      metas.forEach((el, i) => {
+        void waapi(el, [{ opacity: 0 }, { opacity: 1 }], {
+          duration: 600,
+          delay: 500 + i * 100,
+        });
+      });
+
+      await wait(600);
+      if (!alive()) return;
+
+      // 3 · White mask logo fades/scales in, then GOLD layer reveals
+      //     left→right while the counter runs (ease-in-out, tabular).
+      if (logoWrapRef.current) {
+        void waapi(
+          logoWrapRef.current,
+          [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'scale(1)' }],
+          { duration: 800 },
+        );
+      }
+      await wait(120);
+      if (!alive()) return;
+
+      const counterAnim = new Promise<void>((resolve) => {
+        const start = performance.now();
+        const dur = 2200;
+        const tick = (now: number) => {
+          if (cancelled) return resolve();
+          const t = Math.min((now - start) / dur, 1);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          if (counterRef.current) {
+            counterRef.current.textContent = `${String(Math.round(eased * 100)).padStart(3, '0')} %`;
+          }
+          if (t < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+
+      if (goldRef.current) {
+        void waapi(
+          goldRef.current,
+          [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
+          { duration: 2200, easing: WIPE_EASE },
+        );
+      }
+      if (taglineRef.current) {
+        void waapi(
+          taglineRef.current,
+          [
+            { opacity: 0, letterSpacing: '.2em' },
+            { opacity: 0.9, letterSpacing: '.5em' },
+          ],
+          { duration: 1300 },
+        );
+      }
+      await counterAnim;
+      if (!alive()) return;
+
+      // 4 · Diagonal gold shine sweeps once, then hold ~750ms.
+      if (shineRef.current) {
+        await waapi(
+          shineRef.current,
+          [
+            { transform: 'translateX(-130%) skewX(-12deg)' },
+            { transform: 'translateX(130%) skewX(-12deg)' },
+          ],
+          { duration: 900, easing: WIPE_EASE },
+        );
+      }
+      await wait(750);
+      if (!alive()) return;
+
+      // 5a · Meta / tagline / frame fade out.
+      const fadeTargets: Element[] = [
+        ...metas,
+        ...(taglineRef.current ? [taglineRef.current] : []),
+        ...(frameRef.current ? [frameRef.current] : []),
+      ];
+      await Promise.all(
+        fadeTargets.map((el) => waapi(el, [{ opacity: '1' }, { opacity: 0 }], { duration: 450 })),
+      );
+      if (!alive()) return;
+
+      // 5b · Logo flies to the header logo position (measured deltas).
+      const panels: Array<Promise<void>> = [];
+      if (logoWrapRef.current) {
+        const from = logoWrapRef.current.getBoundingClientRect();
+        const target = document.querySelector<HTMLElement>('[data-nav-logo]');
+        if (target) {
+          const to = target.getBoundingClientRect();
+          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+          const scale = Math.max(to.width / Math.max(from.width, 1), 0.1);
+          await waapi(
+            logoWrapRef.current,
+            [
+              { transform: 'translate(0,0) scale(1)', opacity: 1 },
+              { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 1, offset: 0.8 },
+              { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0 },
+            ],
+            { duration: 1000, easing: 'cubic-bezier(.76,0,.24,1)' },
+          );
+        }
+      }
+      if (!alive()) return;
+
+      // 5c · Panels slide apart (start → -100%, end → +100%, physical dirs).
+      const rtl = document.documentElement.dir === 'rtl' ? -1 : 1;
+      if (panelStartRef.current) {
+        panels.push(
+          waapi(panelStartRef.current, [{ transform: 'translateX(0)' }, { transform: `translateX(${-100 * rtl}%)` }], {
+            duration: 1050,
+            delay: 350,
+            easing: WIPE_EASE,
+          }),
+        );
+      }
+      if (panelEndRef.current) {
+        panels.push(
+          waapi(panelEndRef.current, [{ transform: 'translateX(0)' }, { transform: `translateX(${100 * rtl}%)` }], {
+            duration: 1050,
+            delay: 350,
+            easing: WIPE_EASE,
+          }),
+        );
+      }
+      await Promise.all(panels);
+      if (!alive()) return;
+      finish();
+    };
+
+    void run();
+    return () => {
+      cancelled = true;
+      unlock();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (done) return null;
+
+  const { brand } = siteConfig;
+
+  return (
+    <div ref={rootRef} data-preloader role="status" aria-label="Loading" className="ax-preloader">
+      <div ref={panelStartRef} data-pre-panel="start" className="ax-pre-panel ax-pre-panel-start" />
+      <div ref={panelEndRef} data-pre-panel="end" className="ax-pre-panel ax-pre-panel-end" />
+      <div className="ax-pre-grain" aria-hidden="true" />
+
+      <svg className="ax-pre-frame" aria-hidden="true" preserveAspectRatio="none">
+        <rect
+          ref={frameRef}
+          x="0.5"
+          y="0.5"
+          width="calc(100% - 1px)"
+          height="calc(100% - 1px)"
+          fill="none"
+          stroke="rgba(245,242,236,.28)"
+          strokeWidth="1"
+          pathLength={1}
+          style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
+        />
+      </svg>
+
+      <span className="ax-pre-meta ax-pre-meta-tl ax-shimmer">{brand.est}</span>
+      <span className="ax-pre-meta ax-pre-meta-tr ax-shimmer">
+        {brand.hqCity} · {brand.hqCountry}
+      </span>
+      <span className="ax-pre-meta ax-pre-meta-bl ax-shimmer ax-pre-counter">
+        <span ref={counterRef}>000 %</span>
+      </span>
+      <span className="ax-pre-meta ax-pre-meta-br ax-shimmer">{brand.fullName}</span>
+
+      <div className="ax-pre-center">
+        <div ref={logoWrapRef} className="ax-pre-logo-wrap overflow-hidden">
+          <div className="ax-logo-mask ax-logo-white" aria-hidden="true" />
+          <div ref={goldRef} className="ax-logo-mask ax-logo-gold" aria-hidden="true" />
+          <div ref={shineRef} className="ax-pre-shine" aria-hidden="true" />
+        </div>
+        <span ref={taglineRef} className="ax-pre-tagline">
+          {brand.tagline}
+        </span>
+      </div>
+    </div>
+  );
+}

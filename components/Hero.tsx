@@ -1,0 +1,259 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import LaunchRail from './LaunchRail';
+import { markets } from '@/data/markets';
+import { siteConfig } from '@/config/site';
+import { cn, preloaderIsDone, prefersReducedMotion } from '@/lib/utils';
+
+/**
+ * Full-viewport sticky hero. Video (webm/mp4, poster fallback) pauses
+ * off-screen and retries on first interaction. On scroll the media
+ * scales 1 → 1.12 while the copy rises 22% and fades over the first
+ * 75% of hero height; the next block slides over it (see page.tsx).
+ * Entrances wait for `preloader-done`.
+ */
+export default function Hero() {
+  const rootRef = useRef<HTMLElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const magnetRef = useRef<HTMLAnchorElement>(null);
+  const userPausedRef = useRef(false);
+
+  const [ready, setReady] = useState(false);
+  const [canVideo, setCanVideo] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  /* Entrance gate */
+  useEffect(() => {
+    if (prefersReducedMotion() || preloaderIsDone()) {
+      setReady(true);
+      return;
+    }
+    setCanVideo((v) => v);
+    const onDone = () => setReady(true);
+    window.addEventListener('preloader-done', onDone, { once: true });
+    const safety = setTimeout(() => setReady(true), 7000);
+    return () => {
+      window.removeEventListener('preloader-done', onDone);
+      clearTimeout(safety);
+    };
+  }, []);
+
+  /* Video: only on good connections, never for reduced-motion users. */
+  useEffect(() => {
+    if (prefersReducedMotion() || !siteConfig.features.heroLoop) {
+      // still allow a static first frame via poster when loop is off
+    }
+    if (prefersReducedMotion()) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData) return;
+    if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return;
+    setCanVideo(true);
+  }, []);
+
+  /* Pause off-screen; retry play on first user interaction. */
+  useEffect(() => {
+    const video = videoRef.current;
+    const section = rootRef.current;
+    if (!section || !canVideo || !video) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting;
+        if (visible && !userPausedRef.current) void video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(section);
+    const retry = () => {
+      if (!userPausedRef.current) void video.play().catch(() => {});
+    };
+    window.addEventListener('pointerdown', retry, { once: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('pointerdown', retry);
+    };
+  }, [canVideo]);
+
+  /* Scroll-linked media scale + copy rise/fade. */
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const hero = rootRef.current;
+        if (!hero) return;
+        const h = hero.offsetHeight || window.innerHeight;
+        const p = Math.min(Math.max(window.scrollY / h, 0), 1);
+        if (mediaRef.current) {
+          mediaRef.current.style.transform = `scale(${1 + p * 0.12})`;
+        }
+        if (copyRef.current) {
+          copyRef.current.style.transform = `translateY(${p * 22}%)`;
+          copyRef.current.style.opacity = String(Math.max(0, 1 - p / 0.75));
+        }
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      userPausedRef.current = false;
+      setUserPaused(false);
+      void video.play().catch(() => {});
+    } else {
+      userPausedRef.current = true;
+      setUserPaused(true);
+      video.pause();
+    }
+  };
+
+  /* Magnetic hover on the primary CTA (desktop fine pointers, ≤8px/6px). */
+  const onMagnetMove = (e: React.MouseEvent) => {
+    const el = magnetRef.current;
+    if (!el || prefersReducedMotion()) return;
+    const r = el.getBoundingClientRect();
+    const dx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 8;
+    const dy = ((e.clientY - (r.top + r.height / 2)) / r.height) * 6;
+    el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+  };
+  const onMagnetLeave = () => {
+    if (magnetRef.current) magnetRef.current.style.transform = '';
+  };
+
+  const words = siteConfig.brand.tagline.split(' ');
+  const { brand, media } = siteConfig;
+
+  return (
+    <section
+      id="home"
+      ref={rootRef}
+      className={cn('ax-hero-sticky flex flex-col', ready && 'is-ready')}
+      aria-label={`${brand.fullName} — ${brand.tagline}`}
+    >
+      {/* Media */}
+      <div ref={mediaRef} className="ax-hero-media">
+        <Image src={media.heroPoster} alt="Gulf skyline at dusk" fill priority sizes="100vw" />
+        {canVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop={siteConfig.features.heroLoop}
+            playsInline
+            preload="metadata"
+            poster={media.heroPoster}
+            aria-hidden="true"
+            tabIndex={-1}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          >
+            {media.heroVideoWebm ? <source src={media.heroVideoWebm} type="video/webm" /> : null}
+            <source src={media.heroVideoMp4} type="video/mp4" />
+          </video>
+        )}
+      </div>
+      <div className="ax-hero-shade-top absolute inset-0" aria-hidden="true" />
+      <div className="ax-hero-shade-start absolute inset-0" aria-hidden="true" />
+      <div className="ax-hero-shade-bottom absolute inset-0" aria-hidden="true" />
+
+      {/* Copy */}
+      <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14">
+        <div ref={copyRef} className="grid items-end gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="ax-hero-fade ax-eyebrow text-gold-light">
+              {brand.heroEyebrow}
+            </p>
+            <h1 aria-label={brand.tagline} className="ax-h1 mt-6 font-display font-light leading-[1.04] tracking-[-0.01em] text-[#f5f2ec]">
+              <span aria-hidden="true">
+                {words.map((w, i) => (
+                  <span key={i} className="ax-hero-word" style={{ '--i': i } as React.CSSProperties}>
+                    {w}
+                    {i === words.length - 1 ? '' : ' '}
+                  </span>
+                ))}
+              </span>
+            </h1>
+            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+              Residences, waterfronts, hotels and districts composed across five markets — built slowly,
+              finished meticulously, and held to one standard since 2008.
+            </p>
+            <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3">
+              <a
+                ref={magnetRef}
+                href="#projects"
+                onMouseMove={onMagnetMove}
+                onMouseLeave={onMagnetLeave}
+                className="ax-btn ax-btn-glass ax-magnetic"
+              >
+                <ArrowUpRight className="h-4 w-4" />
+                Explore projects
+              </a>
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('ax:open-inquiry'))}
+                className="ax-btn ax-btn-dark"
+              >
+                <ArrowUpRight className="h-4 w-4" />
+                Inquire now
+              </button>
+            </div>
+          </div>
+
+          <div className="ax-hero-fade ax-hero-fade-d3 hidden lg:col-span-5 lg:block">
+            <LaunchRail ready={ready} />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="relative z-10 border-t border-white/15 bg-black/25 backdrop-blur-md">
+        <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3">
+          <nav aria-label="Markets" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Markets</span>
+            {markets.map((m) => (
+              <a
+                key={m.slug}
+                href="#projects"
+                onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.slug }))}
+                className="group text-[13px] font-medium text-white/85 transition-colors hover:text-gold-light"
+              >
+                <span className="link-line">{m.name}</span>
+                <sup className="ms-1 font-semibold text-gold-light tabular-nums">{m.projectCount}</sup>
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-5">
+            <span className="hidden items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55 sm:inline-flex" aria-hidden="true">
+              Scroll to explore
+              <span className="ax-drip-line !h-9" />
+            </span>
+            {canVideo && (
+              <button
+                onClick={togglePlay}
+                aria-label={playing && !userPaused ? 'Pause hero video' : 'Play hero video'}
+                className="rounded-full border border-white/30 p-3 text-white transition-colors hover:border-gold-light hover:text-gold-light"
+              >
+                {playing && !userPaused ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+      <span className="link-line sr-only" aria-hidden="true" />
+    </section>
+  );
+}
