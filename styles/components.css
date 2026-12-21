@@ -218,6 +218,28 @@ html.no-preloader [data-preloader] { display: none !important; }
 }
 [dir="rtl"] .ax-pre-progress > span { transform-origin: right; }
 
+/* ── Logo: black-and-white by default, full colour on hover/focus ────── */
+.ax-logo-svg {
+  filter: grayscale(1) contrast(1.06);
+  opacity: .94;
+  transition: filter .65s var(--ease), opacity .65s var(--ease), transform .5s var(--ease);
+}
+.ax-logo-svg-light {
+  /* Night variant: pure-white silhouette until hovered */
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: .92;
+}
+.ax-logo-link:hover .ax-logo-svg,
+.ax-logo-link:focus-visible .ax-logo-svg {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-1px);
+}
+@media (hover: none) {
+  /* Touch: no hover state — always show the artwork in colour */
+  .ax-logo-svg, .ax-logo-svg-light { filter: none; opacity: 1; }
+}
+
 /* ════════════════════════════════════════════════════════════════════════
    HEADER (paper-frosted from the start)
    ════════════════════════════════════════════════════════════════════════ */

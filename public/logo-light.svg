@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="120" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5DB3E8"/>
-      <stop offset="1" stop-color="#2BAE85"/>
-    </linearGradient>
-  </defs>
-  <path d="M8 44 C34 14 72 8 110 26 C74 30 48 42 28 62 C20 70 14 58 23 48 C29 41 36 39 42 41" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="102" cy="24" r="5" fill="#2BAE85"/>
-  <text x="124" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#F7F5F0">Overseas Property</text>
-  <text x="125" y="57" font-family="Arial, sans-serif" font-size="9.5" letter-spacing="2.6" fill="#9FC3D9">&amp; BUSINESS CONSULTANTS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" fill="none">
+  <g transform="translate(0,8)">
+    <path fill="#7FC3EF" d="M8 50 C12 22 44 6 76 8 C96 10 112 20 116 34 C117 40 112 46 104 48 C108 38 100 26 82 21 C54 13 24 28 14 52 C11 58 7 58 8 50 Z"/>
+    <path fill="#2BAE85" d="M14 42 C20 64 48 78 76 76 C100 74 118 60 122 42 C123 34 118 28 112 28 C116 44 106 62 82 68 C56 74 28 62 18 44 C15 39 12 38 14 42 Z"/>
+    <path d="M28 48 C44 64 72 68 94 58 C104 53 110 46 112 38" fill="none" stroke="#2BAE85" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="92" textLength="268" lengthAdjust="spacingAndGlyphs" fill="#7FC3EF" font-family="'Segoe Script','Comic Sans MS',cursive" font-size="78" font-weight="700">verseas</text>
+  <text x="58" y="136" textLength="336" lengthAdjust="spacingAndGlyphs" fill="#F7F5F0" font-family="'Segoe Script','Comic Sans MS',cursive" font-size="30">Properties &amp; Business Consultants</text>
 </svg>

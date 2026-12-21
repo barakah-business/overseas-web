@@ -35,7 +35,12 @@ export const brandConfig = {
     noResults: 'No results found. Try another location, destination or keyword.',
   },
 
-  /** Drop the supplied logo files at these paths (public/) to rebrand instantly. */
+  /**
+   * Primary site lockup is the inline SVG recreation in components/Logo.tsx
+   * (B/W by default → colour on hover). These public/ files are matching
+   * standalone variants for external use (documents, social, favicon source);
+   * drop the supplied master files over them to rebrand instantly.
+   */
   logo: {
     light: '/logo-light.svg',
     dark: '/logo-dark.svg',

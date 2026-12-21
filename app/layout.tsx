@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Manrope, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Newsreader, Manrope, IBM_Plex_Sans_Arabic, Caveat } from 'next/font/google';
 import './globals.css';
 import '@/styles/components.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
@@ -33,6 +33,15 @@ const sans = Manrope({
   display: 'swap',
   fallback: ['Arial', 'sans-serif'],
   adjustFontFallback: true,
+});
+
+/** Handwritten script for the logo lockup recreation (Logo.tsx). */
+const script = Caveat({
+  subsets: ['latin'],
+  weight: ['500', '700'],
+  variable: '--font-script-next',
+  display: 'swap',
+  fallback: ['cursive'],
 });
 
 const arabic = IBM_Plex_Sans_Arabic({
@@ -96,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       dir="ltr"
-      className={`${display.variable} ${sans.variable} ${arabic.variable}${brandConfig.features.preloaderEnabled ? '' : ' no-preloader'}`}
+      className={`${display.variable} ${sans.variable} ${arabic.variable} ${script.variable}${brandConfig.features.preloaderEnabled ? '' : ' no-preloader'}`}
     >
       <head>
         <noscript>

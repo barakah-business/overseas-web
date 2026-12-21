@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { LogoMark } from './Logo';
 import { brandConfig } from '@/config/brand';
 import { waapi, wait } from '@/lib/motion';
 import { markPreloaderDone, prefersReducedMotion } from '@/lib/utils';
@@ -217,9 +217,11 @@ export default function Preloader() {
         const target = document.querySelector<HTMLElement>('[data-nav-logo]');
         if (target) {
           const to = target.getBoundingClientRect();
-          const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+          // Land on the swoosh mark itself (left ~32% of the lockup), not the whole wordmark.
+          const markW = to.width * 0.32;
+          const dx = to.left + markW / 2 - (from.left + from.width / 2);
           const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-          const scale = Math.max(Math.min(to.width, 190) / Math.max(from.width, 1), 0.08);
+          const scale = Math.max(markW / Math.max(from.width, 1), 0.08);
           await waapi(
             logoWrapRef.current,
             [
@@ -282,9 +284,11 @@ export default function Preloader() {
 
       <div className="ax-pre-center">
         <div ref={logoWrapRef} className="ax-pre-logo-wrap">
-          <Image src={brandConfig.logo.mark} alt="" width={260} height={156} className="ax-pre-logo-base" priority />
-          <div ref={topLogoRef} className="ax-pre-logo-top">
-            <Image src={brandConfig.logo.mark} alt={brandConfig.publicName} width={260} height={156} className="h-full w-full" priority />
+          <div className="ax-pre-logo-base" aria-hidden="true">
+            <LogoMark className="h-full w-full" />
+          </div>
+          <div ref={topLogoRef} className="ax-pre-logo-top" role="img" aria-label={brandConfig.publicName}>
+            <LogoMark className="h-full w-full" />
           </div>
         </div>
         <span ref={taglineRef} className="ax-pre-tagline">
