@@ -6,62 +6,20 @@ import { cn } from '@/lib/utils';
  * Supplied Overseas Property & Business Consultants logo
  * (master: public/image.png; variants in config/site.ts → logo).
  *
- * Hover/focus animation (single component, header + footer):
- *  · Resting: greyscale raster (night variant: white silhouette).
- *  · Hover/focus-visible: the oval swoosh traces itself via SVG
- *    stroke-dashoffset (blue, then teal delayed ~120ms, 800ms total),
- *    then the full-colour layer blooms from the oval centre via
- *    clip-path ellipse (700ms, after the trace); whole logo lifts
- *    translateY(-1px) scale(1.015). Leave reverses in ~450ms.
- *  · prefers-reduced-motion: 150ms opacity crossfade only.
+ * Single component reused in header, footer, mobile drawer and (via
+ * LogoMark) the preloader. Animation is hover/focus-only:
+ *  · Resting: refined greyscale raster (night variant: white silhouette).
+ *  · Hover / :focus-visible: full-colour layer revealed by one
+ *    clip-path ellipse bloom from the oval centre — 340ms,
+ *    cubic-bezier(.22,1,.36,1), no delay, no scale/translate.
+ *    (Raster elliptical form of the circle bloom; same timing.)
+ *  · Leave/blur: same 340ms reverse.
+ *  · prefers-reduced-motion: 120ms opacity crossfade, no clip-path.
  *  · Touch (no hover): colour always visible.
- * Never triggered by scroll or header state.
+ * Never triggered by scroll or header state changes.
  */
 const LOCKUP = { width: 1200, height: 405 };
 const MARK = { width: 435, height: 298 };
-
-/** Swoosh stroke paths (blue upper arc, teal lower arcs) — draw on hover/preloader. */
-export function LogoSwooshStroke({
-  variant = 'color',
-  className,
-}: {
-  variant?: 'color' | 'light';
-  className?: string;
-}) {
-  const blue = variant === 'light' ? '#7FC3EF' : '#0B6FB8';
-  const teal = variant === 'light' ? '#2BAE85' : '#0E9B78';
-  return (
-    <svg viewBox="0 0 435 298" className={className} aria-hidden="true" focusable="false" preserveAspectRatio="none">
-      <path
-        className="ax-swoosh-path ax-swoosh-blue"
-        d="M25 177 C43 71 155 21 261 32 C317 39 366 78 379 135"
-        fill="none"
-        stroke={blue}
-        strokeWidth="16"
-        strokeLinecap="round"
-        pathLength={1}
-      />
-      <path
-        className="ax-swoosh-path ax-swoosh-teal"
-        d="M43 142 C68 220 162 270 249 263 C317 256 373 206 385 142"
-        fill="none"
-        stroke={teal}
-        strokeWidth="16"
-        strokeLinecap="round"
-        pathLength={1}
-      />
-      <path
-        className="ax-swoosh-path ax-swoosh-teal"
-        d="M81 170 C137 227 236 241 305 199 C335 177 354 152 360 124"
-        fill="none"
-        stroke={teal}
-        strokeWidth="11"
-        strokeLinecap="round"
-        pathLength={1}
-      />
-    </svg>
-  );
-}
 
 /** Swoosh mark (raster crop) — preloader and compact placements. */
 export function LogoMark({
@@ -108,18 +66,13 @@ export default function Logo({
           priority={variant === 'color'}
           className={cn('ax-logo-base-img absolute inset-0 h-full w-full', variant === 'light' && 'ax-logo-base-light')}
         />
-        {/* Colour layer, blooms from the oval on hover */}
+        {/* Colour layer — single oval clip bloom on hover/focus */}
         <Image
           src={src}
           alt=""
           width={LOCKUP.width}
           height={LOCKUP.height}
           className="ax-logo-colour absolute inset-0 h-full w-full"
-        />
-        {/* Swoosh trace overlay */}
-        <LogoSwooshStroke
-          variant={variant}
-          className="absolute left-0 top-[7%] h-[58%] w-[33%]"
         />
         <span className="sr-only">{siteConfig.logo.alt}</span>
       </span>

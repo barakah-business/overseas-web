@@ -195,11 +195,9 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-pre-logo-top {
   position: absolute;
   inset: 0;
-  clip-path: circle(0% at 22% 48%);
+  clip-path: ellipse(0% 0% at 42% 50%);
+  transition: clip-path 340ms cubic-bezier(.22,1,.36,1);
 }
-.ax-pre-swoosh .ax-swoosh-blue { animation: ax-swoosh-draw 1.15s var(--ease) .25s forwards; }
-.ax-pre-swoosh .ax-swoosh-teal { animation: ax-swoosh-draw 1.15s var(--ease) .37s forwards; }
-@keyframes ax-swoosh-draw { to { stroke-dashoffset: 0; } }
 .ax-pre-shine {
   position: absolute;
   inset: -10% -30%;
@@ -239,52 +237,28 @@ html.no-preloader [data-preloader] { display: none !important; }
 }
 .ax-header.is-solid .ax-nav-link { color: var(--ink); }
 
-/* ── Logo hover: swoosh traces, colour blooms from the oval ──────────── */
-.ax-logo-link { transition: transform .45s var(--ease); }
+/* ── Logo hover: single oval clip bloom (340ms, no delay/scale) ─────── */
 .ax-logo-base-img {
   filter: grayscale(1) contrast(1.06);
   opacity: .95;
-  transition: opacity .45s var(--ease);
 }
 .ax-logo-base-light { filter: grayscale(1) brightness(0) invert(1); }
 .ax-logo-colour {
-  clip-path: ellipse(0% 0% at 20% 48%);
-  transition: clip-path .45s var(--ease);
-}
-.ax-swoosh-path {
-  fill: none;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset .45s var(--ease);
-}
-.ax-logo-link:hover,
-.ax-logo-link:focus-visible { transform: translateY(-1px) scale(1.015); }
-.ax-logo-link:hover .ax-swoosh-blue,
-.ax-logo-link:focus-visible .ax-swoosh-blue {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset .8s var(--ease);
-}
-.ax-logo-link:hover .ax-swoosh-teal,
-.ax-logo-link:focus-visible .ax-swoosh-teal {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset .8s var(--ease) .12s;
+  clip-path: ellipse(0% 0% at 20% 50%);
+  transition: clip-path 340ms cubic-bezier(.22,1,.36,1);
 }
 .ax-logo-link:hover .ax-logo-colour,
 .ax-logo-link:focus-visible .ax-logo-colour {
-  clip-path: ellipse(150% 150% at 20% 48%);
-  transition: clip-path .7s var(--ease) .8s;
+  clip-path: ellipse(150% 150% at 20% 50%);
 }
 @media (hover: none) {
   .ax-logo-colour { clip-path: none; }
-  .ax-swoosh-path { opacity: 0; }
   .ax-logo-base-img { filter: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ax-logo-link:hover, .ax-logo-link:focus-visible { transform: none; }
-  .ax-logo-colour { opacity: 0; transition: opacity .15s linear; }
+  .ax-logo-colour { clip-path: none; opacity: 0; transition: opacity 120ms linear; }
   .ax-logo-link:hover .ax-logo-colour,
-  .ax-logo-link:focus-visible .ax-logo-colour { opacity: 1; transition: opacity .15s linear; }
-  .ax-swoosh-path { opacity: 0; transition: none; }
+  .ax-logo-link:focus-visible .ax-logo-colour { opacity: 1; transition: opacity 120ms linear; }
 }
 
 /* Utility bar */
