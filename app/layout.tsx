@@ -70,6 +70,7 @@ export const metadata: Metadata = {
     images: [brandConfig.media.heroPoster],
   },
   robots: { index: true, follow: true },
+  icons: { icon: '/favicon.png' },
 };
 
 export const viewport: Viewport = {

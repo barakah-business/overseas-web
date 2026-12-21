@@ -5,7 +5,7 @@ Keys out the opaque off-white background, trims, and writes:
   public/logo-light.png       pale recolour (night surfaces)   1200px wide
   public/logo-mark.png        swoosh-O crop, colour            460px wide
   public/logo-mark-light.png  swoosh-O crop, pale              460px wide
-  app/icon.png                favicon tile (mark on paper)     512px
+  public/favicon.png          favicon tile (mark on paper)     512px
 
 Usage:  pip install pillow numpy  (or --target a local dir)
         python3 scripts/make-logo-variants.py
@@ -85,8 +85,8 @@ def main():
     mh = round(mark_im.height * mw / mark_im.width)
     mark_im = mark_im.resize((mw, mh), Image.LANCZOS)
     tile.alpha_composite(mark_im, ((512 - mw) // 2, (512 - mh) // 2))
-    tile.save(ROOT / 'app' / 'icon.png', optimize=True)
-    print('app/icon.png: 512x512')
+    tile.save(ROOT / 'public' / 'favicon.png', optimize=True)
+    print('public/favicon.png: 512x512')
 
 
 if __name__ == '__main__':
