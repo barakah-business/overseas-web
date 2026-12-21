@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import LaunchRail from './LaunchRail';
 import { markets } from '@/data/markets';
@@ -9,8 +8,9 @@ import { siteConfig } from '@/config/site';
 import { cn, preloaderIsDone, prefersReducedMotion } from '@/lib/utils';
 
 /**
- * Full-viewport sticky hero. Video (webm/mp4, poster fallback) pauses
- * off-screen and retries on first interaction. On scroll the media
+ * Full-viewport sticky hero. A 4-clip video playlist (config media.heroVideos)
+ * crossfades every dwell.heroVideoSegmentMs or on clip end; pauses off-screen
+ * and retries on first interaction. Poster fallback until first frame. On scroll the media
  * scales 1 → 1.12 while the copy rises 22% and fades over the first
  * 75% of hero height; the next block slides over it (see page.tsx).
  * Entrances wait for `preloader-done`.
@@ -27,6 +27,22 @@ export default function Hero() {
   const [canVideo, setCanVideo] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [videoIndex, setVideoIndex] = useState(0);
+  const [videoFading, setVideoFading] = useState(false);
+  const advancingRef = useRef(false);
+
+  const videos = siteConfig.media.heroVideos;
+  const segmentSec = siteConfig.dwell.heroVideoSegmentMs / 1000;
+
+  /** Crossfade to the next playlist clip (no-op while already advancing/paused). */
+  const advanceVideo = useCallback(() => {
+    if (advancingRef.current || userPausedRef.current || videos.length < 2) return;
+    advancingRef.current = true;
+    setVideoFading(true);
+    window.setTimeout(() => {
+      setVideoIndex((i) => (i + 1) % videos.length);
+    }, 650);
+  }, [videos.length]);
 
   /* Entrance gate */
   useEffect(() => {
@@ -46,10 +62,7 @@ export default function Hero() {
 
   /* Video: only on good connections, never for reduced-motion users. */
   useEffect(() => {
-    if (prefersReducedMotion() || !siteConfig.features.heroLoop) {
-      // still allow a static first frame via poster when loop is off
-    }
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !siteConfig.features.heroLoop) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     if (conn?.saveData) return;
     if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return;
@@ -78,7 +91,7 @@ export default function Hero() {
       io.disconnect();
       window.removeEventListener('pointerdown', retry);
     };
-  }, [canVideo]);
+  }, [canVideo, videoIndex]);
 
   /* Scroll-linked media scale + copy rise/fade. */
   useEffect(() => {
@@ -147,25 +160,43 @@ export default function Hero() {
     >
       {/* Media */}
       <div ref={mediaRef} className="ax-hero-media">
-        <Image src={media.heroPoster} alt="City skyline at dusk" fill priority sizes="100vw" />
-        {canVideo && (
+        {/* Plain <img>: the Pexels preview 400s through next/image's optimizer */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={media.heroPoster} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+        {canVideo && videos[videoIndex] && (
           <video
+            key={videoIndex}
             ref={videoRef}
             autoPlay
             muted
-            loop={siteConfig.features.heroLoop}
+            loop={videos.length < 2 && siteConfig.features.heroLoop}
             playsInline
             preload="auto"
-            className="absolute inset-0 h-full w-full object-cover"
+            src={videos[videoIndex].src}
+            className={cn(
+              'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-reveal',
+              videoFading ? 'opacity-0' : 'opacity-100',
+            )}
             poster={media.heroPoster}
             aria-hidden="true"
             tabIndex={-1}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-          >
-            {media.heroVideoWebm ? <source src={media.heroVideoWebm} type="video/webm" /> : null}
-            <source src={media.heroVideoMp4} type="video/mp4" />
-          </video>
+            onCanPlay={() => {
+              advancingRef.current = false;
+              setVideoFading(false);
+              if (!userPausedRef.current) void videoRef.current?.play().catch(() => {});
+            }}
+            onTimeUpdate={() => {
+              const v = videoRef.current;
+              if (v && v.currentTime >= segmentSec) advanceVideo();
+            }}
+            onEnded={advanceVideo}
+            onError={() => {
+              advancingRef.current = false;
+              advanceVideo();
+            }}
+          />
         )}
       </div>
       <div className="ax-hero-shade-top absolute inset-0" aria-hidden="true" />

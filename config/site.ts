@@ -53,16 +53,32 @@ export const siteConfig = {
   },
 
   media: {
+    // First-frame poster of the opening playlist clip (Lagos).
     heroPoster:
-      'https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=2400&auto=format&fit=crop',
-    // Hero film: Pexels "Aerial View of Coastal Mediterranean Village Homes"
-    // (royalty-free). Alternates supplied by client, ready to swap in:
-    //  - Lagos, Portugal:  https://videos.pexels.com/video-files/27535861/12162205_1920_1080_30fps.mp4
-    //  - Riviera estates:  https://videos.pexels.com/video-files/15413622/15413622-hd_1920_1080_30fps.mp4
-    //  - Foggy aerial city (Pixabay): https://cdn.pixabay.com/video/2019/05/21/23857-337674800_large.mp4
-    heroVideoMp4:
-      'https://videos.pexels.com/video-files/39638881/16898513_1920_1080_60fps.mp4',
-    heroVideoWebm: '',
+      'https://images.pexels.com/videos/27535861/pictures/preview-0.jpg',
+    /**
+     * Hero playlist — cycles with a crossfade every `dwell.heroVideoSegmentMs`
+     * (or on clip end if shorter). Royalty-free sources supplied by the client:
+     * Pexels Lagos/Riviera/Mediterranean + Pixabay foggy aerial city.
+     */
+    heroVideos: [
+      {
+        src: 'https://videos.pexels.com/video-files/27535861/12162204_1280_720_30fps.mp4',
+        label: 'Lagos, Portugal',
+      },
+      {
+        src: 'https://videos.pexels.com/video-files/15413622/15413622-hd_1920_1080_30fps.mp4',
+        label: 'Riviera estates',
+      },
+      {
+        src: 'https://videos.pexels.com/video-files/39638881/16898513_1920_1080_60fps.mp4',
+        label: 'Coastal Mediterranean village',
+      },
+      {
+        src: 'https://cdn.pixabay.com/video/2019/05/21/23857-337674800_large.mp4',
+        label: 'Aerial city in fog',
+      },
+    ],
   },
 
   seo: {
@@ -90,6 +106,7 @@ export const siteConfig = {
   /** Dwell times (ms) — unchanged motion timings. */
   dwell: {
     heroRailMs: 5000,
+    heroVideoSegmentMs: 14000,
     globeTourMs: 7000,
     newsMs: 6000,
   },
