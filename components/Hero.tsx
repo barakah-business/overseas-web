@@ -155,7 +155,8 @@ export default function Hero() {
             muted
             loop={siteConfig.features.heroLoop}
             playsInline
-            preload="metadata"
+            preload="auto"
+            className="absolute inset-0 h-full w-full object-cover"
             poster={media.heroPoster}
             aria-hidden="true"
             tabIndex={-1}
