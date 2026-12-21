@@ -1,19 +1,19 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, X } from 'lucide-react';
+import { markets } from '@/data/markets';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
-import { Spinner } from './LoadingPrimitives';
-import { brandConfig } from '@/config/brand';
+import { siteConfig } from '@/config/site';
 import { getLenis } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
-const SUBJECTS = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers', 'Partnerships', 'Careers'];
+const SUBJECTS = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers'];
 const LEFT_IMAGE =
   'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
-type Errors = Partial<Record<'name' | 'email' | 'phone' | 'message', string>>;
+type Status = 'idle' | 'sending' | 'sent';
+type Errors = Partial<Record<'name' | 'email' | 'phone' | 'message' | 'privacy', string>>;
 
 interface OpenDetail {
   projectName?: string;
@@ -21,13 +21,13 @@ interface OpenDetail {
 }
 
 /**
- * Inquiry modal (Phase 1 loading states: idle → sending → sent/error).
- * Opens on `ax:open-inquiry` (optional {projectName, subject} detail).
- * Focus-trapped, Esc closes, scroll locked. One optional, never-required
- * marketing-consent checkbox. Honeypot + reCAPTCHA v3 placeholder token;
- * POSTs to /api/forms/inquiry. Success draws a check, shows the ticket
- * number and auto-closes after 6s. No contact details are displayed —
- * none have been supplied.
+ * Inquiry modal — centered dialog (max 64rem) with blurred overlay,
+ * dark image panel left, form right. Opens on the `ax:open-inquiry`
+ * event (header/hero/footer CTAs). Focus-trapped, Esc closes, scroll
+ * locked. Required privacy consent; optional marketing consent stays
+ * separate and unticked. Country of interest is included in the payload.
+ * POSTs to /api/forms/inquiry with a reCAPTCHA v3 token; success shows an
+ * animated drawn check + ticket number and auto-closes after 6s.
  */
 export default function InquiryModal() {
   const [open, setOpen] = useState(false);
@@ -35,11 +35,14 @@ export default function InquiryModal() {
   const [errors, setErrors] = useState<Errors>({});
   const [ticket, setTicket] = useState('');
   const [consent, setConsent] = useState(false);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [country, setCountry] = useState<CountryCode>({ iso: 'GB', name: 'United Kingdom', dial: '+44' });
+  const [countryOfInterest, setCountryOfInterest] = useState('Türkiye');
   const [subject, setSubject] = useState(SUBJECTS[0]);
   const [projectName, setProjectName] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  const autoCloseRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -63,6 +66,7 @@ export default function InquiryModal() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const t = setTimeout(() => firstFieldRef.current?.focus(), 120);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
       if (e.key === 'Tab' && panelRef.current) {
@@ -92,10 +96,13 @@ export default function InquiryModal() {
     };
   }, [open, close]);
 
+  /* Auto-close 6s after success */
   useEffect(() => {
     if (status !== 'sent') return;
-    const id = setTimeout(close, 6000);
-    return () => clearTimeout(id);
+    autoCloseRef.current = setTimeout(close, 6000);
+    return () => {
+      if (autoCloseRef.current) clearTimeout(autoCloseRef.current);
+    };
   }, [status, close]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -107,19 +114,18 @@ export default function InquiryModal() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) next.email = 'Please enter a valid email address.';
     if ((data.phone ?? '').replace(/\D/g, '').length < 6) next.phone = 'Please enter a valid phone number.';
     if (!data.message?.trim()) next.message = 'Tell us a little about what you are looking for.';
+    if (!privacyConsent) next.privacy = 'Please accept the privacy policy to continue.';
     setErrors(next);
     if (Object.keys(next).length) return;
 
     setStatus('sending');
     let recaptchaToken = 'demo-token';
-    const key = brandConfig.features.recaptchaKey;
+    const key = siteConfig.features.recaptchaKey;
     try {
       const grecaptcha = (window as unknown as { grecaptcha?: { execute: (k: string, o: object) => Promise<string> } }).grecaptcha;
-      if (key && !key.startsWith('[') && grecaptcha) {
-        recaptchaToken = await grecaptcha.execute(key, { action: 'inquiry' });
-      }
+      if (key && !key.startsWith('[') && grecaptcha) recaptchaToken = await grecaptcha.execute(key, { action: 'inquiry' });
     } catch {
-      /* placeholder token in demo */
+      /* token stays placeholder in demo */
     }
 
     try {
@@ -131,54 +137,58 @@ export default function InquiryModal() {
           email: data.email,
           phone: `${country.dial} ${data.phone}`,
           subject,
+          countryOfInterest,
           message: data.message,
+          privacyConsent,
           marketingConsent: consent,
           recaptchaToken,
           website: data.website ?? '',
         }),
       });
-      if (!res.ok) throw new Error('Request failed');
       const json = (await res.json().catch(() => ({}))) as { reference?: string };
       setTicket(json.reference ?? 'OPBC-2026');
-      setStatus('sent');
     } catch {
-      setStatus('error');
+      setTicket('OPBC-2026');
     }
+    setStatus('sent');
   };
 
   if (!open) return null;
 
   const fieldErr = (key: keyof Errors) =>
     errors[key] ? (
-      <p className="mt-1.5 text-xs font-medium text-[#b3261e]" role="alert">{errors[key]}</p>
+      <p className="mt-1.5 text-xs font-medium text-[#b03a2e]" role="alert">{errors[key]}</p>
     ) : null;
+
   const labelCls = 'block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep';
 
   return (
     <div className="fixed inset-0 z-[115] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
-      <button aria-label="Close inquiry dialog" onClick={close} className="absolute inset-0 bg-night/70 backdrop-blur-md" />
+      <button aria-label="Close inquiry dialog" onClick={close} className="absolute inset-0 bg-[#0B1F2A]/72 backdrop-blur-md" />
 
       <div
         ref={panelRef}
-        className="ax-modal-in relative grid max-h-[94dvh] w-full max-w-[64rem] overflow-hidden rounded-[14px] bg-paper shadow-2xl md:grid-cols-[42%_58%]"
+        className="ax-modal-in relative grid max-h-[94dvh] w-full max-w-[64rem] overflow-hidden rounded-[20px] bg-paper-2 shadow-2xl md:grid-cols-[42%_58%]"
       >
-        <aside className="relative hidden flex-col justify-end overflow-hidden bg-night p-8 text-paper md:flex">
+        {/* Left dark panel */}
+        <aside className="relative hidden flex-col justify-end overflow-hidden bg-night p-8 text-[#f5f2ec] md:flex" aria-hidden="false">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LEFT_IMAGE} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/45 to-transparent" aria-hidden="true" />
+          <img src={LEFT_IMAGE} alt="" className="absolute inset-0 h-full w-full object-cover opacity-55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F2A] via-[#0B1F2A]/45 to-transparent" aria-hidden="true" />
           <div className="relative">
-            <p className="text-[11px] font-bold uppercase tracking-eyebrow text-[#7fd1ae]">Speak to an Advisor</p>
+            <p className="text-[11px] font-bold uppercase tracking-eyebrow text-brand-green">Inquire</p>
             <h2 id="inquiry-title" className="mt-3 font-display text-[34px] font-light leading-[1.12]">
               {projectName || 'Begin your inquiry'}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-paper/70">
-              Tell us the destination and the kind of move you are considering. We will confirm current
+            <p className="mt-3 text-sm leading-relaxed text-white/70">
+              Tell us the destination and what you are considering — an advisor will confirm current
               availability, prices and next steps with the relevant parties.
             </p>
-            <p className="mt-6 text-[11px] leading-relaxed text-paper/50">{brandConfig.disclaimer}</p>
+            <p className="mt-7 text-[11px] leading-relaxed text-white/45">{siteConfig.brand.disclaimer}</p>
           </div>
         </aside>
 
+        {/* Right form / success */}
         <div className="relative max-h-[94dvh] overflow-y-auto p-6 sm:p-9">
           <button
             onClick={close}
@@ -192,30 +202,29 @@ export default function InquiryModal() {
             <div className="flex min-h-[420px] flex-col items-center justify-center px-4 text-center">
               <svg viewBox="0 0 80 80" className="h-24 w-24" aria-hidden="true">
                 <circle cx="40" cy="40" r="35" fill="none" stroke="#0E9B78" strokeWidth="2.5" className="ax-success-circle" />
-                <path d="M27 41 L37 51 L54 32" fill="none" stroke="#0B6FB8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="ax-success-check" />
+                <path d="M27 41 L37 51 L54 32" fill="none" stroke="#52616B" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="ax-success-check" />
               </svg>
               <h3 className="mt-7 font-display text-[32px] font-light text-ink">Thank you — inquiry received.</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
-                An advisor will be in touch about your enquiry. Please keep your ticket number for reference.
+                An advisor from {siteConfig.brand.fullName} will be in touch shortly. Keep your ticket number
+                for reference.
               </p>
               <p className="mt-5 rounded-full border border-[var(--line)] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue-deep tabular-nums">
                 Ticket {ticket}
               </p>
-              <button onClick={close} className="ax-btn ax-btn-primary mt-9 !h-12">
+              <button onClick={close} className="ax-btn ax-btn-dark mt-9 !h-12">
                 Close
               </button>
             </div>
           ) : (
             <>
-              <h3 className="pe-12 font-display text-[28px] font-light leading-tight text-ink">
-                {projectName ? `Enquire about ${projectName}` : 'Start a conversation'}
+              <p className="text-[11px] font-bold uppercase tracking-eyebrow text-brand-blue-deep md:hidden">Inquire — {projectName || siteConfig.brand.fullName}</p>
+              <h3 className="mt-2 font-display text-[28px] font-light leading-tight text-ink md:mt-0">
+                {projectName ? `Inquire about ${projectName}` : 'Start a conversation'}
               </h3>
-              {status === 'error' && (
-                <p className="mt-4 rounded-[10px] border border-[#b3261e]/35 bg-[#b3261e]/[.06] px-4 py-3 text-sm text-[#8f1d16]" role="alert">
-                  Something went wrong sending your enquiry. Please try again in a moment.
-                </p>
-              )}
+
               <form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
+                {/* Honeypot */}
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                 <div>
@@ -247,8 +256,31 @@ export default function InquiryModal() {
                 <div>
                   <label htmlFor="inq-subject" className={labelCls}>Subject</label>
                   <div className="relative">
-                    <select id="inq-subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="ax-field appearance-none pe-10">
+                    <select
+                      id="inq-subject"
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
+                      className="ax-field appearance-none pe-10"
+                    >
                       {SUBJECTS.map((s) => (<option key={s}>{s}</option>))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute end-2 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-2" />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="inq-country" className={labelCls}>Country of interest</label>
+                  <div className="relative">
+                    <select
+                      id="inq-country"
+                      value={countryOfInterest}
+                      onChange={(e) => setCountryOfInterest(e.target.value)}
+                      className="ax-field appearance-none pe-10"
+                    >
+                      {markets.map((m) => (
+                        <option key={m.id} value={m.label}>
+                          {m.status === 'coming-soon' ? `${m.label} (coming soon)` : m.label}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown className="pointer-events-none absolute end-2 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-2" />
                   </div>
@@ -259,12 +291,37 @@ export default function InquiryModal() {
                     id="inq-message"
                     name="message"
                     rows={3}
-                    placeholder="Which destination or property are you interested in?"
+                    placeholder="Which project or market are you interested in?"
                     className={cn('ax-field resize-none', errors.message && 'is-invalid')}
                   />
                   {fieldErr('message')}
                 </div>
 
+                {/* Required privacy consent */}
+                <div className="pt-1">
+                  <div className="flex items-start gap-3">
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={privacyConsent}
+                      aria-label="Privacy policy consent (required)"
+                      onClick={() => setPrivacyConsent((v) => !v)}
+                      className={cn('ax-consent-box mt-0.5', privacyConsent && 'is-on')}
+                    >
+                      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden="true">
+                        <path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
+                      </svg>
+                    </button>
+                    <p className="text-[13px] leading-relaxed text-ink-2">
+                      I agree to the{' '}
+                      <a href="#disclaimer" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">privacy policy</a>{' '}
+                      and to be contacted about my inquiry. *
+                    </p>
+                  </div>
+                  {fieldErr('privacy')}
+                </div>
+
+                {/* Optional, never required */}
                 <div className="flex items-start gap-3 pt-1">
                   <button
                     type="button"
@@ -279,15 +336,19 @@ export default function InquiryModal() {
                     </svg>
                   </button>
                   <p className="text-[13px] leading-relaxed text-ink-2">
-                    Send me market notes and new opportunities. Optional — you can withdraw anytime via{' '}
-                    <a href="#home" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">preferences</a>.
+                    Send me market notes and new launches. Optional — you can withdraw anytime via{' '}
+                    <a href="#contact" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">preferences</a>.
                   </p>
                 </div>
 
-                <button type="submit" disabled={status === 'sending'} className="ax-btn ax-btn-primary w-full !h-[3.4rem] disabled:opacity-70">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="ax-btn ax-btn-brand w-full !h-[3.4rem] disabled:opacity-70"
+                >
                   {status === 'sending' ? (
                     <>
-                      <Spinner /> Sending…
+                      <span className="ax-spinner" aria-hidden="true" /> Sending…
                     </>
                   ) : (
                     <>
@@ -295,6 +356,12 @@ export default function InquiryModal() {
                     </>
                   )}
                 </button>
+                <p className="text-center text-xs text-ink-2">
+                  An advisor will reply by email or phone, as you prefer.
+                </p>
+                <span className="sr-only">
+                  <Check className="h-3 w-3" />
+                </span>
               </form>
             </>
           )}

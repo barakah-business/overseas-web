@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import Logo from './Logo';
 import { markets } from '@/data/markets';
-import { brandConfig } from '@/config/brand';
+import { siteConfig } from '@/config/site';
 import { waapi } from '@/lib/motion';
 import { cn, getLenis } from '@/lib/utils';
 
@@ -41,13 +41,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
   };
 
   return (
-    <div
-      ref={panelRef}
-      className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col lg:hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu"
-    >
+    <div ref={panelRef} className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="flex h-[72px] items-center justify-between border-b border-[var(--line-soft)] px-5">
         <Logo />
         <button
@@ -61,7 +55,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
 
       <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-6">
         <ul className="divide-y divide-[var(--line-soft)]">
-          {brandConfig.nav.map((link, i) => (
+          {siteConfig.nav.map((link, i) => (
             <li key={link.label} className="ax-mobile-link" style={{ '--i': i } as React.CSSProperties}>
               {'mega' in link && link.mega ? (
                 <>
@@ -72,7 +66,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
                   >
                     <span className="flex items-baseline gap-3">
                       <span className="font-display text-sm italic text-brand-teal">0{i + 1}</span>
-                      <span className="font-display text-[clamp(1.45rem,5vh,2rem)] leading-tight">{link.label}</span>
+                      <span className="font-display text-[clamp(1.45rem,5.2vh,2rem)] leading-tight text-ink">{link.label}</span>
                     </span>
                     <ChevronDown className={cn('h-5 w-5 text-brand-teal transition-transform duration-300', destinationsOpen && 'rotate-180')} />
                   </button>
@@ -108,7 +102,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
               ) : (
                 <a href={link.href} onClick={onClose} className="flex items-baseline gap-3 py-4">
                   <span className="font-display text-sm italic text-brand-teal">0{i + 1}</span>
-                  <span className="font-display text-[clamp(1.45rem,5vh,2rem)] leading-tight">{link.label}</span>
+                  <span className="font-display text-[clamp(1.45rem,5.2vh,2rem)] leading-tight text-ink">{link.label}</span>
                 </a>
               )}
             </li>
@@ -118,7 +112,7 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
 
       <div className="space-y-3 border-t border-[var(--line-soft)] px-6 py-5">
         <div className="ax-mobile-link flex flex-wrap gap-2.5" style={{ '--i': 9 } as React.CSSProperties}>
-          <button onClick={() => openInquiry()} className="ax-btn ax-btn-primary !h-12 flex-1">
+          <button onClick={() => openInquiry()} className="ax-btn ax-btn-brand !h-12 flex-1">
             Speak to an Advisor
           </button>
           <button onClick={() => openInquiry('Partnerships')} className="ax-btn ax-btn-outline !h-12 flex-1">

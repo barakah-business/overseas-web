@@ -8,7 +8,10 @@ import { cn } from '@/lib/utils';
 const R = 20;
 const CIRC = 2 * Math.PI * R;
 
-/** Floating back-to-top with SVG progress ring (appears after 120px). */
+/**
+ * Floating circular back-to-top with an SVG progress ring.
+ * Appears after 120px of scroll (scale .6 → 1); ring tracks page progress.
+ */
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
   const ringRef = useRef<SVGCircleElement>(null);
@@ -22,7 +25,9 @@ export default function BackToTop() {
         setVisible(y > 120);
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const p = max > 0 ? Math.min(y / max, 1) : 0;
-        if (ringRef.current) ringRef.current.style.strokeDashoffset = String(CIRC * (1 - p));
+        if (ringRef.current) {
+          ringRef.current.style.strokeDashoffset = String(CIRC * (1 - p));
+        }
       });
     };
     onScroll();
@@ -38,7 +43,7 @@ export default function BackToTop() {
       onClick={() => scrollToTarget(0)}
       aria-label="Back to top"
       className={cn(
-        'ax-backtop fixed bottom-6 end-6 z-[95] flex h-12 w-12 items-center justify-center rounded-full bg-night text-[#7fd1ae] shadow-2xl',
+        'ax-backtop fixed bottom-6 end-6 z-[95] flex h-12 w-12 items-center justify-center rounded-full bg-[#0B1F2A]/88 text-brand-green shadow-2xl backdrop-blur-md',
         visible && 'is-visible',
       )}
     >

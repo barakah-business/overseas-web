@@ -6,9 +6,7 @@ import { cn } from '@/lib/utils';
 
 /** [ISO2, name, dial] — flag emoji derived from the ISO code. */
 const COUNTRIES: Array<[string, string, string]> = [
-  ['QA', 'Qatar', '+974'], ['AE', 'UAE', '+971'], ['SA', 'Saudi Arabia', '+966'], ['OM', 'Oman', '+968'],
-  ['KW', 'Kuwait', '+965'], ['BH', 'Bahrain', '+973'], ['IQ', 'Iraq', '+964'], ['PK', 'Pakistan', '+92'],
-  ['IN', 'India', '+91'], ['BD', 'Bangladesh', '+880'], ['LY', 'Libya', '+218'], ['EG', 'Egypt', '+20'],
+  ['AE', 'UAE', '+971'], ['SA', 'Saudi Arabia', '+966'], ['KW', 'Kuwait', '+965'], ['BH', 'Bahrain', '+973'], ['IN', 'India', '+91'], ['BD', 'Bangladesh', '+880'], ['EG', 'Egypt', '+20'],
   ['JO', 'Jordan', '+962'], ['LB', 'Lebanon', '+961'], ['MA', 'Morocco', '+212'], ['TN', 'Tunisia', '+216'],
   ['DZ', 'Algeria', '+213'], ['TR', 'Türkiye', '+90'], ['GB', 'United Kingdom', '+44'], ['US', 'United States', '+1'],
   ['CA', 'Canada', '+1'], ['DE', 'Germany', '+49'], ['FR', 'France', '+33'], ['IT', 'Italy', '+39'],
@@ -108,7 +106,7 @@ export default function CountryCodePicker({
                     setQuery('');
                   }}
                   className={cn(
-                    'flex w-full items-center gap-3 px-3.5 py-2.5 text-start text-sm transition-colors hover:bg-paper-2',
+                    'flex w-full items-center gap-3 px-3.5 py-2.5 text-start text-sm transition-colors hover:bg-paper',
                     c.iso === value.iso && c.dial === value.dial ? 'text-ink' : 'text-ink-2',
                   )}
                 >

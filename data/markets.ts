@@ -9,6 +9,11 @@ export interface Market {
   summary: string;
   heroImage: string;
   status: MarketStatus;
+  /** Globe coordinates (capital/flagship city). Country-level only for Greece. */
+  lat: number;
+  lng: number;
+  /** Neutral tour note (no HQ/distance claims — no office is confirmed). */
+  note: string;
   /** Only set when a verified count exists — UI renders nothing otherwise. */
   inventoryCount?: number;
 }
@@ -23,9 +28,12 @@ export const markets: Market[] = [
     slug: 'turkiye',
     cities: ['Istanbul', 'Antalya', 'Bodrum', 'Izmir / Urla', 'Ankara'],
     summary:
-      'Residency-by-investment routes, Mediterranean coastlines and established city markets — guidance on routes, areas and next steps.',
+      'Mediterranean coastlines, established city markets and residency-linked routes — guidance on areas, process and next steps.',
     heroImage: img('photo-1524231757912-21f4fe3a7200'),
     status: 'available',
+    lat: 41.0082,
+    lng: 28.9784,
+    note: 'Türkiye — Istanbul and the Mediterranean coast cities we advise on.',
   },
   {
     id: 'dubai',
@@ -42,9 +50,12 @@ export const markets: Market[] = [
       'Dubai South',
     ],
     summary:
-      'Off-plan and ready communities from the marina to Dubai Creek Harbour — current availability confirmed with the relevant seller or developer.',
+      'Off-plan and ready communities from the marina to Dubai Creek Harbour — availability confirmed with the relevant seller or developer.',
     heroImage: img('photo-1512453979798-5ea266f8880c'),
     status: 'available',
+    lat: 25.2048,
+    lng: 55.2708,
+    note: 'Dubai — established communities and new districts across the emirate.',
   },
   {
     id: 'uae',
@@ -55,6 +66,9 @@ export const markets: Market[] = [
       'Beyond Dubai: emirate-by-emirate comparisons of entry points, payment structures and established residential areas.',
     heroImage: img('photo-1518684079-3c830dcef090'),
     status: 'available',
+    lat: 24.4539,
+    lng: 54.3773,
+    note: 'UAE beyond Dubai — Abu Dhabi and the northern/western emirates.',
   },
   {
     id: 'united-kingdom',
@@ -65,6 +79,9 @@ export const markets: Market[] = [
       'Regional city markets and London neighbourhoods — leasehold explained, yield context, and solicitor-led conveyancing introductions.',
     heroImage: img('photo-1513635269975-59663e0ac1ad'),
     status: 'available',
+    lat: 51.5074,
+    lng: -0.1278,
+    note: 'United Kingdom — London and the major regional city markets.',
   },
   {
     id: 'greece',
@@ -74,8 +91,14 @@ export const markets: Market[] = [
     summary: 'Our Greece advisory coverage is being established. Register interest and we will share details when published.',
     heroImage: img('photo-1613395877344-13d4a8e0d49e'),
     status: 'coming-soon',
+    lat: 37.9838,
+    lng: 23.7275,
+    note: 'Greece — coming soon. Coverage being established; no cities published yet.',
   },
 ];
+
+/** Globe-tour visiting order (no HQ — neutral route). */
+export const tourMarkets: Market[] = markets;
 
 export const availableMarkets = markets.filter((m) => m.status === 'available');
 export const marketById = (id: string) => markets.find((m) => m.id === id);

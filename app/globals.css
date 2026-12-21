@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── Design tokens — Overseas Property & Business Consultants ─────────── */
+/* ── Design tokens (re-skin palette; layout/typography unchanged) ─────── */
 @theme {
   --color-brand-blue: #0b6fb8;
   --color-brand-blue-deep: #064c84;
@@ -15,13 +15,14 @@
   --color-night-2: #102f3d;
   --color-accent: var(--brand-teal);
   --color-accent-strong: var(--brand-blue);
+  --color-inkdeep: #0b1f2a;
 
-  --font-display: var(--font-display-next), "Newsreader", Georgia, serif;
-  --font-sans: var(--font-sans-next), "Manrope", ui-sans-system, system-ui, sans-serif;
+  --font-display: var(--font-display-next), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans-next), "Vazirmatn", ui-sans-system, system-ui, sans-serif;
 
   --ease-reveal: cubic-bezier(.22, 1, .36, 1);
-  --radius-card: 14px;
-  --radius-mid: 10px;
+  --radius-card: 18px;
+  --radius-mid: 12px;
   --radius-sm: 8px;
 }
 
@@ -41,13 +42,15 @@
   --night-2: #102f3d;
   --accent: var(--brand-teal);
   --accent-strong: var(--brand-blue);
-  --brand-grad: linear-gradient(100deg, #0b6fb8 0%, #0e9b78 100%);
+  --brand-grad: linear-gradient(112deg, #0b6fb8 0%, #0e9b78 100%);
+  --brand-grad-blue: linear-gradient(112deg, #1283cc 0%, #0b6fb8 48%, #064c84 100%);
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --container: 100rem; /* 1600px */
+  --container: 100rem;
 }
 
 html {
-  background: var(--paper);
+  background: #0b1f2a;
+  scroll-behavior: auto;
 }
 
 body {
@@ -57,11 +60,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-}
-
-/* Arabic locale: IBM Plex Sans Arabic covers body copy in RTL. */
-[dir="rtl"] body {
-  font-family: var(--font-arabic-next), var(--font-sans-next), "IBM Plex Sans Arabic", sans-serif;
 }
 
 ::selection {
@@ -76,39 +74,33 @@ body {
 }
 
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--paper-2); }
-::-webkit-scrollbar-thumb { background: #b9c4c9; border: 2px solid var(--paper-2); border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: var(--brand-blue); }
+::-webkit-scrollbar-track { background: #0b1f2a; }
+::-webkit-scrollbar-thumb { background: #2a4a5a; border: 2px solid #0b1f2a; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-teal); }
 
-/* TYPE SCALE */
+/* TYPE SCALE (unchanged) */
 .ax-h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); }
 .ax-h2 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
 
-/* Eyebrow: .75rem uppercase .22em + short teal rule drawing in on reveal */
 .ax-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: .85rem;
+  gap: .9rem;
   font-size: .75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .22em;
+  letter-spacing: .26em;
 }
 .ax-eyebrow::after {
   content: "";
-  width: 2.4rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--brand-teal);
-  transform: scaleX(0);
+  width: 3.5rem;
+  height: 1px;
+  background: linear-gradient(to right, currentColor, transparent);
   transform-origin: left;
-  transition: transform .9s var(--ease) .15s;
 }
-[dir="rtl"] .ax-eyebrow::after { transform-origin: right; }
-.ax-eyebrow.ax-in::after,
-[data-reveal].ax-in .ax-eyebrow::after { transform: scaleX(1); }
+[dir="rtl"] .ax-eyebrow::after { transform-origin: right; background: linear-gradient(to left, currentColor, transparent); }
 
-/* Container: max 100rem (1600px), 1rem → 2rem (≥1024) → 5rem (≥1280) */
+/* Container: 100rem max, padding 1rem → 2rem (≥1024) → 5rem (≥1280) */
 .ax-container {
   max-width: var(--container);
   margin-inline: auto;

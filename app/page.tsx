@@ -1,32 +1,28 @@
 import Hero from '@/components/Hero';
-import FeaturedProperties from '@/components/FeaturedProperties';
-import AboutSection from '@/components/AboutSection';
-import ExpertiseSection from '@/components/ExpertiseSection';
-import DestinationsSection from '@/components/DestinationsSection';
-import HowItWorks from '@/components/HowItWorks';
-import InsightsSection from '@/components/InsightsSection';
-import FaqSection from '@/components/FaqSection';
-import PartnershipCta from '@/components/PartnershipCta';
+import StatsGlance from '@/components/StatsGlance';
+import SpaceGlobeTour from '@/components/SpaceGlobeTour';
+import FootprintBento from '@/components/FootprintBento';
+import AssetPanels from '@/components/AssetPanels';
+import NewsRotator from '@/components/NewsRotator';
+import InvestCTA from '@/components/InvestCTA';
 
 /**
- * Overseas Property & Business Consultants — home.
- * Phase 1: editorial hero + destination index, featured rail.
- * Phase 2: about, expertise, destinations detail, process, insights
- * (honest in-preparation state from the typed contract), FAQ and the
- * partnerships/careers CTA. Footer lives in the layout shell.
+ * Overseas Property & Business Consultants — home (reskin; layout unchanged).
+ * Hero is sticky; everything after it lives in a raised surface that
+ * slides over the hero as you scroll (brief §5).
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedProperties />
-      <AboutSection />
-      <ExpertiseSection />
-      <DestinationsSection />
-      <HowItWorks />
-      <InsightsSection />
-      <FaqSection />
-      <PartnershipCta />
+      <div className="relative z-[2]">
+        <StatsGlance />
+        <SpaceGlobeTour />
+        <FootprintBento />
+        <AssetPanels />
+        <NewsRotator />
+        <InvestCTA />
+      </div>
     </>
   );
 }

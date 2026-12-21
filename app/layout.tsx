@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Manrope, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Cormorant_Garamond, Vazirmatn } from 'next/font/google';
 import './globals.css';
 import '@/styles/components.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
@@ -9,14 +9,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import InquiryModal from '@/components/InquiryModal';
 import BackToTop from '@/components/BackToTop';
-import { brandConfig } from '@/config/brand';
+import SeasonalLayer from '@/components/SeasonalLayer';
+import { siteConfig } from '@/config/site';
 
 /**
- * Fonts: Newsreader (display serif) · Manrope (body/UI) ·
- * IBM Plex Sans Arabic (AR locale). Fallbacks + size-adjust metrics
- * prevent layout shift before webfonts load.
+ * Display serif (IvyMode-style alternative: Cormorant Garamond, w400,
+ * tight tracking) + Vazirmatn-style humanist sans that also covers Arabic.
+ * `fallback` + size-adjust metrics prevent layout shift before fonts load.
  */
-const display = Newsreader({
+const display = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
   style: ['normal', 'italic'],
@@ -26,55 +27,46 @@ const display = Newsreader({
   adjustFontFallback: true,
 });
 
-const sans = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const sans = Vazirmatn({
+  subsets: ['latin', 'arabic'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-sans-next',
   display: 'swap',
   fallback: ['Arial', 'sans-serif'],
   adjustFontFallback: true,
 });
 
-const arabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-arabic-next',
-  display: 'swap',
-  fallback: ['Arial', 'sans-serif'],
-  adjustFontFallback: true,
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(brandConfig.seo.url),
-  title: brandConfig.seo.title,
-  description: brandConfig.seo.description,
+  metadataBase: new URL(siteConfig.seo.url),
+  title: siteConfig.seo.title,
+  description: siteConfig.seo.description,
   keywords: ['property investment', 'Türkiye', 'Istanbul', 'Dubai', 'UAE', 'United Kingdom', 'London'],
+  icons: { icon: '/favicon.png' },
   alternates: {
     canonical: '/',
     languages: { en: '/', ar: '/ar' },
   },
   openGraph: {
-    title: brandConfig.seo.title,
-    description: brandConfig.seo.description,
-    url: brandConfig.seo.url,
-    siteName: brandConfig.publicName,
+    title: siteConfig.seo.title,
+    description: siteConfig.seo.description,
+    url: siteConfig.seo.url,
+    siteName: siteConfig.brand.fullName,
     type: 'website',
     locale: 'en_US',
     alternateLocale: ['ar_QA'],
-    images: [{ url: brandConfig.media.heroPoster, width: 1200, height: 630, alt: brandConfig.publicName }],
+    images: [{ url: siteConfig.logo.dark, width: 1200, height: 405, alt: siteConfig.brand.fullName }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: brandConfig.seo.title,
-    description: brandConfig.seo.description,
-    images: [brandConfig.media.heroPoster],
+    title: siteConfig.seo.title,
+    description: siteConfig.seo.description,
+    images: [siteConfig.logo.dark],
   },
   robots: { index: true, follow: true },
-  icons: { icon: '/favicon.png' },
 };
 
 export const viewport: Viewport = {
-  themeColor: brandConfig.palette.themeColor,
+  themeColor: siteConfig.tokens.themeColor,
   width: 'device-width',
   initialScale: 1,
 };
@@ -84,22 +76,25 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      name: brandConfig.publicName,
-      url: brandConfig.seo.url,
-      description: brandConfig.footerTagline,
+      name: siteConfig.brand.fullName,
+      url: siteConfig.seo.url,
+      description: siteConfig.brand.footerTagline,
+      logo: siteConfig.logo.dark,
       areaServed: ['Türkiye', 'United Arab Emirates', 'United Kingdom'],
     },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const preloaderEnabled = siteConfig.features.preloader;
   return (
     <html
       lang="en"
       dir="ltr"
-      className={`${display.variable} ${sans.variable} ${arabic.variable}${brandConfig.features.preloaderEnabled ? '' : ' no-preloader'}`}
+      className={`${display.variable} ${sans.variable}${preloaderEnabled ? '' : ' no-preloader'}`}
     >
       <head>
+        {/* No-JS / reduced setups must never be trapped behind the preloader. */}
         <noscript>
           <style>{`[data-preloader]{display:none!important} [data-reveal]{opacity:1!important;transform:none!important} .ax-hero-word,.ax-hero-fade{opacity:1!important;transform:none!important}`}</style>
         </noscript>
@@ -108,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[130] focus:bg-brand-teal focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[130] focus:bg-brand-teal focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-[#0B1F2A]"
         >
           Skip to content
         </a>
@@ -120,6 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <InquiryModal />
             <BackToTop />
+            <SeasonalLayer />
           </RevealProvider>
         </SmoothScrollProvider>
       </body>

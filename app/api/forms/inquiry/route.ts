@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import { brandConfig } from '@/config/brand';
+import { siteConfig } from '@/config/site';
 
 /**
  * Inquiry stub endpoint (POST /api/forms/inquiry).
  * Production: verify the reCAPTCHA v3 token with
- * brandConfig.features.recaptchaKey, rate-limit, then persist/CRM-forward.
+ * siteConfig.features.recaptchaKey, rate-limit, then persist/CRM-forward.
  * The honeypot field `website` silently swallows bots.
  */
 export async function POST(req: Request) {
@@ -25,9 +25,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: `Missing: ${missing.join(', ')}` }, { status: 422 });
   }
 
-  void brandConfig.features.recaptchaKey; // ← siteverify call goes here
+  void siteConfig.features.recaptchaKey; // ← siteverify call goes here
   return NextResponse.json({
     ok: true,
-    reference: `OPBC-${Date.now().toString(36).toUpperCase()}`,
+    reference: `AUREL-${Date.now().toString(36).toUpperCase()}`,
   });
 }
