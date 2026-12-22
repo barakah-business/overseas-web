@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { markets, marketById } from '@/data/markets';
-import { featuredProperties, propertiesByMarket, type PropertyOpportunity } from '@/data/properties';
+import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 
@@ -12,7 +11,10 @@ import { cn } from '@/lib/utils';
  * build). Left: "Explore Markets" rows (no counts) + stage chips. Right: stacked panels — Featured properties by
  * default, crossfading per market on hover/focus.
  */
-export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
+export default function DestinationsMegaMenu({ markets, properties, onNavigate }: { markets: Market[]; properties: PropertyOpportunity[]; onNavigate?: () => void }) {
+  const marketById = (id: string) => markets.find((m) => m.id === id);
+  const featuredProperties = properties.filter((p) => p.featured);
+  const propertiesByMarket = (id: string) => properties.filter((p) => p.marketId === id);
   const [active, setActive] = useState<string>('featured');
 
   const cardsFor = (id: string): PropertyOpportunity[] =>

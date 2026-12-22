@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { featuredProperties } from '@/data/properties';
+import type { PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
 
@@ -11,8 +11,7 @@ import { pad, prefersReducedMotion, cn } from '@/lib/utils';
  * One slide visible, crossfading every `dwell.heroRailMs` (5000ms) with
  * segmented progress bars; hover/focus pauses the cycle.
  */
-export default function LaunchRail({ ready }: { ready: boolean }) {
-  const projects = featuredProperties;
+export default function LaunchRail({ ready, projects }: { ready: boolean; projects: PropertyOpportunity[] }) {
   const dwell = siteConfig.dwell.heroRailMs;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);

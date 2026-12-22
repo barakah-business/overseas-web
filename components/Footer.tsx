@@ -2,7 +2,7 @@
 
 import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
-import { markets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { globalCopy, footerCopyright } from '@/src/copy/global';
 import { legalLinks, LEGAL_REVIEW_REQUIRED } from '@/data/legal';
@@ -28,7 +28,7 @@ function AccentLine() {
  * contact column (no verified contact details supplied — none invented),
  * full disclaimer and legal row. Dark #0B1F2A with a faint teal glow.
  */
-export default function Footer() {
+export default function Footer({ markets }: { markets: Market[] }) {
   const year = new Date().getFullYear();
   const whatsappHref = siteConfig.brand.whatsappHref;
 

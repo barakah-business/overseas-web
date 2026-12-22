@@ -1,0 +1,72 @@
+# Coolify deployment: app (Next.js + Payload) + MongoDB.
+# Media lives on a Coolify persistent Docker volume (media-data -> /app/media) —
+# there is NO object storage (no MinIO/R2/S3) in production. See AGENTS.md "Backups":
+# a VPS volume alone is NOT a backup; copy backups off-VPS.
+# Mongo port is intentionally NOT published — only the app gets a public domain.
+# Set all ${VARS} service-level in Coolify (see .env.example). Volumes persist across app redeploys.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?set PAYLOAD_SECRET}
+      MONGODB_URI: mongodb://${MONGO_USER:-overseas}:${MONGO_PASSWORD:?set MONGO_PASSWORD}@mongo:27017/overseas-property?authSource=admin
+      MEDIA_DIR: /app/media
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+      RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY:-}
+      FORM_NOTIFICATION_EMAIL: ${FORM_NOTIFICATION_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@example.com}
+      BACKUP_DIR: /backups
+      BACKUP_REMOTE: ${BACKUP_REMOTE:-}
+    volumes:
+      - media-data:/app/media
+      - backups-data:/backups
+      # Optional: survives redeploys so next/image doesn't re-optimize everything.
+      # Safe to delete at any time (cache only).
+      - next-image-cache:/app/.next/cache/images
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    mem_limit: 1g
+    restart: unless-stopped
+    expose:
+      - "3000"
+
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--auth", "--wiredTigerCacheSizeGB", "0.5"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-overseas}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --quiet --eval \"db.adminCommand('ping').ok\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 1g
+    restart: unless-stopped
+    # No published ports — reachable only from the app container on the internal network.
+
+volumes:
+  mongo-data:
+  media-data:
+  backups-data:
+  next-image-cache:

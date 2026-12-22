@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
-import { markets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
+import { submitCareerApplication } from '@/src/server/actions';
 import { LEGAL_REVIEW_REQUIRED } from '@/data/legal';
 import { cn } from '@/lib/utils';
 
@@ -16,10 +17,10 @@ import { cn } from '@/lib/utils';
  * "Careers"; privacy consent is required before submission.
  */
 
-type Status = 'idle' | 'sending' | 'sent';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 type Errors = Partial<Record<'name' | 'email' | 'phone' | 'message' | 'cvLink' | 'privacy', string>>;
 
-export default function CareersApplicationForm() {
+export default function CareersApplicationForm({ markets }: { markets: Market[] }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [reference, setReference] = useState('');
@@ -52,30 +53,30 @@ export default function CareersApplicationForm() {
     setStatus('sending');
     const market = markets.find((m) => m.id === location);
     try {
-      const res = await fetch('/api/forms/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          phone: `${country.dial} ${data.phone}`,
-          subject: 'Careers',
-          countryOfInterest: market?.label ?? '',
-          locationOfInterest: market?.label ?? '',
-          cvLink,
-          message: data.message,
-          privacyConsent: consent,
-          marketingConsent: false,
-          recaptchaToken: 'demo-token',
-          website: data.website ?? '',
-        }),
+      const result = await submitCareerApplication({
+        fullName: data.name ?? '',
+        email: data.email ?? '',
+        phoneCountryCode: country.dial,
+        phone: data.phone ?? '',
+        countryOfInterest: market?.label ?? '',
+        enquiryPurpose: 'Careers',
+        cvLink,
+        message: data.message ?? '',
+        consentPrivacy: consent,
+        consentMarketing: false,
+        honeypot: data.website ?? '',
+        recaptchaToken: '',
+        sourcePage: '/careers',
       });
-      const json = (await res.json().catch(() => ({}))) as { reference?: string };
-      setReference(json.reference ?? '');
+      if (!result.ok) {
+        setStatus('idle');
+        return;
+      }
+      setReference(result.ticketNumber);
+      setStatus('sent');
     } catch {
-      setReference('');
+      setStatus('error');
     }
-    setStatus('sent');
   };
 
   if (status === 'sent') {
@@ -110,6 +111,11 @@ export default function CareersApplicationForm() {
     <form onSubmit={onSubmit} noValidate className="rounded-[16px] border border-[var(--line)] bg-paper-2 p-6 sm:p-9">
       {/* Honeypot */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      {status === 'error' ? (
+        <p role="alert" className="mb-6 rounded-[12px] border border-[#B03A2E]/40 bg-[#B03A2E]/10 px-4 py-3 text-sm text-[#B03A2E]">
+          Something went wrong sending your application. Please try again in a moment.
+        </p>
+      ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

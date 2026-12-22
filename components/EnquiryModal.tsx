@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, ChevronDown, X } from 'lucide-react';
-import { markets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
+import { submitEnquiry, submitPartnershipRequest } from '@/src/server/actions';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
 import { siteConfig } from '@/config/site';
 import { getLenis } from '@/lib/utils';
@@ -31,7 +32,7 @@ interface OpenDetail {
  * POSTs to /api/forms/inquiry with a reCAPTCHA v3 token; success shows an
  * animated drawn check + ticket number and auto-closes after 6s.
  */
-export default function InquiryModal() {
+export default function InquiryModal({ markets }: { markets: Market[] }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
@@ -135,26 +136,31 @@ export default function InquiryModal() {
     }
 
     try {
-      const res = await fetch('/api/forms/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          phone: `${country.dial} ${data.phone}`,
-          subject,
-          countryOfInterest,
-          message: data.message,
-          privacyConsent,
-          marketingConsent: consent,
-          recaptchaToken,
-          website: data.website ?? '',
-        }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { reference?: string };
-      setTicket(json.reference ?? 'OPBC-2026');
+      const input = {
+        fullName: data.name ?? '',
+        email: data.email ?? '',
+        phoneCountryCode: country.dial,
+        phone: data.phone ?? '',
+        countryOfInterest,
+        enquiryPurpose: subject,
+        message: data.message ?? '',
+        consentPrivacy: privacyConsent,
+        consentMarketing: consent,
+        honeypot: data.website ?? '',
+        recaptchaToken,
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname : undefined,
+      };
+      const result = subject === 'Partnerships' ? await submitPartnershipRequest(input) : await submitEnquiry(input);
+      if (!result.ok) {
+        setErrors({ message: result.formError ?? 'Something went wrong sending your enquiry. Please try again in a moment.' });
+        setStatus('idle');
+        return;
+      }
+      setTicket(result.ticketNumber);
     } catch {
-      setTicket('OPBC-2026');
+      setErrors({ message: 'Something went wrong sending your enquiry. Please try again in a moment.' });
+      setStatus('idle');
+      return;
     }
     setStatus('sent');
   };

@@ -97,3 +97,20 @@ and a reCAPTCHA v3 token slot (`features.recaptchaKey`).
 
 Imagery is royalty-free placeholder stock (Unsplash/Pixabay) — swap URLs in `data/*`
 and `config/site.ts` for licensed client/CMS media at launch.
+
+## CMS (Payload 3) + forms dashboard
+
+Branch `feat/cms-payload-forms`: Payload CMS 3.97 + MongoDB adapter inside this Next.js app, media on a Coolify persistent volume (`/app/media`, served at `/media/…`), and a custom submissions dashboard at `/admin/form-submissions`. **Read `AGENTS.md` first** — it is the handoff document (stack, collections, env vars, Coolify wiring, backups, guardrails, known client-input gaps). The frontend lives in `app/(frontend)/`, Payload in `app/(payload)/`; public URLs are unchanged.
+
+Local dev:
+
+```bash
+npm install
+docker compose -f docker-compose.coolify.yml up -d mongo
+cp .env.example .env.local   # adjust MONGODB_URI / PAYLOAD_SECRET / MEDIA_DIR for localhost
+npm run dev                  # site runs pre-seed via the /data fallback in src/server/queries.ts
+npm run seed                 # /data -> MongoDB (records flagged isPlaceholder)
+FIRST_ADMIN_EMAIL=you@example.com FIRST_ADMIN_PASSWORD='…' npm run create-admin
+```
+
+Production (Coolify): services are `app` + `mongo` in `docker-compose.coolify.yml`, with `media-data`/`mongo-data`/`backups-data` volumes (see guide in `AGENTS.md` for domains, healthchecks, scheduled backups and redeploy). Forms submit via Server Actions (Zod → honeypot → rate-limit → reCAPTCHA v3 → `FormSubmissions` → email notification → ticket number) and land in the `/admin/form-submissions` dashboard (filter/assign/status/CSV export). Greece remains coming-soon (no cities, no properties — enforced in the CMS schema).

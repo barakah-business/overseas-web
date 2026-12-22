@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeCheck, X } from 'lucide-react';
 import Image from 'next/image';
-import { markets, marketById } from '@/data/markets';
-import { properties, type PropertyOpportunity } from '@/data/properties';
+import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 
@@ -108,7 +107,8 @@ function BentoCard({
  * mega-menu). First visible card is big (2×2, summary always shown);
  * <768px becomes a scroll-snap carousel with dots.
  */
-export default function FootprintBento() {
+export default function FootprintBento({ markets, properties }: { markets: Market[]; properties: PropertyOpportunity[] }) {
+  const marketById = (id: string) => markets.find((m) => m.id === id);
   const [stageFilter, setStageFilter] = useState<string>('all');
   const [marketFilter, setMarketFilter] = useState('all');
   const [mobileIndex, setMobileIndex] = useState(0);
@@ -129,7 +129,7 @@ export default function FootprintBento() {
       window.removeEventListener('ax:filter-market', onMarket);
       window.removeEventListener('ax:filter-stage', onStage);
     };
-  }, []);
+  }, [markets]);
 
   const filtered = useMemo(
     () =>
@@ -138,7 +138,7 @@ export default function FootprintBento() {
           (marketFilter === 'all' || p.marketId === marketFilter) &&
           (stageFilter === 'all' || p.stage === stageFilter),
       ),
-    [marketFilter, stageFilter],
+    [marketFilter, stageFilter, properties],
   );
   const desktopProjects = filtered.slice(0, 3);
   const spans: Span[] = desktopProjects.map((_, i) => (i === 0 ? 'big' : i === 1 ? 'wide' : 'normal'));

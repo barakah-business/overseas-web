@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { properties } from '@/data/properties';
-import { markets } from '@/data/markets';
-import { categories } from '@/data/categories';
+import type { CategoryInfo, Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 import PropertyCard from './PropertyCard';
@@ -40,8 +38,7 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-const liveDestinations = markets.filter((m) => m.status === 'live');
-const comingSoonDestinations = markets.filter((m) => m.status === 'coming-soon');
+
 
 export interface PropertyFilterParams {
   stage?: string;
@@ -53,7 +50,12 @@ export interface PropertyFilterParams {
 
 type Filters = { stage: string; destination: string; type: string; city: string };
 
-function parseFilters(params: PropertyFilterParams): Filters {
+function parseFilters(
+  params: PropertyFilterParams,
+  liveDestinations: Market[],
+  categories: CategoryInfo[],
+  properties: PropertyOpportunity[],
+): Filters {
   const stage = siteConfig.stages.find((s) => slugify(s) === (params.stage ?? '')) ?? '';
   const destination = liveDestinations.some((m) => m.id === (params.destination ?? ''))
     ? (params.destination as string)
@@ -99,8 +101,10 @@ function FilterGroup({
   );
 }
 
-export default function PropertyListing({ params }: { params: PropertyFilterParams }) {
-  const filters = parseFilters(params);
+export default function PropertyListing({ params, properties, markets, categories }: { params: PropertyFilterParams; properties: PropertyOpportunity[]; markets: Market[]; categories: CategoryInfo[] }) {
+  const liveDestinations = markets.filter((m) => m.status === 'live');
+  const comingSoonDestinations = markets.filter((m) => m.status === 'coming-soon');
+  const filters = parseFilters(params, liveDestinations, categories, properties);
   const limit = Math.max(PAGE_SIZE, Number(params.limit) || 0);
   const hasActiveFilters = Boolean(filters.stage || filters.destination || filters.type || filters.city);
 

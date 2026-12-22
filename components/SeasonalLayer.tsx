@@ -55,7 +55,7 @@ function makeBalloonSprite(color: string): HTMLCanvasElement {
  * Plus (c) a greeting pill whose letters glow in sequence.
  * Pauses on hidden tabs; static frame for reduced-motion.
  */
-export default function SeasonalLayer() {
+export default function SeasonalLayer({ enabled: enabledProp }: { enabled?: boolean } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [showPill, setShowPill] = useState(true);
@@ -64,8 +64,8 @@ export default function SeasonalLayer() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const preview = params.get('preview');
-    setEnabled(preview === '1' ? true : preview === '0' ? false : siteConfig.features.seasonalLayer);
-  }, []);
+    setEnabled(preview === '1' ? true : preview === '0' ? false : enabledProp ?? siteConfig.features.seasonalLayer);
+  }, [enabledProp]);
 
   useEffect(() => {
     if (!enabled) return;

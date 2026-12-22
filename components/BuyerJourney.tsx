@@ -1,7 +1,8 @@
-import { buyerJourney } from '@/data/journey';
+import type { JourneyStep } from '@/lib/siteTypes';
 
 /** H09 — Buyer journey / process (PAGE 01 verbatim). */
-export default function BuyerJourney() {
+export default function BuyerJourney({ steps }: { steps: JourneyStep[] }) {
+  const buyerJourney = steps;
   return (
     <section className="bg-paper py-24 md:py-32" aria-labelledby="journey-title">
       <div className="ax-container">
