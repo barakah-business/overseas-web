@@ -4,7 +4,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+# --include=dev: Coolify injects NODE_ENV=production at build time, which would
+# otherwise make npm omit devDependencies (@tailwindcss/postcss, typescript, tsx)
+# and fail `next build` with "Cannot find module '@tailwindcss/postcss'".
+RUN npm ci --include=dev
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
