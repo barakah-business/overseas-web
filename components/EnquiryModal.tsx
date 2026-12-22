@@ -8,7 +8,7 @@ import { siteConfig } from '@/config/site';
 import { getLenis } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
-const SUBJECTS = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers'];
+const SUBJECTS = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers', 'Partnerships'];
 const LEFT_IMAGE =
   'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop';
 
@@ -18,6 +18,8 @@ type Errors = Partial<Record<'name' | 'email' | 'phone' | 'message' | 'privacy',
 interface OpenDetail {
   projectName?: string;
   subject?: string;
+  /** Market id or label — prefills "Country of interest" when it matches a known market. */
+  countryOfInterest?: string;
 }
 
 /**
@@ -51,6 +53,10 @@ export default function InquiryModal() {
       const detail = (e as CustomEvent<OpenDetail>).detail;
       if (detail?.projectName) setProjectName(detail.projectName);
       if (detail?.subject && SUBJECTS.includes(detail.subject)) setSubject(detail.subject);
+      if (detail?.countryOfInterest) {
+        const market = markets.find((m) => m.id === detail.countryOfInterest || m.label === detail.countryOfInterest);
+        if (market) setCountryOfInterest(market.label);
+      }
       setStatus('idle');
       setErrors({});
       setOpen(true);

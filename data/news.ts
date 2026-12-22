@@ -7,10 +7,22 @@ export interface NewsRecord {
   readingTime: string;
   category: string;
   isPlaceholder: boolean;
+  /** Article body paragraphs as supplied; omit until real copy exists (page falls back to excerpt). */
+  body?: string[];
+  /** Real author as supplied; omit until one is confirmed (page then attributes the Organization). */
+  author?: { name: string; role?: string; bio?: string };
 }
 
 /**
  * News / insight records (placeholder seeds — no fabricated dates or facts).
+ *
+ * Filter taxonomy for /news, derived editorially from the supplied titles
+ * and category strings above (records themselves carry no article-type or
+ * destination-id fields): `articleTypes` are the four filter categories,
+ * `articleTypeBySlug` classifies each seed record, and
+ * `destinationIdsBySlug` maps records to market ids (the Dubai areas guide
+ * is filed under category "UAE" in the seed data but is a Dubai article,
+ * so it maps to Dubai only; the off-plan guide spans Türkiye · UAE).
  */
 export const news: NewsRecord[] = [
   {
@@ -74,3 +86,32 @@ export const news: NewsRecord[] = [
     isPlaceholder: true,
   },
 ];
+
+/** Article-type filter categories for /news (no record is a "Market update" yet). */
+export const articleTypes = [
+  'Market updates',
+  'Buyer guides',
+  'Destination articles',
+  'Investment explainers',
+] as const;
+export type ArticleType = (typeof articleTypes)[number];
+
+/** Editorial classification of each seed record, from its supplied title/category. */
+export const articleTypeBySlug: Record<string, ArticleType> = {
+  'guide-turkiye-process': 'Buyer guides',
+  'guide-dubai-areas': 'Destination articles',
+  'guide-uae-beyond-dubai': 'Destination articles',
+  'guide-uk-leasehold': 'Buyer guides',
+  'guide-offplan-checks': 'Investment explainers',
+  'guide-greece-register': 'Destination articles',
+};
+
+/** Market ids (see @/data/markets) each record belongs to, for destination filtering. */
+export const destinationIdsBySlug: Record<string, string[]> = {
+  'guide-turkiye-process': ['turkiye'],
+  'guide-dubai-areas': ['dubai'],
+  'guide-uae-beyond-dubai': ['uae'],
+  'guide-uk-leasehold': ['united-kingdom'],
+  'guide-offplan-checks': ['turkiye', 'uae'],
+  'guide-greece-register': ['greece'],
+};
