@@ -257,7 +257,7 @@ export default function InquiryModal() {
                   {fieldErr('phone')}
                 </div>
                 <div>
-                  <label htmlFor="inq-subject" className={labelCls}>Subject</label>
+                  <label htmlFor="inq-subject" className={labelCls}>Enquiry purpose</label>
                   <div className="relative">
                     <select
                       id="inq-subject"
@@ -360,7 +360,7 @@ export default function InquiryModal() {
                     </>
                   ) : (
                     <>
-                      Send inquiry <ArrowUpRight className="h-4 w-4" />
+                      Submit Enquiry <ArrowUpRight className="h-4 w-4" />
                     </>
                   )}
                 </button>

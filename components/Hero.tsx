@@ -227,7 +227,7 @@ export default function Hero() {
             <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3">
               <a
                 ref={magnetRef}
-                href="#properties"
+                href="/properties"
                 onMouseMove={onMagnetMove}
                 onMouseLeave={onMagnetLeave}
                 className="ax-btn ax-btn-glass ax-magnetic"
@@ -235,7 +235,7 @@ export default function Hero() {
                 <ArrowUpRight className="h-4 w-4" />
                 Explore Properties
               </a>
-              <a href="#destinations" className="ax-btn ax-btn-dark">
+              <a href="/destinations" className="ax-btn ax-btn-dark">
                 <ArrowUpRight className="h-4 w-4" />
                 Explore Destinations
               </a>
@@ -259,15 +259,22 @@ export default function Hero() {
       <div className="relative z-10 border-t border-white/15 bg-night/35 backdrop-blur-md">
         <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3">
           <nav aria-label="Markets" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Markets</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Destinations</span>
             {markets.map((m) => (
                 <a
                   key={m.id}
-                  href="#properties"
-                  onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }))}
+                  href={m.status === 'coming-soon' ? '/destinations' : `/destinations/${m.slug}`}
+                  onClick={(e) => {
+                    if (m.status !== 'coming-soon') {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }));
+                      const el = document.getElementById('properties');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
                   className="group inline-flex min-h-[44px] items-center text-[13px] font-medium text-white/85 transition-colors hover:text-[#7FD1AE]"
                 >
-                  <span className="link-line">{m.label}</span>
+                  <span className="link-line">{m.label}{m.status === 'coming-soon' ? ' (Coming soon)' : ''}</span>
                 </a>
             ))}
           </nav>

@@ -80,7 +80,7 @@ function BentoCard({
             <p>
               <span className="font-semibold uppercase tracking-[0.12em] text-white/50">Type · </span>
               {project.propertyType}
-              <span className="text-white/50"> · {project.unitTypes}</span>
+              <span className="text-white/50"> · {project.unitMix}</span>
             </p>
             <p className="mt-1 font-display text-[17px] text-white">
               {project.priceFrom ? `${project.currency ?? ''} ${project.priceFrom.toLocaleString('en-GB')}` : 'Price on request'}
@@ -165,7 +165,7 @@ export default function FootprintBento() {
   };
 
   const tabs = [
-    { slug: 'all', label: 'All' },
+    { slug: 'all', label: 'All Properties' },
     ...siteConfig.stages.map((s) => ({ slug: s, label: s })),
   ];
 
@@ -174,15 +174,14 @@ export default function FootprintBento() {
       <div className="ax-container">
         <div className="grid items-end gap-8 lg:grid-cols-2">
           <div>
-            <p data-reveal className="ax-eyebrow text-brand-blue-deep">Property Opportunities</p>
+            <p data-reveal className="ax-eyebrow text-brand-blue-deep">RESIDENTIAL · LUXURY · COMMERCIAL · INVESTMENT</p>
             <h2 id="bento-title" data-reveal="clip" className="ax-h2 mt-5 font-display font-light leading-[1.1] tracking-[-0.01em] text-ink">
-              Opportunities across <em className="italic text-brand-teal">our markets</em>
+              Explore Our <em className="italic text-brand-teal">Property Portfolio</em>
             </h2>
           </div>
           <div data-reveal>
             <p className="max-w-md leading-relaxed text-ink-2 lg:ms-auto">
-              Filter by lifecycle stage. Every card shows its current verification status — prices and
-              availability are confirmed with the relevant seller or developer on enquiry.
+              Browse properties by destination, location, category and project status. Each listing provides the available property information and a direct route to request current pricing, availability and supporting documents.
             </p>
             <div className="mt-6 flex flex-wrap gap-2 lg:justify-end" role="tablist" aria-label="Filter opportunities by stage">
               {tabs.map((t) => (

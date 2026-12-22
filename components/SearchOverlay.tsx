@@ -5,6 +5,7 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 import { searchEntries, type SearchEntry } from '@/lib/searchIndex';
 import { featuredProperties } from '@/data/properties';
 import { siteConfig } from '@/config/site';
+import { globalCopy } from '@/src/copy/global';
 import { waapi } from '@/lib/motion';
 import { getLenis } from '@/lib/utils';
 
@@ -155,7 +156,25 @@ export default function SearchOverlay({
           )
         ) : (
           <div className="mt-10">
-            <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-blue-deep">Featured properties</p>
+            <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-blue-deep">{globalCopy.searchPopular}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {globalCopy.searchPopularExamples.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => {
+                    if (inputRef.current) {
+                      inputRef.current.value = term;
+                      inputRef.current.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                  }}
+                  className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-brand-blue-deep mt-8">Featured properties</p>
             <div className="mt-2">
               {featured.map((e, i) => (
                 <EntryRow key={e.id} entry={e} query="" onNavigate={onClose} index={i} />

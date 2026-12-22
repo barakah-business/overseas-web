@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import Image from 'next/image';
-import { tourMarkets } from '@/data/markets';
+import { tourMarkets, globeMarkets } from '@/data/markets';
 import { siteConfig } from '@/config/site';
 import type { GlobeApi } from './globe';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
@@ -52,7 +52,7 @@ export default function SpaceGlobeTour() {
         if (disposed || !mount.isConnected) return;
         api = createGlobe(
           mount,
-          tourMarkets.map((m) => ({
+          globeMarkets.map((m) => ({
             id: m.id,
             label: m.label,
             lat: m.lat,
@@ -83,15 +83,16 @@ export default function SpaceGlobeTour() {
     const m = tourMarkets[next];
     const api = globeRef.current;
     if (api) {
-      api.setActive(m.id);
-      api.focus(m.lat, m.lng, jump ? 1400 : 2200);
+      const globeTarget = m.id === 'dubai' ? (tourMarkets.find((x) => x.id === 'uae') ?? m) : m;
+      api.setActive(globeTarget.id);
+      api.focus(globeTarget.lat, globeTarget.lng, jump ? 1400 : 2200);
       if (arcTimer.current) clearTimeout(arcTimer.current);
-      if (m.id === tourMarkets[0].id) {
+      if (globeTarget.id === globeMarkets[0].id || m.id === 'dubai') {
         api.hideArcs();
       } else {
         arcTimer.current = setTimeout(() => {
-          api.highlightArc(m.id);
-          api.drawArc(m.id);
+          api.highlightArc(globeTarget.id);
+          api.drawArc(globeTarget.id);
         }, jump ? 350 : 850);
       }
     }
@@ -167,11 +168,14 @@ export default function SpaceGlobeTour() {
             </span>
             <div className="mx-auto max-w-[32rem] lg:max-w-[30rem] lg:mx-0">
               <p data-reveal className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7FD1AE]">
-                Our Destinations
+                OUR DESTINATIONS
               </p>
               <h2 id="globe-title" data-reveal="clip" className="mt-3 font-display text-[34px] font-light leading-[1.12]">
                 Local Market Perspectives. <em className="italic text-[#7FD1AE]">International Access.</em>
               </h2>
+              <p data-reveal className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+                Our advisory network is designed to help clients compare selected property markets through relevant local information and professional connections. Service scope and local representation differ by destination.
+              </p>
 
               <article className="mt-5 overflow-hidden rounded-[18px] border border-white/14 bg-white/[0.06] backdrop-blur-md" data-cursor="View">
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -184,10 +188,10 @@ export default function SpaceGlobeTour() {
                 </div>
                 <div className="p-5 sm:p-6">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7FD1AE] break-words line-clamp-2">
-                    {market.cities.length ? market.cities.join(' · ') : 'Cities confirmed on enquiry'}
+                    {market.panelEyebrow}
                   </p>
                   <h3 className="mt-1.5 font-display text-[34px] font-light leading-none">{market.label}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/65">{market.summary}</p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-white/65">{market.panelCopy}</p>
                   <dl className="mt-5 grid grid-cols-3 gap-4 border-y border-white/12 py-3">
                     {facts.map((f) => (
                       <div key={f.label} className="min-w-0">
@@ -212,7 +216,7 @@ export default function SpaceGlobeTour() {
                       <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-green/60 transition-all group-hover:bg-brand-teal group-hover:text-white">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
-                      Explore {market.label} opportunities
+                      View Market Properties
                     </a>
                   )}
                 </div>

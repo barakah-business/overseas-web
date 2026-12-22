@@ -3,8 +3,9 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { categories, propertiesByCategory } from '@/data/properties';
-import { buyerJourney } from '@/data/content';
+import { categories } from '@/data/categories';
+import type { PropertyCategory } from '@/data/properties';
+import { propertiesByCategory } from '@/data/properties';
 import { cn } from '@/lib/utils';
 
 /**
@@ -33,22 +34,19 @@ export default function AssetPanels() {
   };
 
   return (
-    <section id="expertise" className="bg-paper-2 pb-24 pt-4 md:pb-32" aria-labelledby="panels-title">
+    <section id="property-categories" className="bg-paper-2 pb-24 pt-4 md:pb-32" aria-labelledby="panels-title">
       <div className="ax-container">
         <div className="max-w-3xl">
-          <p data-reveal className="ax-eyebrow text-brand-blue-deep">Our Expertise</p>
+          <p data-reveal className="ax-eyebrow text-brand-blue-deep">WHAT YOU CAN EXPLORE</p>
           <h2 id="panels-title" data-reveal="clip" className="ax-h2 mt-5 font-display font-light leading-[1.1] tracking-[-0.01em] text-ink">
-            Expertise, <em className="italic text-brand-teal">category by category</em>
+            Property Opportunities Across <em className="italic text-brand-teal">Key Asset Categories</em>
           </h2>
-          <p data-reveal className="mt-5 max-w-xl leading-relaxed text-ink-2">
-            Six categories of opportunity we advise on. Hover, tap or use arrow keys to explore each one.
-          </p>
         </div>
 
         <div className="ax-panels mt-12" role="tablist" aria-label="Property categories">
           {categories.map((cat, i) => {
             const isOpen = i === active;
-            const linked = propertiesByCategory(cat.slug).slice(0, 4);
+            const linked = propertiesByCategory(cat.slug as PropertyCategory).slice(0, 4);
             return (
               <button
                 key={cat.slug}
@@ -112,20 +110,8 @@ export default function AssetPanels() {
           })}
         </div>
 
-        {/* H09 buyer journey — five steps, same section slot */}
-        <div className="mt-20 border-t border-[var(--line)] pt-12">
-          <p data-reveal className="ax-eyebrow text-brand-blue-deep">Buyer Journey</p>
-          <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-            {buyerJourney.map((s, i) => (
-              <li key={s.title} data-reveal className="relative border-t-2 border-brand-teal/50 pt-5">
-                <span className="font-display text-[15px] italic tabular-nums text-brand-teal">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-2 font-display text-[20px] font-light leading-tight text-ink">{s.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="mt-10">
+          <a href="/properties" className="ax-btn ax-btn-dark">Explore Property Types</a>
         </div>
       </div>
     </section>

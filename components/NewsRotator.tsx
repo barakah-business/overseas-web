@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { insightGuides as news } from '@/data/content';
+import { news } from '@/data/news';
 import { siteConfig } from '@/config/site';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
 
@@ -76,13 +76,16 @@ export default function NewsRotator() {
       <div className="ax-container">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p data-reveal className="ax-eyebrow text-brand-blue-deep">Latest From Our Markets</p>
+            <p data-reveal className="ax-eyebrow text-brand-blue-deep">LATEST FROM OUR MARKETS</p>
             <h2 id="news-title" data-reveal="clip" className="ax-h2 mt-5 font-display font-light leading-[1.1] tracking-[-0.01em] text-ink">
               Market Knowledge for <em className="italic text-brand-teal">Better Property Decisions</em>
             </h2>
+            <p data-reveal className="mt-5 max-w-2xl leading-relaxed text-ink-2">
+              Read practical guides, market updates and property ownership explainers covering Türkiye, Dubai, the wider UAE and the United Kingdom.
+            </p>
           </div>
-          <a href="#news" onClick={(e) => e.preventDefault()} className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">
-            <span className="link-line">View all news</span>
+          <a href="/news" className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">
+            <span className="link-line">View All Insights</span>
             <ArrowRight className="h-4 w-4 text-brand-blue-deep transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
           </a>
         </div>
@@ -98,21 +101,21 @@ export default function NewsRotator() {
                 />
               )}
             </div>
-            <article key={leadItem.id} className="mt-6" aria-live="polite">
+            <article key={leadItem.slug} className="mt-6" aria-live="polite">
               <div className="group relative aspect-[16/10] overflow-hidden rounded-[18px] bg-card" data-cursor="View">
                 <Image
-                  src={leadItem.image}
+                  src={leadItem.heroImage}
                   alt={leadItem.title}
                   fill
                   sizes="(max-width:1024px) 100vw, 58vw"
                   className="ax-news-lead-img object-cover"
                 />
                 <span className="absolute start-4 top-4 rounded-full bg-brand-blue px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
-                  {leadItem.market}
+                  {leadItem.category}
                 </span>
               </div>
               <span className="ax-news-text mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue-deep" style={{ '--i': 0 } as React.CSSProperties}>
-                {leadItem.market} · Guide in preparation
+                {leadItem.category} · Guide in preparation
               </span>
               <h3 className="mt-2 max-w-2xl font-display text-[clamp(1.8rem,3.2vw,2.7rem)] font-light leading-[1.15] text-ink">
                 <span className="ax-news-text" style={{ '--i': 1 } as React.CSSProperties}>{leadItem.title}</span>
@@ -122,7 +125,7 @@ export default function NewsRotator() {
               </p>
               <span className="ax-news-text mt-4" style={{ '--i': 3 } as React.CSSProperties}>
                 <a href="#news" onClick={(e) => e.preventDefault()} className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep">
-                  <span className="link-line">Read more</span>
+                  <span className="link-line">Read Article</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
                 </a>
               </span>
@@ -136,7 +139,7 @@ export default function NewsRotator() {
                 const item = news[newsIdx];
                 return (
                   <li
-                    key={item.id}
+                    key={item.slug}
                     className={cn(
                       'ax-news-row border-b border-[var(--line)] last:border-b-0',
                       exiting === newsIdx && 'is-exiting',
@@ -152,7 +155,7 @@ export default function NewsRotator() {
                       }}
                       onMouseEnter={(e) => {
                         const r = (e.currentTarget.closest('section') as HTMLElement)?.getBoundingClientRect();
-                        setPreview({ src: item.image, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
+                        setPreview({ src: item.heroImage, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
                       }}
                       onMouseMove={(e) => {
                         const r = (e.currentTarget.closest('section') as HTMLElement)?.getBoundingClientRect();
@@ -163,10 +166,10 @@ export default function NewsRotator() {
                     >
                       <span className="font-display text-lg italic tabular-nums text-brand-blue-deep">{pad(pos + 2)}</span>
                       <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-card">
-                        <Image src={item.image} alt="" fill sizes="80px" className="object-cover transition-transform duration-700 ease-reveal group-hover:scale-110" />
+                        <Image src={item.heroImage} alt="" fill sizes="80px" className="object-cover transition-transform duration-700 ease-reveal group-hover:scale-110" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[11px] uppercase tracking-[0.14em] text-ink-2">{item.market}</span>
+                        <span className="block text-[11px] uppercase tracking-[0.14em] text-ink-2">{item.category}</span>
                         <span className="mt-0.5 line-clamp-2 block font-medium leading-snug text-ink group-hover:text-brand-blue-deep">
                           {item.title}
                         </span>

@@ -7,7 +7,7 @@ import RevealProvider from '@/components/RevealProvider';
 import Preloader from '@/components/Preloader';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import InquiryModal from '@/components/InquiryModal';
+import EnquiryModal from '@/components/EnquiryModal';
 import BackToTop from '@/components/BackToTop';
 import SeasonalLayer from '@/components/SeasonalLayer';
 import { siteConfig } from '@/config/site';
@@ -113,7 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Header />
             <main id="main">{children}</main>
             <Footer />
-            <InquiryModal />
+            <EnquiryModal />
             <BackToTop />
             <SeasonalLayer />
           </RevealProvider>

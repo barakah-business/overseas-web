@@ -4,6 +4,8 @@ import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
 import { markets } from '@/data/markets';
 import { siteConfig } from '@/config/site';
+import { globalCopy, footerCopyright } from '@/src/copy/global';
+import { legalLinks, LEGAL_REVIEW_REQUIRED } from '@/data/legal';
 import { scrollToTarget } from '@/lib/utils';
 
 const companyLinks = [
@@ -48,12 +50,14 @@ export default function Footer() {
       </div>
 
       <div className="ax-container relative pb-10 pt-24 md:pt-32">
-        {/* Closing conversation band */}
+        {/* H12 Closing CTA */}
         <div className="flex flex-col items-start gap-8" id="contact">
-          <p data-reveal className="ax-eyebrow text-[#7FD1AE]">Start a Conversation</p>
           <h2 data-reveal="clip" className="ax-h1 max-w-4xl font-display font-light leading-[1.06] tracking-[-0.01em]">
             Your Next Property Decision Can Start with a <em className="italic text-[#7FD1AE]">Conversation.</em>
           </h2>
+          <p data-reveal className="max-w-2xl text-base leading-relaxed text-paper/75">
+            Share your preferred destination, budget and property requirements. Our team will help you understand the available options and the next steps.
+          </p>
           <div data-reveal className="flex flex-wrap gap-3">
             <button onClick={() => openInquiry()} className="ax-btn ax-btn-brand">
               <ArrowUpRight className="h-4 w-4" />
@@ -64,16 +68,7 @@ export default function Footer() {
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Us
               </a>
-            ) : (
-              <button
-                onClick={() => openInquiry({ subject: 'Sales', projectName: 'WhatsApp enquiry' })}
-                className="ax-btn ax-btn-glass"
-                aria-label="WhatsApp Us — opens the advisor enquiry form (WhatsApp number to be published)"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp Us
-              </button>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -146,20 +141,22 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-7">
-          <p className="text-xs text-paper/45">© {year} {siteConfig.brand.fullName}. All rights reserved.</p>
+          <p className="text-xs text-paper/45">{footerCopyright(year)}</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-paper/55">
-            <a href="#home" onClick={(e) => e.preventDefault()} className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
-              <span className="link-line">Privacy Policy</span>
-            </a>
-            <a href="#home" onClick={(e) => e.preventDefault()} className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
-              <span className="link-line">Terms &amp; Conditions</span>
-            </a>
-            <a href="#disclaimer" className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
-              <span className="link-line">Disclaimer</span>
-            </a>
-            <a href="#home" onClick={(e) => e.preventDefault()} className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]">
-              <span className="link-line">Cookie Policy</span>
-            </a>
+            {globalCopy.footerLegal.map((label) => {
+              const legal = legalLinks.find((l) => l.label === label);
+              return (
+                <a
+                  key={label}
+                  href={legal?.href ?? '#'}
+                  onClick={(e) => e.preventDefault()}
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]"
+                >
+                  <span className="link-line">{label}</span>
+                  {legal?.stub ? <span> ({LEGAL_REVIEW_REQUIRED})</span> : null}
+                </a>
+              );
+            })}
           </nav>
           <button
             onClick={() => scrollToTarget(0)}

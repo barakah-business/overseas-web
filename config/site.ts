@@ -1,3 +1,5 @@
+import { globalCopy } from '@/src/copy/global';
+
 /**
  * ─────────────────────────────────────────────────────────────────────────
  * SINGLE BRAND / SITE CONFIG — Overseas Property & Business Consultants.
@@ -12,17 +14,14 @@ export const siteConfig = {
     suffix: '& Business Consultants',
     fullName: 'Overseas Property & Business Consultants',
     tagline: 'International Property & Business Advisory',
-    heroEyebrow: 'International Property & Business Advisory',
+    heroEyebrow: 'INTERNATIONAL PROPERTY & BUSINESS ADVISORY',
     heroTitle: 'Your Gateway to Global Property Investment',
     heroBody:
-      'Buying across borders raises legal, tax and market questions in every jurisdiction. We help international buyers and investors explore opportunities in Türkiye, the UAE and the United Kingdom — with clear next steps, local guidance through partner coverage, and every detail confirmed before you commit.',
+      'Discover carefully selected residential, luxury and commercial property opportunities across Türkiye, the UAE, the United Kingdom and Greece. Whether you are purchasing a home, diversifying your property portfolio or exploring an overseas investment, our team helps you understand the market, assess available options and coordinate the next steps with relevant local professionals.',
     marketsLine: 'Türkiye · UAE · United Kingdom · Greece',
-    utilityBarText:
-      'International Property & Business Advisory | Türkiye · UAE · United Kingdom · Greece',
-    footerTagline:
-      'Connecting international buyers and investors with property opportunities across borders.',
-    disclaimer:
-      'Property information, prices, availability, payment plans and completion dates are subject to confirmation by the relevant seller, developer or authorised local representative. Property investment involves risk; values and rental income can rise or fall. Nothing on this website constitutes legal, tax, immigration or regulated financial advice.',
+    utilityBarText: globalCopy.topStrip,
+    footerTagline: globalCopy.footerTagline,
+    disclaimer: globalCopy.globalDisclaimer,
     /** Empty until a verified WhatsApp number is supplied (CTA routes to advisor form). */
     whatsappHref: '',
   },
@@ -65,22 +64,22 @@ export const siteConfig = {
       {
         webm: "/videos/london_lagos.webm",
         mp4: "/videos/london_lagos.mp4",
-        label: "Lagos, Portugal",
+        label: 'Lagos, Portugal',
       },
       {
         webm: "/videos/london_riviera.webm",
         mp4: "/videos/london_riviera.mp4",
-        label: "Riviera estates",
+        label: 'Riviera estates',
       },
       {
         webm: "/videos/london_mediterranean.webm",
         mp4: "/videos/london_mediterranean.mp4",
-        label: "Coastal Mediterranean village",
+        label: 'Coastal Mediterranean village',
       },
       {
         webm: "/videos/london_pixabay.webm",
         mp4: "/videos/london_pixabay.mp4",
-        label: "Aerial city in fog",
+        label: 'Aerial city in fog',
       },
     ],
   },
@@ -88,7 +87,7 @@ export const siteConfig = {
   seo: {
     title: 'Overseas Property Investment | Türkiye and the UAE & UK',
     description:
-      'Explore property opportunities in Türkiye, the UAE and the United Kingdom with Overseas Property & Business Consultants. All prices and availability subject to confirmation.',
+      'Explore selected overseas property opportunities in Türkiye, the UAE, the UK and Greece. Get international property guidance, project information and purchase support.',
     url: 'https://overseasproperty.example',
   },
 
@@ -137,8 +136,8 @@ export const siteConfig = {
   ] as const,
 
   search: {
-    placeholder: 'Search properties, locations, projects and insights...',
-    noResults: 'No results found. Try another location, destination or keyword.',
+    placeholder: globalCopy.searchPlaceholder,
+    noResults: globalCopy.searchEmpty,
   },
 } as const;
 
