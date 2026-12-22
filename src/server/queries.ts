@@ -120,7 +120,7 @@ const seedSettings = (): SiteSettings => ({
   publicName: 'Overseas Property & Business Consultants',
   workingName: 'Overseas Property & Business Consultants',
   legalName: undefined,
-  contact: { phone: '', email: '', whatsappHref: '', address: '' },
+  contact: { phone: '', email: '', whatsappHref: siteConfig.brand.whatsappHref, address: '' },
   socials: [],
   legalUrls: {
     privacyPolicy: '/privacy-policy',

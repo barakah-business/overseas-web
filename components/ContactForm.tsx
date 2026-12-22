@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
 import type { Market } from '@/lib/siteTypes';
 import { submitContact } from '@/src/server/actions';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { LEGAL_REVIEW_REQUIRED } from '@/data/legal';
 import { cn } from '@/lib/utils';
 
@@ -34,6 +35,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
   const [purpose, setPurpose] = useState<(typeof PURPOSES)[number]>('Sales');
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState('');
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,7 +43,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
     const data = Object.fromEntries(fd.entries()) as Record<string, string>;
     const next: Errors = {};
     if (!data.name?.trim()) next.name = 'Please enter your full name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) next.email = 'Please enter a valid email address.';
+    if ((data.email ?? '').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) next.email = 'Please enter a valid email address.';
     if ((data.phone ?? '').replace(/\D/g, '').length < 6) next.phone = 'Please enter a valid phone number.';
     if (!data.message?.trim()) next.message = 'Tell us a little about what you are looking for.';
     if (!privacyConsent) next.privacy = 'Please accept the privacy policy to continue.';
@@ -65,6 +67,8 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
         sourcePage: '/contact',
       });
       if (!result.ok) {
+        // Keep typed values (inputs are uncontrolled) and still offer WhatsApp.
+        setWhatsappLink(buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message }));
         if (result.fieldErrors) {
           const fe = result.fieldErrors;
           setErrors({
@@ -74,13 +78,20 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
             message: fe.message,
             privacy: fe.consentPrivacy,
           });
+          setStatus('idle');
+        } else {
+          setStatus('error');
         }
-        setStatus('idle');
         return;
       }
+      const link = buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message });
+      setWhatsappLink(link);
       setReference(result.ticketNumber);
       setStatus('sent');
+      // Same-tab redirect (no popup blocker); the visible link below is the fallback.
+      window.setTimeout(() => window.location.assign(link), 1500);
     } catch {
+      setWhatsappLink(buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message }));
       setStatus('error');
     }
   };
@@ -94,8 +105,16 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
         </svg>
         <h3 className="mt-6 font-display text-[32px] font-light text-ink">Thank you — enquiry received.</h3>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
-          An advisor will be in touch shortly. Keep your ticket number for reference.
+          An advisor will be in touch shortly. Keep your ticket number for reference. WhatsApp will open with
+          your message pre-filled — press Send in WhatsApp to send it there as well.
         </p>
+        {whatsappLink ? (
+          <p className="mt-5">
+            <a href={whatsappLink} className="ax-btn ax-btn-brand" aria-label="Continue to WhatsApp with your enquiry message">
+              Continue to WhatsApp
+            </a>
+          </p>
+        ) : null}
         {reference ? (
           <p className="mt-5 inline-block rounded-full border border-[var(--line)] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue-deep tabular-nums">
             Ticket {reference}
@@ -108,6 +127,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
               setStatus('idle');
               setErrors({});
               setReference('');
+              setWhatsappLink('');
             }}
             className="ax-btn ax-btn-dark"
           >
@@ -134,7 +154,10 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
 
       {status === 'error' ? (
         <p role="alert" className="mb-6 rounded-[12px] border border-[#B03A2E]/40 bg-[#B03A2E]/10 px-4 py-3 text-sm text-[#B03A2E]">
-          Something went wrong sending your enquiry. Please try again in a moment.
+          Your enquiry was not saved — please check your details and try again, or continue to WhatsApp.
+          {whatsappLink ? (
+            <> <a href={whatsappLink} className="font-semibold underline underline-offset-2">Continue to WhatsApp</a></>
+          ) : null}
         </p>
       ) : null}
 
@@ -157,7 +180,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
         </div>
         <div>
           <label htmlFor="contact-email" className={labelCls}>
-            Email *
+            Email (optional)
           </label>
           <input
             id="contact-email"
@@ -165,7 +188,6 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
-            aria-required="true"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
             className={cn('ax-field', errors.email && 'is-invalid')}

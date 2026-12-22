@@ -168,6 +168,7 @@ async function main() {
   await payload.updateGlobal({
     slug: 'settings',
     data: {
+      contact: { whatsappHref: siteConfig.brand.whatsappHref },
       publicName: 'Overseas Property & Business Consultants',
       workingName: 'Overseas Property & Business Consultants',
       features: {
