@@ -7,6 +7,10 @@ export interface NewsRecord {
   readingTime: string;
   category: string;
   isPlaceholder: boolean;
+  /** Article body paragraphs as supplied; omit until real copy exists (page falls back to excerpt). */
+  body?: string[];
+  /** Real author as supplied; omit until one is confirmed (page then attributes the Organization). */
+  author?: { name: string; role?: string; bio?: string };
 }
 
 /**
