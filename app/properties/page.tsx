@@ -8,7 +8,8 @@ import PropertyListing, { type PropertyFilterParams } from '@/components/Propert
 
 /**
  * PROPERTIES — /properties (listing page; detail route /properties/[slug]
- * is a later prompt and intentionally does not exist yet).
+ * renders each record from the same contract, placeholders included as
+ * draft-state pages).
  *
  *  - Hero eyebrow + body paragraph are H06 verbatim (see FootprintBento).
  *  - All seed records are placeholders (`isPlaceholder: true`, no verified
