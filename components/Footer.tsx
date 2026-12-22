@@ -149,7 +149,9 @@ export default function Footer() {
                 <a
                   key={label}
                   href={legal?.href ?? '#'}
-                  onClick={(e) => e.preventDefault()}
+                  onClick={(e) => {
+                    if (!legal?.href) e.preventDefault();
+                  }}
                   className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]"
                 >
                   <span className="link-line">{label}</span>
