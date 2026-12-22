@@ -91,6 +91,20 @@ export const siteConfig = {
     url: 'https://overseasproperty.example',
   },
 
+  /**
+   * Direct contact channels — EMPTY until supplied by the client.
+   * The Contact page renders a row/group/icon only for non-empty values
+   * here (and brand.whatsappHref above); nothing is shown as a placeholder.
+   * `offices` distinguishes owned offices from partner locations.
+   */
+  contact: {
+    phone: '' as string,
+    email: '' as string,
+    address: '' as string,
+    offices: [] as { label: string; kind: 'owned' | 'partner'; address: string }[],
+    socials: [] as { label: string; href: string }[],
+  },
+
   locales: [
     { code: 'en', label: 'English', dir: 'ltr' as const },
     { code: 'ar', label: 'العربية', dir: 'rtl' as const },
