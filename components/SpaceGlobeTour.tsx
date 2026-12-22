@@ -209,8 +209,7 @@ export default function SpaceGlobeTour() {
                     </span>
                   ) : (
                     <a
-                      href="#properties"
-                      onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: market.id }))}
+                      href={`/properties?destination=${market.id}`}
                       className="group mt-5 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7FD1AE]"
                     >
                       <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-green/60 transition-all group-hover:bg-brand-teal group-hover:text-white">

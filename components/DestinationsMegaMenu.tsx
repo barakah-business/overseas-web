@@ -18,11 +18,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
   const cardsFor = (id: string): PropertyOpportunity[] =>
     id === 'featured' ? featuredProperties.slice(0, 3) : propertiesByMarket(id).slice(0, 3);
 
-  const selectMarket = (id: string) => {
-    setActive(id);
-    onNavigate?.();
-    window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: id }));
-  };
+  const stageSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
   const renderPanel = (id: string, title: string, subtitle: string) => {
     const cards = cardsFor(id);
@@ -36,7 +32,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
             <p className="mt-1.5 max-w-md text-sm text-ink-2">{subtitle}</p>
           </div>
           <a
-              href="#properties"
+              href={market ? `/properties?destination=${market.id}` : '/properties'}
               onClick={onNavigate}
               tabIndex={isActive ? 0 : -1}
               className="group inline-flex shrink-0 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep"
@@ -56,8 +52,8 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
             {cards.map((p, i) => (
               <a
                 key={p.id}
-                href="#properties"
-                onClick={() => selectMarket(p.marketId)}
+                href={`/properties/${p.slug}`}
+                onClick={onNavigate}
                 tabIndex={isActive ? 0 : -1}
                 data-cursor="View"
                 className="ax-mega-card group block"
@@ -89,8 +85,9 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
                 <span className="mt-1 block text-xs font-semibold text-brand-blue-deep">Price on request</span>
               </a>
             ))}
-            <button
-              onClick={() => market && selectMarket(market.id)}
+            <a
+              href={market ? `/destinations/${market.slug}` : '/properties'}
+              onClick={onNavigate}
               tabIndex={isActive ? 0 : -1}
               data-cursor="View"
               className="ax-mega-card group flex aspect-video flex-col items-start justify-between rounded-[10px] bg-night p-4 text-start text-paper transition-colors hover:bg-night-2"
@@ -101,7 +98,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
                 {market ? `All ${market.label} opportunities` : 'All featured opportunities'}
                 <ArrowUpRight className="ms-1.5 inline h-4 w-4 text-brand-green transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
-            </button>
+            </a>
           </div>
           </>
       </div>
@@ -117,10 +114,11 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
           <ul className="mt-3">
             {markets.map((m) => (
               <li key={m.id} className="border-b border-[var(--line-soft)]">
-                <button
+                <a
+                  href={`/destinations/${m.slug}`}
                   onMouseEnter={() => setActive(m.id)}
                   onFocus={() => setActive(m.id)}
-                  onClick={() => selectMarket(m.id)}
+                  onClick={onNavigate}
                   aria-current={active === m.id}
                   className={cn('ax-mega-market', active === m.id && 'is-active')}
                 >
@@ -131,7 +129,7 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
                     </span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-brand-teal" />
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -153,11 +151,8 @@ export default function DestinationsMegaMenu({ onNavigate }: { onNavigate?: () =
             {siteConfig.stages.map((s) => (
               <a
                 key={s}
-                href="#properties"
-                onClick={() => {
-                  onNavigate?.();
-                  window.dispatchEvent(new CustomEvent('ax:filter-stage', { detail: s }));
-                }}
+                href={`/properties?stage=${stageSlug(s)}`}
+                onClick={onNavigate}
                 className="ax-stage-chip"
               >
                 {s}

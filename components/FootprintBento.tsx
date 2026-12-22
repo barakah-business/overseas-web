@@ -95,7 +95,7 @@ function BentoCard({
           </span>
         </div>
       </div>
-      <a href="#properties" onClick={(e) => e.preventDefault()} className="absolute inset-0" aria-label={`View ${project.title}`}>
+      <a href={`/properties/${project.slug}`} className="absolute inset-0" aria-label={`View ${project.title}`}>
         <span className="sr-only">View {project.title}</span>
       </a>
     </article>

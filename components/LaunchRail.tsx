@@ -66,13 +66,13 @@ export default function LaunchRail({ ready }: { ready: boolean }) {
       {/* Stage: one visible slide */}
       <div className="relative h-[112px]">
         {projects.map((p, i) => (
-          <a
+          <button
+            type="button"
             key={p.id}
-            href="#projects"
             onClick={() => go(i)}
             aria-current={i === index}
             tabIndex={i === index ? 0 : -1}
-            className={cn('ax-rail-slide group flex items-center gap-4', i === index && 'is-active')}
+            className={cn('ax-rail-slide group flex w-full items-center gap-4 text-left', i === index && 'is-active')}
             data-cursor="View"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,7 +99,7 @@ export default function LaunchRail({ ready }: { ready: boolean }) {
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-500 group-hover:rotate-45 group-hover:border-brand-green group-hover:text-brand-green">
               <ArrowUpRight className="h-4 w-4" />
             </span>
-          </a>
+          </button>
         ))}
       </div>
 

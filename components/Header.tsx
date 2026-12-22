@@ -96,18 +96,19 @@ export default function Header() {
             <nav aria-label="Primary" className="hidden items-center gap-5 min-[1440px]:flex min-[1680px]:gap-7">
               {siteConfig.nav.map((link) =>
                 'mega' in link && link.mega ? (
-                  <button
+                  <a
                     key={link.label}
+                    href={link.href}
                     aria-expanded={megaOpen}
                     aria-haspopup="true"
                     onMouseEnter={openMega}
                     onFocus={openMega}
-                    onClick={() => (megaOpen ? setMegaOpen(false) : openMega())}
+                    onClick={() => setMegaOpen(false)}
                     className={cn('ax-nav-link flex items-center gap-1.5', megaOpen && 'is-active')}
                   >
                     {link.label}
                     <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-300', megaOpen && 'rotate-180')} />
-                  </button>
+                  </a>
                 ) : (
                   <a key={link.label} href={link.href} onMouseEnter={() => setMegaOpen(false)} className="ax-nav-link">
                     {link.label}

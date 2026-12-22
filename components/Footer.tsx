@@ -9,13 +9,13 @@ import { legalLinks, LEGAL_REVIEW_REQUIRED } from '@/data/legal';
 import { scrollToTarget } from '@/lib/utils';
 
 const companyLinks = [
-  { label: 'About Us', href: '#about' },
-  { label: 'Our Expertise', href: '#expertise' },
-  { label: 'Properties', href: '#properties' },
-  { label: 'Destinations', href: '#destinations' },
-  { label: 'Partnerships', href: '#partnerships' },
-  { label: 'News & Insights', href: '#news' },
-  { label: 'Careers', href: '#careers' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Our Expertise', href: '/expertise' },
+  { label: 'Properties', href: '/properties' },
+  { label: 'Destinations', href: '/destinations' },
+  { label: 'Partnerships', href: '/partnerships' },
+  { label: 'News & Insights', href: '/news' },
+  { label: 'Careers', href: '/careers' },
 ];
 
 function AccentLine() {
@@ -103,8 +103,7 @@ export default function Footer() {
               {markets.map((m) => (
                   <li key={m.id}>
                     <a
-                      href="#properties"
-                      onClick={() => window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }))}
+                      href={`/destinations/${m.slug}`}
                       className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70"
                     >
                       <AccentLine /> <span className="link-line">{m.label}</span>
@@ -132,8 +131,12 @@ export default function Footer() {
                 <span className="link-line">Become a Partner</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
-              <p id="careers" className="scroll-mt-32 pt-2 text-xs leading-relaxed text-paper/50">
-                Careers: roles are published here when open. To register interest meanwhile, use the advisor form and mention careers in your message.
+              <p className="pt-2 text-xs leading-relaxed text-paper/50">
+                Careers: roles are published on the{' '}
+                <a href="/careers" className="font-semibold text-[#7FD1AE] underline underline-offset-2">
+                  Careers page
+                </a>{' '}
+                when open. To register interest meanwhile, use the application form there.
               </p>
             </div>
           </div>

@@ -129,14 +129,12 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: 'Home', href: '#home' },
-    { label: 'About Us', href: '#about' },
-    { label: 'Our Expertise', href: '#expertise' },
-    { label: 'Properties', href: '#properties' },
-    { label: 'Destinations', href: '#destinations', mega: true },
-    { label: 'Partnerships', href: '#partnerships' },
-    { label: 'News & Insights', href: '#news' },
-    { label: 'Careers', href: '#careers' },
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Our Expertise', href: '/expertise' },
+    { label: 'Properties', href: '/properties' },
+    { label: 'Destinations', href: '/destinations', mega: true },
+    { label: 'Partnerships', href: '/partnerships' },
   ],
 
   /** Property stages (filters/mega-menu) — no counts, none verified. */

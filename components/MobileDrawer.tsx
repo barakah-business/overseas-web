@@ -102,13 +102,8 @@ export default function MobileDrawer({ open, onClose }: { open: boolean; onClose
                       {markets.map((m) => (
                         <li key={m.id} className="py-1.5">
                           <a
-                            href={m.status === 'coming-soon' ? '#destinations' : '#properties'}
-                            onClick={() => {
-                              onClose();
-                              if (m.status !== 'coming-soon') {
-                                window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }));
-                              }
-                            }}
+                            href={`/destinations/${m.slug}`}
+                            onClick={onClose}
                             className="ax-hit-area inline-flex flex-wrap items-center gap-2 text-ink-2 hover:text-brand-blue-deep"
                           >
                             <span className="link-line font-medium text-ink">{m.label}</span>

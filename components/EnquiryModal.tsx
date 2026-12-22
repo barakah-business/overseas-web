@@ -328,7 +328,7 @@ export default function InquiryModal() {
                     </button>
                     <p className="text-[13px] leading-relaxed text-ink-2">
                       I agree to the{' '}
-                      <a href="#disclaimer" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">privacy policy</a>{' '}
+                      <a href="/privacy-policy" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">privacy policy</a>{' '}
                       and to be contacted about my inquiry. *
                     </p>
                   </div>
@@ -351,7 +351,7 @@ export default function InquiryModal() {
                   </button>
                   <p className="text-[13px] leading-relaxed text-ink-2">
                     Send me market notes and new launches. Optional — you can withdraw anytime via{' '}
-                    <a href="#contact" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">preferences</a>.
+                    <a href="/contact" onClick={close} className="font-semibold text-brand-blue-deep underline underline-offset-2">preferences</a>.
                   </p>
                 </div>
 

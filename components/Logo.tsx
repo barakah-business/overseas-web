@@ -51,7 +51,7 @@ export default function Logo({
   const src = variant === 'light' ? siteConfig.logo.light : siteConfig.logo.dark;
   return (
     <a
-      href="#home"
+      href="/"
       data-nav-logo
       aria-label={`${siteConfig.brand.fullName} — home`}
       className="ax-logo-link relative inline-flex shrink-0 items-center"

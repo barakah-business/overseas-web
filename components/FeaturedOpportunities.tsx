@@ -60,7 +60,7 @@ export default function FeaturedOpportunities() {
                     </p>
                     <p className="mt-1 text-[11px] text-ink-2">Subject to confirmation</p>
                     <div className="mt-5 flex flex-wrap gap-2">
-                      <a href="/properties" className="ax-btn ax-btn-dark !h-10 !px-4 !text-[11px]">View Property</a>
+                      <a href={`/properties/${p.slug}`} className="ax-btn ax-btn-dark !h-10 !px-4 !text-[11px]">View Property</a>
                       <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('ax:open-inquiry', { detail: { projectName: p.title } }))} className="ax-btn ax-btn-ghost !h-10 !px-4 !text-[11px]">Enquire Now</button>
                     </div>
                   </div>

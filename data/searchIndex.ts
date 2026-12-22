@@ -12,13 +12,13 @@ export interface SearchEntry {
 }
 
 const PAGES: Array<Omit<SearchEntry, 'id'>> = [
-  { kind: 'Page', title: 'Featured Property Opportunities', subtitle: 'Selected for your consideration', href: '#properties' },
-  { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · UAE · United Kingdom · Greece', href: '#destinations' },
-  { kind: 'Page', title: 'About Us', subtitle: 'International Property & Business Advisory', href: '#about' },
-  { kind: 'Page', title: 'Our Expertise', subtitle: 'How we help buyers across borders', href: '#expertise' },
-  { kind: 'Page', title: 'Partnerships', subtitle: 'Become a Partner', href: '#partnerships' },
-  { kind: 'Page', title: 'News & Insights', subtitle: 'Market knowledge for better property decisions', href: '#news' },
-  { kind: 'Page', title: 'Careers', subtitle: 'Register interest with the advisory team', href: '#careers' },
+  { kind: 'Page', title: 'Featured Property Opportunities', subtitle: 'Selected for your consideration', href: '/properties' },
+  { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · UAE · United Kingdom · Greece', href: '/destinations' },
+  { kind: 'Page', title: 'About Us', subtitle: 'International Property & Business Advisory', href: '/about' },
+  { kind: 'Page', title: 'Our Expertise', subtitle: 'How we help buyers across borders', href: '/expertise' },
+  { kind: 'Page', title: 'Partnerships', subtitle: 'Become a Partner', href: '/partnerships' },
+  { kind: 'Page', title: 'News & Insights', subtitle: 'Market knowledge for better property decisions', href: '/news' },
+  { kind: 'Page', title: 'Careers', subtitle: 'Register interest with the advisory team', href: '/careers' },
 ];
 
 /**
@@ -32,7 +32,7 @@ export const searchIndex: SearchEntry[] = [
     kind: 'Property',
     title: p.title,
     subtitle: `${p.city}, ${p.country} · ${p.stage}`,
-    href: '#properties',
+    href: `/properties/${p.slug}`,
     image: p.images[0],
   })),
   ...markets.map<SearchEntry>((m) => ({
@@ -40,7 +40,7 @@ export const searchIndex: SearchEntry[] = [
     kind: 'Market',
     title: m.label,
     subtitle: m.cities.length ? m.cities.join(' · ') : 'Explore opportunities in Greece — confirmed on enquiry',
-    href: '#destinations',
+    href: `/destinations/${m.slug}`,
     image: m.heroImage,
   })),
   ...news.map<SearchEntry>((n) => ({
@@ -48,7 +48,7 @@ export const searchIndex: SearchEntry[] = [
     kind: 'Insight',
     title: n.title,
     subtitle: n.category,
-    href: '#news',
+    href: `/news/${n.slug}`,
     image: n.heroImage,
   })),
   ...PAGES.map((p, i) => ({ ...p, id: `page-${i}` })),
