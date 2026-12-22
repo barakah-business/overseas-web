@@ -8,6 +8,8 @@ import MobileDrawer from './MobileDrawer';
 import SearchOverlay from './SearchOverlay';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
+import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
+import type { SearchEntry } from '@/lib/searchIndex';
 
 /**
  * Fixed two-layer header:
@@ -15,7 +17,7 @@ import { cn } from '@/lib/utils';
  * · Main bar — paper-frosted from the start, `.is-solid` shadow after 40px.
  * Always visible (no hide-on-scroll) with a 2px blue/teal reading-progress line.
  */
-export default function Header() {
+export default function Header({ markets, properties, searchIndex }: { markets: Market[]; properties: PropertyOpportunity[]; searchIndex: SearchEntry[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -153,14 +155,14 @@ export default function Header() {
             </div>
           </div>
 
-          {megaOpen && <DestinationsMegaMenu onNavigate={() => setMegaOpen(false)} />}
+          {megaOpen && <DestinationsMegaMenu markets={markets} properties={properties} onNavigate={() => setMegaOpen(false)} />}
         </div>
 
         <div ref={progressRef} className="ax-read-progress" aria-hidden="true" />
       </header>
 
-      <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} markets={markets} />
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} entries={searchIndex} properties={properties} />
     </>
   );
 }

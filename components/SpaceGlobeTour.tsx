@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import Image from 'next/image';
-import { tourMarkets, globeMarkets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import type { GlobeApi } from './globe';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
@@ -15,7 +15,7 @@ import { pad, prefersReducedMotion, cn } from '@/lib/utils';
  * auto-tour every 7s, hover pauses, destination-strip/marker clicks jump.
  * First stop auto-starts at 30% visibility.
  */
-export default function SpaceGlobeTour() {
+export default function SpaceGlobeTour({ tourMarkets, globeMarkets }: { tourMarkets: Market[]; globeMarkets: Market[] }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const globeRef = useRef<GlobeApi | null>(null);

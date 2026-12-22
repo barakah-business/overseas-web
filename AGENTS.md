@@ -1,0 +1,164 @@
+# AGENTS.md — handoff for future agents/developers
+
+> Update this file in the **same commit** as any change it describes. No secrets in this file — names/examples only.
+
+## Project summary
+
+Website for **Overseas Property & Business Consultants**, an international property & business advisory. Four live markets (**Türkiye, Dubai, UAE, United Kingdom**) plus **Greece (coming-soon, no cities, no properties)**. Premium advisory site (property listings, destinations, insights, enquiry forms) with a Payload CMS at `/admin` and a forms dashboard for submissions. Do not redesign the frontend; preserve the locked homepage section order and motion system.
+
+## Stack
+
+- Next.js **15.4.11** (App Router; pinned — Payload 3.97 peers exclude 15.5.x), React 19.1, TypeScript 5.8, Tailwind CSS **v4** (plus hand-written `styles/components.css`, prefix `ax-`)
+- Payload CMS **3.97.0** (`payload`, `@payloadcms/next`, `@payloadcms/db-mongodb`, `@payloadcms/richtext-lexical`, `@payloadcms/storage-s3` + `@payloadcms/plugin-cloud-storage`), Lexical rich text
+- MongoDB **7/8** (Coolify service, no replica set → no transactions; writes are single-document by design)
+- Media storage: **local persistent Docker volume** in Coolify (`media-data` → `/app/media`, env `MEDIA_DIR`). No S3/MinIO/R2 in production — the client uploads only CMS images/PDFs for display and accepts single-replica + off-VPS-backup responsibility.
+- Package manager: **npm** (`package-lock.json`; Coolify build uses it too). `overrides.undici ^8` is pinned for Node ≥22.19/26 compatibility with Payload's CLI.
+- Forms: Zod 3 (Server Actions), reCAPTCHA v3 (server-side verify), nodemailer SMTP, sharp for Payload image resizing.
+
+## Repo map
+
+```
+app/(frontend)/        public site (route group; URLs unchanged) — layout, pages, api/forms/inquiry legacy route
+app/(payload)/         Payload admin + REST/GraphQL (root layout for /admin only)
+payload.config.ts      Payload config: Mongo adapter, collections, globals, email, S3 storage, custom admin view
+src/collections/       Payload collections + access rules + validation/revalidation hooks
+src/server/            server-only: payload.ts (client), queries.ts (read path), actions.ts (form Server Actions)
+lib/siteTypes.ts       type-only re-exports of the /data contracts (no runtime data)
+data/                  typed seed source (seed script input + pre-seed fallback) — pages no longer import it at runtime
+components/            UI sections (motion/preloader/globe unchanged); components/admin/ = custom submissions view
+config/site.ts         brand/copy/feature flags (non-CMS config)
+lib/                   client-safe helpers (search types/matcher, motion, utils)
+scripts/               seed.ts, create-admin.ts, backup-*.sh, restore-*.sh, make-logo-variants.py
+public/                logo artwork, videos, favicon
+docker-compose.coolify.yml  Coolify services: app + mongo + minio
+Dockerfile             app image (node:22-alpine)
+.env.example           env var names (no secrets)
+```
+
+## Route map
+
+Public: `/` `/about` `/expertise` `/destinations` `/destinations/[slug]` `/properties` `/properties/[slug]` `/news` `/news/[slug]` `/partnerships` `/careers` `/contact` `/privacy-policy` `/terms` `/disclaimer` `/cookie-policy`
+Payload: `/admin` (+ `/admin/form-submissions` custom view), `/api/[...slug]` (REST), `/api/graphql`, `/api/graphql-playground`
+Legacy/forms: `POST /api/forms/inquiry` (delegates to the same Server Action functions; forms themselves use Server Actions)
+
+## Data model
+
+Access shorthand: **A**=admin, **E**=editor, **P**=public. Editors create/edit content + view submissions; only A manages users/delete submissions.
+
+- **users** (Payload auth): `name*`, `role*` (`admin|editor`, default editor). Create/update/delete: A. Read: A+E (assignment lists).
+- **media** (upload, local volume): allowed MIME only — `image/jpeg|png|webp|avif|gif`, `application/pdf` (SVG/HTML/JS/ZIP/executables rejected by hook + Payload restrictions); max size `MAX_UPLOAD_MB` (default 25MB) enforced in `beforeValidate`; stored filenames are Payload-generated (path separators/illegal chars stripped, de-duplicated). `alt*`, `caption`. Read P; create/update A+E; delete A. Image sizes: thumbnail/card/hero.
+- **markets**: `label*`, `slug*` unique, `status*` (`live|coming-soon`), `cities[]` (empty for coming-soon), `summary*`, `heroImage`→media, `heroImageUrl` (seed fallback), `panelEyebrow*`, `panelCopy*`, `ctaLabel*`, `lat*`, `lng*`, `note`, `order*`, `inventoryCount?` (only when verified — UI renders nothing otherwise). Read P(published)/A+E.
+- **properties** (drafts+preview): `title*`, `slug*` unique, `market*`→markets, `city*`, `district`, `country*`, `propertyType*` enum (Residential | Waterfront & Lifestyle | Luxury | Commercial | Off-Plan & New Launches | Rental Investment), `stage*` enum (New Launches | Off-Plan | Under Development | Ready to Move | Completed | Resale), `priceFrom?`, `currency?` (AED|GBP|TRY|EUR|USD), `priceOnRequest` default true, `unitMix*`, `areaRange*`, `summary*`, `images[]`{image→media,imageUrl,alt} (1st primary, 2nd hover), `sellerOrDeveloper`, `lastVerifiedAt` date, `sourceStatus*` (verified|subject-to-confirmation), `isPlaceholder`, `featured`.
+- **categories**: `title*`, `description*`, `image`→media, `imageUrl`, `order*` (6).
+- **services**: `title*`, `description*`, `icon?`, `order*` (6).
+- **journey-steps**: `number*`, `title*`, `description*`, `order*` (5).
+- **resources**: `title*`, `description*`, `coverImage`→media, `pdfFile`→media, `pdfUrl`, `status*` (approved|pending|on-request; only approved+file is linked publicly), `order*`.
+- **news** (drafts+preview): `title*`, `slug*` unique, `date?` (never invent), `excerpt*`, `heroImage`→media, `heroImageUrl`, `readingTime` default TBD, `category*` enum (Market updates|Buyer guides|Destination articles|Investment explainers), `market?`→markets, `body` richText, `authorName/Role/Bio`, `isPlaceholder`.
+- **pages** (drafts+preview): `title*`, `slug*` unique (home|about|expertise|partnerships|careers|contact|legal…), `heroEyebrow`, `heroTitle`, `heroBody`, `seoTitle`, `seoDescription`, `sections` blocks (hero|text|cta).
+- **form-definitions**: `formKey*` unique (enquiry|contact|careers|partnership), `title*`, `fields[]`{name,label,type,required,options}, `active*`. Read A+E (fields can change without deploy; validation rules in code are authoritative).
+- **form-submissions**: `formKey*`, `ticketNumber*` unique, `fullName*`, `email*`, `phoneCountryCode`, `phone*`, `countryOfInterest`, `enquiryPurpose`, `companyName`, `cvLink`, `attachment`→media, `message*`, `consentPrivacy*`, `consentMarketing` default false, `honeypot` hidden, `recaptchaScore`, `sourcePage`, `status*` (new|contacted|closed), `assignedTo`→users. **Public REST create is denied** — writes happen only via Server Actions (Local API, overrideAccess) after checks. Read/update A+E, delete A.
+- **settings** (global): `publicName*`, `workingName*`, `legalName?` (never rendered until supplied), `contact{phone,email,whatsappHref,address}` (only if supplied), `socials[]`, `legalUrls{privacyPolicy,terms,disclaimer,cookiePolicy}`, `features{heroLoop,globe,seasonalLayer,preloaderEnabled}`, `defaultSeo{title,description}`, `servicePrinciples[]` (the four H04 principles — no stats published until verified).
+
+### Enforced rules (collection hooks in `src/collections/`)
+
+- **Greece**: slug `greece` ⇒ status forced `coming-soon`, `cities=[]`; any coming-soon market has no cities; **no property may reference a coming-soon/Greece market** (validated on write + filtered on read). Read-side also forces Greece cities empty.
+- **Prices**: verified `priceFrom`+`currency` XOR `priceOnRequest=true` — never both.
+- `priceOnRequest=false` + no `lastVerifiedAt` ⇒ `sourceStatus` must be `subject-to-confirmation`.
+- Query layer excludes coming-soon markets from property filters/listings.
+
+## Env vars (see `.env.example`; set service-level in Coolify, never commit)
+
+| Var | Purpose | Req | Where |
+|---|---|---|---|
+| `NODE_ENV` | runtime mode | yes | Coolify app |
+| `NEXT_PUBLIC_SITE_URL` | canonical/site URL, Payload serverURL | yes | Coolify app (build+runtime) |
+| `PAYLOAD_SECRET` | Payload auth/encryption secret | yes | Coolify app |
+| `MONGODB_URI` | internal Docker hostname e.g. `mongodb://mongo:27017/overseas-property` | yes | Coolify app |
+| `MEDIA_DIR` | uploads directory (`/app/media` prod, `./media` dev) | yes | Coolify app |
+| `MAX_UPLOAD_MB` | max upload size, default 25 | no | Coolify app |
+| `MONGO_USER` / `MONGO_PASSWORD` | Mongo auth (compose builds `MONGODB_URI`) | yes | Coolify (mongo+app) |
+| `BACKUP_DIR` / `BACKUP_REMOTE` | backup output dir / off-VPS copy target (see Backups) | no | Coolify app |
+| `RECAPTCHA_SITE_KEY` | client-side v3 key (forms use the flag in config when real) | yes (prod) | Coolify app |
+| `RECAPTCHA_SECRET_KEY` | server verify secret | yes (prod) | Coolify app |
+| `SMTP_HOST/PORT/SECURE/USER/PASS/FROM` | notification email | yes (prod) | Coolify app |
+| `FORM_NOTIFICATION_EMAIL` | inbox for new-submission mail (fallback `SMTP_FROM`) | no | Coolify app |
+| `FIRST_ADMIN_*` | create-admin bootstrap only | one-off | shell, unset after |
+
+## Local dev
+
+```bash
+npm install
+docker compose -f docker-compose.coolify.yml up -d mongo   # or: mongod locally
+cp .env.example .env.local   # set MONGODB_URI=mongodb://127.0.0.1:27017/overseas-property, PAYLOAD_SECRET=…, MEDIA_DIR=./media
+npm run dev                  # http://localhost:3000  (site works pre-seed via /data fallback)
+npm run seed                 # writes /data records (isPlaceholder) into Mongo via Local API
+FIRST_ADMIN_EMAIL=you@example.com FIRST_ADMIN_PASSWORD='…' npm run create-admin
+npm run generate:importmap   # after changing admin components in payload.config.ts
+```
+
+Without `MONGODB_URI`/`PAYLOAD_SECRET`, `src/server/queries.ts` falls back to the `/data` seed records so the frontend still builds/runs. Form submissions require the DB env (they return a typed error otherwise — never fake success). Payload CLI (`payload generate:*`) needs Node 22/24 in some environments; the repo's importMap was generated programmatically — regenerate in Coolify/CI if the CLI misbehaves on Node 26.
+
+## Deployment (Coolify)
+
+Services (`docker-compose.coolify.yml`, one Coolify project, internal network — Mongo port **not** published):
+
+- **app** — Next.js (`Dockerfile`, port 3000). Assign the main domain; Coolify terminates TLS (or via your proxy). Healthcheck: `GET /` 200.
+- **mongo** — `mongo:7`, volume `mongo-data:/data/db`, auth via env in the connection string, healthcheck `mongosh ping`. Single-node ⇒ no transactions (fine per data model).
+- **Media volume** — named volume `media-data` mounted at `/app/media` on the app (`MEDIA_DIR=/app/media`). No MinIO/R2/S3 service. First deploy seeds volume ownership from the image dir (`/app/media`, owned by `nextjs:nodejs`); if a pre-existing volume is root-owned, fix once with a one-off container (`docker run --rm -v <project>_media-data:/app/media alpine chown -R <uid>:<gid> /app/media` — get uid/gid via `id nextjs` inside the app container). **Never delete `media-data` (or `mongo-data`)** — redeploys preserve them.
+- Optional volume `next-image-cache` at `/app/.next/cache/images` (next/image optimizer cache; safe to delete anytime).
+- Resource limits in compose: app 1g, mongo 1g (`--wiredTigerCacheSizeGB 0.5`); `restart: unless-stopped` on both; Mongo port never published.
+
+Redeploy: `git push` → Coolify webhook rebuilds **app only**; mongo/media volumes persist. After first deploy: `npm run seed` + `npm run create-admin` inside the app container (Coolify terminal). Backups are the client's responsibility (below) — **a VPS volume alone is NOT a backup: a disk failure loses media and database if backups are not copied off-VPS.** Optional hardening: restrict `/admin` by IP via Coolify proxy labels.
+
+## Backups
+
+**VPS volumes are not backups.** Media (`media-data`) and Mongo (`mongo-data`) both live on the single VPS disk; copy them off-VPS (client's local machine, another VPS, or an S3-compatible target they choose later).
+
+Scripts (in the app image; `mongodb-tools` + `openssh-client` included):
+
+```bash
+sh scripts/backup-media.sh    # tar of MEDIA_DIR -> $BACKUP_DIR/media/YYYY-MM-DD.tar.gz (keep 14d)
+sh scripts/backup-mongo.sh    # mongodump --archive --gzip -> $BACKUP_DIR/mongo/ (keep 14d)
+sh scripts/restore-media.sh /backups/media/media-YYYY-MM-DD.tar.gz   # FORCE=1 to overwrite non-empty dir
+CONFIRM_DROP=1 sh scripts/restore-mongo.sh /backups/mongo/mongo-YYYY-MM-DD.archive.gz
+```
+
+Set `BACKUP_REMOTE` to copy each backup off-box: a local path (second mount) or an SCP target like `user@backup-host:/path` (key auth from the VPS required). Empty = VPS-only (not a real backup).
+
+**Coolify Scheduled Task:** app service → Scheduled Tasks/Jobs → daily, e.g. `02:00`: `sh scripts/backup-media.sh && sh scripts/backup-mongo.sh`. The `backups-data` volume (`/backups`) persists between runs. Test one restore before relying on backups. Restore order: Mongo first, then media, then restart/verify the app.
+
+## Media storage & serving
+
+Uploads land in `MEDIA_DIR` (Payload `upload.staticDir`, local disk; type/size validated by the Media `beforeValidate` hook; filenames are Payload-sanitised on upload). The frontend serves them same-origin via `app/(frontend)/media/[...path]/route.ts` (URL `/media/<filename>`; the query layer maps Payload media `filename` → `/media/…`): GET only, traversal-proof (segments with `..`/separators/null bytes rejected, resolved path must stay inside `MEDIA_DIR`), extension allowlist only (`.jpg/.jpeg/.png/.webp/.avif/.gif/.pdf` — everything else 404, incl. SVG/HTML/JS), no directory listing. Filenames are original (not content-hashed) so `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` + ETag (mtime+size, 304 supported). Payload's own `/api/media/file/…` also works (admin previews). PDFs are only *linked* publicly when `Resources.status = approved` (enforced in `src/server/queries.ts`); unapproved PDFs get no public URL from the site. `next.config` remotePatterns cover only seed/stock placeholder hosts now — never `/media`.
+
+## Cache & revalidation
+
+Collection `afterChange`/`afterDelete` hooks (`src/collections/hooks.ts`) call `revalidatePath` for affected routes + `revalidateTag(<collection>)`/`revalidateTag('site')`. Self-hosted Next.js only — no Vercel ISR/tags. **Single-replica assumption:** with 2+ Next containers, path revalidation does not fan out to other replicas; use sticky sessions or a shared on-demand invalidation layer if scaled. Form writes also `revalidateTag('form-submissions')`.
+
+## Forms pipeline
+
+Form → Server Action (`src/server/actions.ts`: `submitEnquiry|submitContact|submitCareerApplication|submitPartnershipRequest`) → Zod validation (+sanitise/length caps) → honeypot → per-IP+form rate limit (in-memory, single replica) → reCAPTCHA v3 verify (when secret set) → `payload.create` FormSubmissions (overrideAccess; typed `{ok,ticketNumber}|{ok,fieldErrors,formError}`) → optional attachment to Media **only when storage is configured** (otherwise careers uses the CV-link field) → notification email (best-effort) → ticket shown to user. The EnquiryModal routes subject “Partnerships” to `submitPartnershipRequest`. Dashboard: custom admin view `/admin/form-submissions` (filters, detail panel with consent/reCAPTCHA, assign, mark contacted/closed, grouped counts from the loaded set, CSV via authenticated Server Action).
+
+## Motion system (do not break)
+
+Existing conventions are locked: `lib/motion.ts` (WAAPI spring helpers), `RevealProvider` (`data-reveal`), `Preloader` (waits for `preloader-done`; no-JS/reduced-motion fallbacks in layout), Lenis smooth scroll (fine-pointer ≥1280px), hero rail 5000ms / globe tour 7000ms / news 6000ms dwell (`config/site.ts`). New components must reuse these, not introduce competing animation systems. Read-path changes must pass data as props — do not restructure sections.
+
+## Copy guardrails
+
+No developer language in UI copy. No fabricated figures/prices/offices/partners/testimonials. Greece = coming-soon everywhere. **No “Broker Portal”/“Partner Login” UI** (none exists). `[XX]+` stat placeholders remain visible-as-placeholders in `data/stats.ts` contracts only — never rendered as numbers. Placeholder records stay flagged `isPlaceholder` (dev banner `NEXT_PUBLIC_PLACEHOLDER_BANNER`).
+
+## Known gaps (client input still missing)
+
+Founder name/quote · verified statistics ([XX]+ definitions in `data/stats.ts`) · offices (owned/partner) · phone/WhatsApp/email/socials · approved resource PDFs (all `on-request` until supplied) · legal text (privacy/terms/disclaimer/cookie pages are stubs marked LEGAL REVIEW REQUIRED) · real reCAPTCHA keys · production domain/SMTP inbox · off-VPS backup destination.
+
+## Known caveats
+
+- Pre-seed fallback: if the DB is unreachable **or a collection is empty**, queries fall back to `/data` (dev convenience). After seeding, DB wins; deleting *all* records of a collection in admin resurrects seed data for that collection — don't mass-delete. Remove the fallback in `src/server/queries.ts` once live data is verified.
+- Remaining `/data` runtime imports: `data/legal.ts` only (legal stub links) — everything else reads via `src/server/queries.ts` props; types via `lib/siteTypes.ts`.
+- Media is a local volume ⇒ **single Next.js replica only**. Scaling to 2+ replicas later requires shared media storage (e.g. move back to S3-compatible object storage then).
+- Rate limiting is in-memory per container (resets on restart, not shared across replicas).
+
+## Changelog
+
+- 2026-12-22 — Added Payload CMS 3.97 (MongoDB adapter) in route group `app/(payload)`; 13 collections + Settings global with Greece/price validation and revalidation hooks; MinIO S3 storage (R2-interchangeable); server-only `src/server/queries.ts` read path (Local API + pre-seed `/data` fallback) and all pages/components switched to prop-fed data; form Server Actions (Zod, honeypot, rate-limit, reCAPTCHA v3, ticket numbers, email) replacing the fetch stub (legacy route delegates to the same functions); custom `/admin/form-submissions` dashboard (filters, detail, assign, status actions, CSV export); `npm run seed` / `create-admin`; Coolify compose + Dockerfile; this AGENTS.md. Merged `release/development` (f8002fb) into `feat/cms-payload-forms` first. Verified locally: typecheck, production build (no-DB fallback and with seeded Mongo), seed + create-admin against real Mongo, admin login 200, unauthenticated submissions API 403, form submission issued ticket `OPBC-…`, Greece page shows no cities.
+- 2026-12-23 — Replaced production S3/MinIO media storage with Coolify persistent volume at /app/media; added media serving route, upload validation, and backup scripts. Removed MinIO service + `@payloadcms/storage-s3`/`plugin-cloud-storage`; Dockerfile runner now sets up `/app/media` (nextjs-owned), copies seed/backup sources, installs mongodb-tools/openssh-client; compose drops MinIO/R2 env, adds `media-data`/`backups-data`/`next-image-cache` volumes, mem limits, `restart: unless-stopped`, authenticated Mongo healthcheck, `NEXT_PUBLIC_SITE_URL` build arg.

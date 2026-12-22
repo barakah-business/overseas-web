@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
-import { markets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
+import { submitContact } from '@/src/server/actions';
 import { LEGAL_REVIEW_REQUIRED } from '@/data/legal';
 import { cn } from '@/lib/utils';
 
@@ -24,7 +25,7 @@ const PURPOSES = ['Sales', 'Leasing', 'Customer Support', 'Collection', 'Brokers
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type Errors = Partial<Record<'name' | 'email' | 'phone' | 'message' | 'privacy', string>>;
 
-export default function ContactForm() {
+export default function ContactForm({ markets }: { markets: Market[] }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [reference, setReference] = useState('');
@@ -49,25 +50,35 @@ export default function ContactForm() {
 
     setStatus('sending');
     try {
-      const res = await fetch('/api/forms/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          phone: `${country.dial} ${data.phone}`,
-          subject: purpose,
-          countryOfInterest,
-          message: data.message,
-          privacyConsent,
-          marketingConsent,
-          recaptchaToken: 'demo-token',
-          website: data.website ?? '',
-        }),
+      const result = await submitContact({
+        fullName: data.name ?? '',
+        email: data.email ?? '',
+        phoneCountryCode: country.dial,
+        phone: data.phone ?? '',
+        countryOfInterest,
+        enquiryPurpose: purpose,
+        message: data.message ?? '',
+        consentPrivacy: privacyConsent,
+        consentMarketing: marketingConsent,
+        honeypot: data.website ?? '',
+        recaptchaToken: (data as Record<string, string>).recaptchaToken ?? '',
+        sourcePage: '/contact',
       });
-      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-      const json = (await res.json().catch(() => ({}))) as { reference?: string };
-      setReference(typeof json.reference === 'string' ? json.reference : '');
+      if (!result.ok) {
+        if (result.fieldErrors) {
+          const fe = result.fieldErrors;
+          setErrors({
+            name: fe.fullName,
+            email: fe.email,
+            phone: fe.phone,
+            message: fe.message,
+            privacy: fe.consentPrivacy,
+          });
+        }
+        setStatus('idle');
+        return;
+      }
+      setReference(result.ticketNumber);
       setStatus('sent');
     } catch {
       setStatus('error');

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { searchEntries, type SearchEntry } from '@/lib/searchIndex';
-import { featuredProperties } from '@/data/properties';
+import type { PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { globalCopy } from '@/src/copy/global';
 import { waapi } from '@/lib/motion';
@@ -68,9 +68,13 @@ function EntryRow({
 export default function SearchOverlay({
   open,
   onClose,
+  entries,
+  properties,
 }: {
   open: boolean;
   onClose: () => void;
+  entries: SearchEntry[];
+  properties: PropertyOpportunity[];
 }) {
   const [query, setQuery] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);
@@ -98,20 +102,21 @@ export default function SearchOverlay({
     };
   }, [open, onClose]);
 
-  const results = useMemo(() => searchEntries(query), [query]);
+  const results = useMemo(() => searchEntries(entries, query), [entries, query]);
   const featured = useMemo<SearchEntry[]>(
     () =>
-      featuredProperties
+      properties
+        .filter((p) => p.featured)
         .slice(0, 4)
         .map((p) => ({
           id: `f-${p.id}`,
           kind: 'Property' as const,
           title: p.title,
           subtitle: `${p.city}, ${p.country} · ${p.stage}`,
-          href: '#properties',
+          href: '/properties',
           image: p.images[0],
         })),
-    [],
+    [properties],
   );
 
   if (!open) return null;

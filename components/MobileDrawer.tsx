@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import Logo from './Logo';
-import { markets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { waapi } from '@/lib/motion';
 import { cn, getLenis } from '@/lib/utils';
 
 /** Full-height paper mobile drawer: staggered serif links, Destinations accordion, advisor CTAs. */
-export default function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function MobileDrawer({ open, onClose, markets }: { open: boolean; onClose: () => void; markets: Market[] }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [destinationsOpen, setDestinationsOpen] = useState(false);
 

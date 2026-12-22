@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { disciplines } from '@/data/services';
+import type { ServiceDiscipline } from '@/lib/siteTypes';
 
 /** H08 — Our expertise / service disciplines (PAGE 01 verbatim). */
-export default function ExpertiseDisciplines() {
+export default function ExpertiseDisciplines({ disciplines }: { disciplines: ServiceDiscipline[] }) {
   return (
     <section id="expertise" className="bg-paper-2 py-24 md:py-32" aria-labelledby="expertise-title">
       <div className="ax-container">

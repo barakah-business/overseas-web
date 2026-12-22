@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { servicePrinciples } from '@/data/content';
+import type { ServiceDiscipline } from '@/lib/siteTypes';
 
 /**
  * H04 — Company at a glance / statistics (PAGE 01).
@@ -12,7 +12,8 @@ import { servicePrinciples } from '@/data/content';
  * definitions from H04 are documented in data/stats.ts for when verified
  * figures are supplied.
  */
-export default function StatsGlance() {
+export default function StatsGlance({ principles }: { principles: { title: string; text: string }[] }) {
+  const servicePrinciples = principles;
   const rootRef = useRef<HTMLElement>(null);
 
   return (

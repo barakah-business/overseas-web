@@ -3,9 +3,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { categories } from '@/data/categories';
-import type { PropertyCategory } from '@/data/properties';
-import { propertiesByCategory } from '@/data/properties';
+import type { CategoryInfo, PropertyCategory, PropertyOpportunity } from '@/lib/siteTypes';
 import { cn } from '@/lib/utils';
 
 /**
@@ -14,7 +12,8 @@ import { cn } from '@/lib/utils';
  * become a vertical accordion. The five-step buyer journey (H09) sits
  * below the panels in the same section.
  */
-export default function AssetPanels() {
+export default function AssetPanels({ categories, properties }: { categories: CategoryInfo[]; properties: PropertyOpportunity[] }) {
+  const propertiesByCategory = (c: PropertyCategory) => properties.filter((p) => p.propertyType === c);
   const [active, setActive] = useState(0);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 

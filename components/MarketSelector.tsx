@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { markets } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
 
 /**
  * H03 — Destination / market selector.
  * Four live cards + Greece coming soon. Copy verbatim from PAGE 01.
  */
-export default function MarketSelector() {
+export default function MarketSelector({ markets }: { markets: Market[] }) {
   return (
     <section id="market-selector" className="bg-paper-2 py-24 md:py-32" aria-labelledby="markets-title">
       <div className="ax-container">

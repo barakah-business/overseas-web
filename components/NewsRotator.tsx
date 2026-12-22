@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { news } from '@/data/news';
+import type { NewsRecord } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
 
@@ -14,7 +14,7 @@ import { pad, prefersReducedMotion, cn } from '@/lib/utils';
  * exiting item becomes the new lead. Pauses on hover/focus/off-screen.
  * Desktop hover shows a cursor-following preview thumbnail.
  */
-export default function NewsRotator() {
+export default function NewsRotator({ news }: { news: NewsRecord[] }) {
   const dwell = siteConfig.dwell.newsMs;
   const [lead, setLead] = useState(0);
   const [queue, setQueue] = useState<number[]>(() => news.map((_, i) => i).slice(1));

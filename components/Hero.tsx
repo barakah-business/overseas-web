@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import LaunchRail from './LaunchRail';
-import { markets } from '@/data/markets';
+import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { cn, preloaderIsDone, prefersReducedMotion } from '@/lib/utils';
 
@@ -15,7 +15,7 @@ import { cn, preloaderIsDone, prefersReducedMotion } from '@/lib/utils';
  * 75% of hero height; the next block slides over it (see page.tsx).
  * Entrances wait for `preloader-done`.
  */
-export default function Hero() {
+export default function Hero({ markets, featuredProperties }: { markets: Market[]; featuredProperties: PropertyOpportunity[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -250,7 +250,7 @@ export default function Hero() {
           </div>
 
           <div className="ax-hero-fade ax-hero-fade-d3 hidden lg:col-span-5 lg:block">
-            <LaunchRail ready={ready} />
+            <LaunchRail ready={ready} projects={featuredProperties} />
           </div>
         </div>
       </div>

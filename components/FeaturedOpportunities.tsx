@@ -2,14 +2,14 @@
 
 import Image from 'next/image';
 import { ArrowUpRight, BadgeCheck } from 'lucide-react';
-import { properties } from '@/data/properties';
+import type { PropertyOpportunity } from '@/lib/siteTypes';
 import EmptyState from './EmptyState';
 
 /**
  * H02 — Featured Property Opportunities (PAGE 01).
  * Renders placeholder records (flagged isPlaceholder). No fabricated prices.
  */
-export default function FeaturedOpportunities() {
+export default function FeaturedOpportunities({ properties }: { properties: PropertyOpportunity[] }) {
   const items = properties.slice(0, 4);
   return (
     <section className="bg-paper-2 py-24 md:py-32" aria-labelledby="featured-title">

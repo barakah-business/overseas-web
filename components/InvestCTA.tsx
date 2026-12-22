@@ -1,10 +1,10 @@
 'use client';
 
 import { ArrowUpRight, Download } from 'lucide-react';
-import { resources } from '@/data/resources';
+import type { Resource } from '@/lib/siteTypes';
 
 /** H11 — Investor resources / downloadable guides (PAGE 01 verbatim). */
-export default function InvestCTA() {
+export default function InvestCTA({ resources }: { resources: Resource[] }) {
   return (
     <section id="invest" className="bg-paper-2 py-24 md:py-32" aria-labelledby="resources-title">
       <div className="ax-container">

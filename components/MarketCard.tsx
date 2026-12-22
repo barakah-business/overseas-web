@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { Market } from '@/data/markets';
+import type { Market } from '@/lib/siteTypes';
 
 type MarketCardProps = {
   market: Market;

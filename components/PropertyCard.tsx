@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { BadgeCheck } from 'lucide-react';
-import type { PropertyOpportunity } from '@/data/properties';
+import type { PropertyOpportunity } from '@/lib/siteTypes';
 
 type PropertyCardProps = {
   property: PropertyOpportunity;
