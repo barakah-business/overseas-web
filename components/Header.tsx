@@ -92,8 +92,10 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
 
         {/* Main bar */}
         <div onMouseLeave={scheduleCloseMega}>
-          <div className="ax-container flex h-[72px] items-center justify-between gap-5 md:h-[84px]">
-            <Logo className="h-11" />
+          {/* flex-wrap + min-height (not fixed height): at 200% text zoom the row
+              wraps instead of compressing buttons below their label width. */}
+          <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 md:min-h-[84px]">
+            <Logo className="h-11 shrink-0" />
 
             <nav aria-label="Primary" className="hidden items-center gap-5 min-[1440px]:flex min-[1680px]:gap-7">
               {siteConfig.nav.map((link) =>
@@ -119,7 +121,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
               )}
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2.5">
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search (press /)"
@@ -130,17 +132,19 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
               </button>
               <button
                 onClick={() => openInquiry({ subject: 'Partnerships' })}
-                className="hidden min-h-[44px] items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
+                className="hidden min-h-[44px] min-w-0 items-center gap-1.5 text-center text-sm font-bold uppercase leading-tight tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
               >
                 Become a Partner
                 <ArrowUpRight className="h-3.5 w-3.5 text-brand-teal" />
               </button>
+              {/* Visible from 768px up (below that it lives in the mobile drawer). No fixed
+                  height/width: padding + min-height from .ax-btn, 14px fluid label. */}
               <button
                 onClick={() => openInquiry()}
-                className="ax-btn ax-btn-brand hidden !h-[2.9rem] !px-5 min-[640px]:inline-flex"
+                className="ax-btn ax-btn-brand hidden min-w-0 px-5 text-sm leading-tight min-[768px]:inline-flex"
               >
                 Speak to an Advisor
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </button>
               <button
                 onClick={() => setMobileOpen(true)}

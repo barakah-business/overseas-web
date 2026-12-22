@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  height: 3.5rem;
+  min-height: 3.5rem;
   padding-inline: 1.9rem;
   border-radius: 999px;
   font-size: .72rem;
@@ -20,7 +20,9 @@
   letter-spacing: .2em;
   text-transform: uppercase;
   transition: transform .5s var(--ease), background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
-  white-space: nowrap;
+  /* Allow labels to wrap instead of overflowing at narrow widths / 200% zoom. */
+  white-space: normal;
+  text-align: center;
 }
 .ax-btn svg { width: 15px; height: 15px; flex: none; }
 @media (min-width: 1024px) { .ax-btn:hover { transform: translateY(-2px); } }
