@@ -71,12 +71,14 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
     };
   }, []);
 
-  /* Video: only on good connections, never for reduced-motion users. */
+  /* Video: never for reduced-motion or save-data users. The old
+     effectiveType gate (slow-2g/2g/3g) is gone: Chrome reports "3g" on many
+     real-world links that stream fine, which silently disabled the hero
+     video for those visitors (poster only). saveData is still respected. */
   useEffect(() => {
     if (prefersReducedMotion() || !siteConfig.features.heroLoop) return;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
-    if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return;
     setCanVideo(true);
   }, []);
 
