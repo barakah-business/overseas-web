@@ -43,7 +43,7 @@ export const siteConfig = {
     themeColor: '#0B1F2A',
   },
 
-  /** Supplied logo artwork; master public/image.png, variants derived (see scripts/). */
+  /** Supplied logo artwork (2026-12-23 masters in public/logo-master-*.png; variants derived by scripts/make-logo-variants.py). */
   logo: {
     light: '/logo-light.png',
     dark: '/logo-dark.png',

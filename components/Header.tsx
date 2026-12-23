@@ -95,7 +95,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
           {/* flex-wrap + min-height (not fixed height): at 200% text zoom the row
               wraps instead of compressing buttons below their label width. */}
           <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 md:min-h-[84px]">
-            <Logo className="h-11 shrink-0" />
+            <Logo className="h-9 shrink-0 sm:h-11" />
 
             <nav aria-label="Primary" className="hidden items-center gap-5 min-[1440px]:flex min-[1680px]:gap-7">
               {siteConfig.nav.map((link) =>
