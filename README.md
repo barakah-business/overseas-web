@@ -113,3 +113,14 @@ FIRST_ADMIN_EMAIL=you@example.com FIRST_ADMIN_PASSWORD='…' npm run create-admi
 ```
 
 Production (Coolify): services are `app` + `mongo` in `docker-compose.coolify.yml`, with `media-data`/`mongo-data`/`backups-data` volumes (see guide in `AGENTS.md` for domains, healthchecks, scheduled backups and redeploy). Forms submit via Server Actions (Zod → honeypot → rate-limit → reCAPTCHA v3 → `FormSubmissions` → email notification → ticket number) and land in the `/admin/form-submissions` dashboard (filter/assign/status/CSV export). Greece remains coming-soon (no cities, no properties — enforced in the CMS schema).
+
+## Database: migrations & seeding
+
+MongoDB schema is managed by Payload (`@payloadcms/db-mongodb` creates/updates collections from the collection configs in `src/collections/` on first use — there is no SQL-style migration step for day-to-day schema changes; adding a field to a collection is enough). Payload's optional migration tooling (`payload migrate:create`) is not currently used — schema changes ship with the code and the adapter syncs them.
+
+```bash
+npm run db:seed        # seed content from /data (idempotent upserts on stable keys)
+npm run create-admin   # first admin user (FIRST_ADMIN_* env, see .env.example)
+```
+
+`db:seed` upserts markets, properties, categories, services, journey steps, resources, news, form definitions and site settings (including the WhatsApp link from `config/site.ts`). Running it twice creates no duplicates, and it never touches `form-submissions` (enquiries are never overwritten). All seeded content records are flagged `isPlaceholder: true` where supported and listed in the seed output — replace them with verified content in `/admin`. The seed refuses to run with `NODE_ENV=production` unless you pass `--allow-production` (or `SEED_ALLOW_PRODUCTION=1`).
