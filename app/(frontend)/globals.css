@@ -18,7 +18,7 @@
   --color-inkdeep: #0b1f2a;
 
   --font-display: var(--font-display-next), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans-next), "Vazirmatn", ui-sans-system, system-ui, sans-serif;
+  --font-sans: var(--font-sans-next), var(--font-sans-arabic), "Vazirmatn", ui-sans-system, system-ui, sans-serif;
 
   --ease-reveal: cubic-bezier(.22, 1, .36, 1);
   --radius-card: 18px;

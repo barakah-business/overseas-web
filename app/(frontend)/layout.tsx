@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Vazirmatn } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import '@/styles/components.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
@@ -14,27 +14,38 @@ import { siteConfig } from '@/config/site';
 import { getMarkets, getProperties, getSearchIndex, getGlobalSettings } from '@/src/server/queries';
 
 /**
- * Display serif (IvyMode-style alternative: Cormorant Garamond, w400,
- * tight tracking) + Vazirmatn-style humanist sans that also covers Arabic.
- * `fallback` + size-adjust metrics prevent layout shift before fonts load.
+ * Self-hosted fonts (next/font/local) — the build must never depend on
+ * Google Fonts: next/font/google downloads at build time and its loader
+ * crashes (Cannot read properties of null) when the container fetch
+ * returns an unexpected response. Files in app/fonts (+ OFL licenses),
+ * same families/weights/styles/variables as before. Cormorant Garamond
+ * variable (300-600, normal+italic) and Vazirmatn variable (latin +
+ * arabic subsets as separate faces) — identical rendering, zero network.
  */
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  style: ['normal', 'italic'],
+const display = localFont({
+  src: [
+    { path: '../fonts/cormorant-garamond-latin-normal.woff2', weight: '300 600', style: 'normal' },
+    { path: '../fonts/cormorant-garamond-latin-italic.woff2', weight: '300 600', style: 'italic' },
+  ],
   variable: '--font-display-next',
   display: 'swap',
   fallback: ['Georgia', 'serif'],
-  adjustFontFallback: true,
 });
 
-const sans = Vazirmatn({
-  subsets: ['latin', 'arabic'],
-  weight: ['300', '400', '500', '600', '700'],
+const sans = localFont({
+  src: [{ path: '../fonts/vazirmatn-latin.woff2', weight: '100 900', style: 'normal' }],
   variable: '--font-sans-next',
   display: 'swap',
   fallback: ['Arial', 'sans-serif'],
-  adjustFontFallback: true,
+});
+
+/** Arabic subset face (font-family fallback chain picks it per-glyph). */
+const sansArabic = localFont({
+  src: [{ path: '../fonts/vazirmatn-arabic.woff2', weight: '100 900', style: 'normal' }],
+  variable: '--font-sans-arabic',
+  display: 'swap',
+  fallback: ['Arial', 'sans-serif'],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -93,7 +104,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang="en"
       dir="ltr"
-      className={`${display.variable} ${sans.variable}${preloaderEnabled ? '' : ' no-preloader'}`}
+      className={`${display.variable} ${sans.variable} ${sansArabic.variable}${preloaderEnabled ? '' : ' no-preloader'}`}
     >
       <head>
         {/* No-JS / reduced setups must never be trapped behind the preloader. */}
