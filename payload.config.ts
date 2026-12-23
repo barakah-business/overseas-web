@@ -65,12 +65,22 @@ const emailAdapter = () => ({
 const maxUploadMb = Number(process.env.MAX_UPLOAD_MB || 25);
 const maxUploadBytesValue = (Number.isFinite(maxUploadMb) && maxUploadMb > 0 ? maxUploadMb : 25) * 1024 * 1024;
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
+// Only honour serverURL for a real deployment URL. With the placeholder
+// https://example.com, Payload seeds its CSRF allowlist with that origin and
+// then rejects the auth cookie on the actual host (admin login appears to do
+// nothing / refresh returns to login). Unset serverURL -> empty CSRF list.
+const realServerUrl =
+  siteUrl.startsWith('http') && !siteUrl.includes('example.com') && !siteUrl.includes('localhost')
+    ? siteUrl
+    : undefined;
+
 export default buildConfig({
+  serverURL: realServerUrl,
   // Raise Payload's default 20MB multipart file limit so MAX_UPLOAD_MB governs.
   bodyParser: {
     limits: { fileSize: maxUploadBytesValue },
   },
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   secret: process.env.PAYLOAD_SECRET || 'dev-only-change-me-in-production',
   db: mongooseAdapter({
     url: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/overseas-property',
