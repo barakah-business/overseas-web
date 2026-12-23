@@ -6,9 +6,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  * mount exists (dynamically imported by SpaceGlobeTour).
  * Framing (2026-12-23): camera starts zoomed-in on the four globe markets.
  * Interactive drag rotation (mouse/touch via OrbitControls) IS enabled, but
- * the globe NEVER rotates on its own: no idle spin in the render loop and the
- * component never calls focus(). Markers track their locations and stay
- * clickable whenever they face the camera.
+ * the globe NEVER rotates on its own: no idle spin in the render loop.
+ * focus() is called only by the component in response to a user action
+ * (country tab selection). Markers track their locations and stay clickable
+ * whenever they face the camera.
  * API (also exposed on the canvas dataset for page scripts):
  *   focus(lat, lng, ms, zoom) · setActive(id) · drawArc(id)
  *   drawAllArcs() · hideArcs() · highlightArc(id)
@@ -84,9 +85,11 @@ export function createGlobe(
   points: GlobePoint[],
   onMarkerClick?: (id: string) => void,
 ): GlobeApi {
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
-  const renderer = new THREE.WebGLRenderer({ antialias: !coarse, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5));
+  /* Sharp on high-DPI (2026-12-23 globe redesign): full device pixel ratio
+     up to 2 and antialiasing on every pointer type — the old 1.25/1.5 cap
+     with AA off on touch devices is what made the globe look blurry/soft. */
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.domElement.style.touchAction = 'pan-y';
   container.appendChild(renderer.domElement);
 
@@ -103,23 +106,16 @@ export function createGlobe(
   sun.position.set(4, 2, 6);
   camera.add(sun);
 
-  // Earth (day map + gentle bump/specular), falls back to a plain sphere offline.
-  // Near-white tint lets the day texture read vivid (blue oceans, green land);
-  // specular kept very low — the specular map otherwise speckles coastlines.
+  // Earth: day map only, untinted — bump/specular/cloud layers washed out
+  // the land/water contrast and made coastlines look muddy at panel size.
+  // Falls back to a plain sphere offline (markers/list still work).
   const dayMat = new THREE.MeshPhongMaterial({
-    color: 0xe8f1f7,
-    shininess: 6,
-    specular: new THREE.Color(0x11151a),
-    bumpScale: 0.6,
+    color: 0xffffff,
+    shininess: 4,
+    specular: new THREE.Color(0x0a0d12),
   });
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 72, 72), dayMat);
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 96, 96), dayMat);
   scene.add(earth);
-
-  const clouds = new THREE.Mesh(
-    new THREE.SphereGeometry(RADIUS * 1.006, 64, 64),
-    new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false }),
-  );
-  scene.add(clouds);
 
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
@@ -128,6 +124,7 @@ export function createGlobe(
       url,
       (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
         assign(texture);
         dayMat.needsUpdate = true;
         markDirty();
@@ -139,13 +136,6 @@ export function createGlobe(
     );
   };
   applyTex(TEX.day, (t) => (dayMat.map = t));
-  applyTex(TEX.bump, (t) => (dayMat.bumpMap = t));
-  applyTex(TEX.specular, (t) => (dayMat.specularMap = t));
-  loader.load(TEX.clouds, (t) => {
-    (clouds.material as THREE.MeshLambertMaterial).alphaMap = t;
-    (clouds.material as THREE.MeshLambertMaterial).needsUpdate = true;
-    markDirty();
-  });
 
   // OrbitControls: no pan/zoom, damped, polar-limited, passive wheel.
   const canvas = renderer.domElement;

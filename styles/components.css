@@ -553,8 +553,9 @@ html.no-preloader [data-preloader] { display: none !important; }
 }
 .ax-globe-img-in { animation: ax-globe-wipe 1s var(--ease) both; }
 
-/* Static cover globe: canvas fills the section; markers always visible. */
-.ax-globe-cover canvas { display: block !important; width: 100% !important; height: 100% !important; }
+/* Contained globe panel (2026-12-23 redesign): canvas fills its panel;
+   the radial section gradient shows through transparent canvas edges. */
+.ax-globe-panel canvas { display: block !important; width: 100% !important; height: 100% !important; }
 .ax-globe-marker {
   position: absolute; top: 0; left: 0; width: 44px; height: 44px;
   background: none; border: 0; padding: 0; will-change: transform;
@@ -572,8 +573,11 @@ html.no-preloader [data-preloader] { display: none !important; }
   position: absolute; inset-inline-start: calc(100% - 8px); top: 50%; transform: translateY(-50%);
   white-space: nowrap; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   padding: 6px 10px; border-radius: 999px; background: rgba(11,31,42,.85); border: 1px solid rgba(255,255,255,.18);
-  color: #f5f2ec; opacity: 1; pointer-events: none;
+  color: #f5f2ec; opacity: 0; pointer-events: none; transition: opacity .3s ease;
 }
+/* Only the selected country's label shows — the four markets cluster closely
+   (UK/Türkiye/Greece/UAE) and permanent labels overlap each other. */
+.ax-globe-marker.is-active .ax-marker-label { opacity: 1; }
 .ax-globe-marker.is-active .ax-marker-dot { background: #2bae85; width: 13px; height: 13px; }
 
 
