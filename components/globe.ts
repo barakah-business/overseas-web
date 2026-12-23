@@ -4,9 +4,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 /**
  * Space globe module — three.js scene created only when a [data-globe]
  * mount exists (dynamically imported by SpaceGlobeTour).
- * Static framing (2026-12-23): the globe does NOT rotate, cannot be dragged
- * or focus-tweened; the camera is fixed zoomed-in on the four globe markets
- * so every marker stays visible at all times.
+ * Framing (2026-12-23): camera starts zoomed-in on the four globe markets.
+ * Interactive drag rotation (mouse/touch via OrbitControls) IS enabled, but
+ * the globe NEVER rotates on its own: no idle spin in the render loop and the
+ * component never calls focus(). Markers track their locations and stay
+ * clickable whenever they face the camera.
  * API (also exposed on the canvas dataset for page scripts):
  *   focus(lat, lng, ms, zoom) · setActive(id) · drawArc(id)
  *   drawAllArcs() · hideArcs() · highlightArc(id)
@@ -163,9 +165,10 @@ export function createGlobe(
   canvas.addEventListener = origAdd;
   controls.enablePan = false;
   controls.enableZoom = false;
-  // Static showcase: no drag rotation (markers must always stay in view).
-  controls.enableRotate = false;
-  controls.enabled = false;
+  // Interactive: drag (mouse/touch) rotates; the globe NEVER rotates on its
+  // own (no idle spin, and the component never calls focus()).
+  controls.enableRotate = true;
+  controls.enabled = true;
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.rotateSpeed = 0.55;
@@ -403,7 +406,15 @@ export function createGlobe(
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
-    frameCamera(camera, w / h);
+    // Preserve the user's rotated direction; only re-fit distance/fov.
+    const aspectNow = w / h;
+    const portraitNow = aspectNow < 1.15;
+    const dirNow = camera.position.clone().normalize();
+    camera.position.copy(dirNow.multiplyScalar(portraitNow ? 8.4 : 5.9));
+    camera.fov = portraitNow ? 58 : 42;
+    camera.aspect = aspectNow;
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
     markDirty();
   };
   resize();

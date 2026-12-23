@@ -203,15 +203,18 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-pre-logo-top {
   position: absolute;
   inset: 0;
-  clip-path: ellipse(0% 0% at 42% 50%);
-  transition: clip-path 340ms cubic-bezier(.22,1,.36,1);
+  /* Smooth continuous loop over the B/W base: opacity 0 -> 1 -> hold -> 0.
+     Animating opacity (not clip jumps) makes loop boundaries seamless. */
+  animation: ax-pre-colour-loop 2.2s ease-in-out infinite;
 }
-.ax-pre-shine {
-  position: absolute;
-  inset: -10% -30%;
-  background: linear-gradient(100deg, transparent 42%, rgba(127,195,239,.55) 50%, rgba(14,155,120,.4) 58%, transparent 66%);
-  transform: translateX(-130%) skewX(-12deg);
-  pointer-events: none;
+@keyframes ax-pre-colour-loop {
+  0% { opacity: 0; }
+  38% { opacity: 1; }
+  62% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ax-pre-logo-top { animation: none; opacity: 0; }
 }
 .ax-pre-tagline {
   font-size: .72rem;

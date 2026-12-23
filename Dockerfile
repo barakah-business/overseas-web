@@ -28,6 +28,10 @@ RUN apk add --no-cache mongodb-tools openssh-client \
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
+# Runtime config: without next.config.mjs, `next start` has no images.remotePatterns
+# and the optimizer rejects every remote image URL with 400 "url parameter is not allowed".
+COPY --from=builder /app/next.config.mjs ./next.config.mjs
+COPY --from=builder /app/postcss.config.mjs ./postcss.config.mjs
 COPY --from=builder /app/public ./public
 # Source needed by seed/create-admin/backup scripts run from the Coolify terminal:
 COPY --from=builder /app/payload.config.ts ./payload.config.ts

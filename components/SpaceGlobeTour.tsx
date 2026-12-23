@@ -13,10 +13,11 @@ import { pad, prefersReducedMotion, cn } from '@/lib/utils';
  * pattern (large market image with a count chip, country eyebrow, featured
  * title + tagline, three figures, explore link, 01 / 05 position indicator).
  * Updated 2026-12-23 per client request: the three.js globe returns as a
- * STATIC, zoomed-in cover background for the whole section — no rotation,
- * no drag, camera fixed so the four globe markers stay visible at all times
- * (marker clicks still select a market). Copy sits in its own column over a
- * left-hand scrim so text never sits directly on the busy globe limb.
+ * zoomed-in cover background for the whole section. It is INTERACTIVE —
+ * drag (mouse/touch) rotates it and markers stay attached/clickable — but it
+ * never rotates on its own (no idle spin, no camera focus moves; slide
+ * auto-advance only changes which marker is highlighted). Copy sits in its
+ * own column over a left-hand scrim so text stays legible.
  * Desktop: image and details side by side. Mobile: stacked card. All slides
  * stay in the DOM (inactive ones hidden); prev/next are keyboard-operable
  * buttons; auto-advance pauses on hover/focus and honours reduced motion.
@@ -52,7 +53,7 @@ export default function SpaceGlobeTour({
     [tourMarkets.length],
   );
 
-  /* Static cover globe: mounted once, never rotated or focus-tweened. */
+  /* Cover globe: mounted once; drag-rotatable by the user, never auto-rotated/focused. */
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount || !siteConfig.features.globe || globeMarkets.length === 0) return;
@@ -152,7 +153,7 @@ export default function SpaceGlobeTour({
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060f16]/92 via-[#060f16]/60 to-[#060f16]/5" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-[#060f16]/45 lg:hidden" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060f16]/85 via-transparent to-[#060f16]/30 lg:hidden" aria-hidden="true" />
-      <div className="ax-container relative z-10 w-full pb-16 pt-16 lg:pb-24 lg:pt-24">
+      <div className="ax-container pointer-events-none relative z-10 w-full pb-16 pt-16 lg:pb-24 lg:pt-24">
         <p data-reveal className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7FD1AE]">
           Our Destinations
         </p>
@@ -169,8 +170,8 @@ export default function SpaceGlobeTour({
           destination.
         </p>
 
-        <div role="group" aria-roledescription="carousel" aria-label="Destination markets" className="mt-10">
-          <div className="max-w-[36rem]">
+        <div role="group" aria-roledescription="carousel" aria-label="Destination markets" className="pointer-events-none mt-10">
+          <div className="pointer-events-auto max-w-[36rem]">
             {/* Details panel */}
             <div className="flex min-w-0 flex-col justify-center">
               {tourMarkets.map((m, i) => {
@@ -285,7 +286,7 @@ export default function SpaceGlobeTour({
           </div>
 
           {/* Destination strip */}
-          <div className="relative mt-10">
+          <div className="pointer-events-auto relative mt-10">
             <div className="absolute inset-x-0 top-[21px] h-px bg-white/15" aria-hidden="true" />
             <div
               className="absolute top-[21px] h-px bg-gradient-to-r from-brand-blue to-brand-teal transition-all duration-500 ease-reveal motion-reduce:transition-none"

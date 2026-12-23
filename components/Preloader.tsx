@@ -30,7 +30,6 @@ export default function Preloader() {
   const counterRef = useRef<HTMLSpanElement>(null);
   const logoWrapRef = useRef<HTMLDivElement>(null);
   const colourRef = useRef<HTMLDivElement>(null);
-  const shineRef = useRef<HTMLDivElement>(null);
   const taglineRef = useRef<HTMLSpanElement>(null);
   const [done, setDone] = useState(false);
   const lockedRef = useRef(false);
@@ -167,24 +166,10 @@ export default function Preloader() {
       await counterAnim;
       if (!alive()) return;
 
-      // Colour blooms from the oval (340ms clip, same as the logo hover) —
-      // no swoosh draw chained before it.
-      if (colourRef.current) {
-        colourRef.current.style.clipPath = 'ellipse(150% 150% at 42% 50%)';
-      }
-
-      // 4 · Diagonal blue/teal shine sweeps once, then hold ~750ms.
-      if (shineRef.current) {
-        await waapi(
-          shineRef.current,
-          [
-            { transform: 'translateX(-130%) skewX(-12deg)' },
-            { transform: 'translateX(130%) skewX(-12deg)' },
-          ],
-          { duration: 900, easing: WIPE_EASE },
-        );
-      }
-      await wait(750);
+      // Colour loops continuously on the logo itself (CSS animation on
+      // .ax-pre-logo-top: B/W -> full colour -> B/W, smooth, no jump) until
+      // the preloader finishes below. No shine/glitch sweep over the logo.
+      await wait(600);
       if (!alive()) return;
 
       // 5a · Meta / tagline / frame fade out.
@@ -301,7 +286,6 @@ export default function Preloader() {
           <div ref={colourRef} className="ax-pre-logo-top" role="img" aria-label={brand.fullName}>
             <LogoMark className="h-full w-full" />
           </div>
-          <div ref={shineRef} className="ax-pre-shine" aria-hidden="true" />
         </div>
         <span ref={taglineRef} className="ax-pre-tagline">
           {brand.tagline}
