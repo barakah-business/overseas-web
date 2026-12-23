@@ -116,10 +116,6 @@ export default function Footer({ markets }: { markets: Market[] }) {
               and next steps with the relevant parties — no obligation.
             </p>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <button onClick={() => openInquiry()} className="ax-btn ax-btn-teal">
-                Speak to an Advisor
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
               <button
                 onClick={() => openInquiry({ subject: 'Partnerships' })}
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-[#7FD1AE]"
