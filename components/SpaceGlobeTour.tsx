@@ -299,7 +299,6 @@ export default function SpaceGlobeTour({
                     type="button"
                     onClick={() => goTo(i)}
                     aria-current={i === index ? 'true' : undefined}
-                    aria-label={`Show ${m.label}`}
                     className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-start gap-2 px-1 pt-1"
                   >
                     <span

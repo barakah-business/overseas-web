@@ -39,7 +39,7 @@ export default function MarketSelector({ markets }: { markets: Market[] }) {
                   {m.status === 'coming-soon' ? (
                     <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.16em] text-ink-2">Coming soon</span>
                   ) : (
-                    <Link href={`/destinations/${m.slug}`} className="group/link inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep">
+                    <Link href={`/destinations/${m.slug}`} className="group/link inline-flex min-h-[28px] items-center gap-2 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep">
                       <span className="link-line">{m.ctaLabel}</span>
                     </Link>
                   )}

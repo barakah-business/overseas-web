@@ -1,0 +1,192 @@
+{
+ "chromium": {
+  "/": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Overseas Property Investment | Türkiye and the UAE & UK"
+   },
+   "violations": []
+  },
+  "/about": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "About Us | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/expertise": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Our Expertise | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/destinations": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Destinations | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/destinations/turkiye": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Türkiye Property | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/destinations/greece": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Greece Property | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/properties": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Properties | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/properties/downtown-dubai-tower-residences": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Downtown Dubai Tower Residences — Downtown Dubai, United Arab Emirates | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/news": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "News & Insights | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/news/guide-turkiye-process": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Buying in Türkiye — the process, step by step | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/partnerships": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Partnerships | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/careers": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Careers | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/contact": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Contact | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/privacy-policy": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Privacy Policy | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/terms": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Terms & Conditions | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/disclaimer": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Disclaimer | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/cookie-policy": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Cookie Policy | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  }
+ },
+ "webkit": {
+  "/": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Overseas Property Investment | Türkiye and the UAE & UK"
+   },
+   "violations": []
+  },
+  "/contact": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Contact | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/properties": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Properties | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  }
+ },
+ "firefox": {
+  "/": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Overseas Property Investment | Türkiye and the UAE & UK"
+   },
+   "violations": []
+  },
+  "/contact": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Contact | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  },
+  "/properties": {
+   "heads": {
+    "h1": 1,
+    "lang": "en",
+    "title": "Properties | Overseas Property & Business Consultants"
+   },
+   "violations": []
+  }
+ }
+}

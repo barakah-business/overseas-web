@@ -922,3 +922,6 @@ html.no-preloader [data-preloader] { display: none !important; }
   .ax-wa-btn:hover, .ax-wa-btn:focus-visible, .ax-wa-btn:active { transform: none; }
   .ax-wa-pulse { animation: none; }
 }
+
+/* Breadcrumb links: >=28px targets (Task 7 touch-target pass). */
+nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; min-height: 28px; }

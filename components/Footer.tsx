@@ -85,7 +85,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
             <ul className="mt-5 space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70">
+                  <a href={l.href} className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70">
                     <AccentLine /> <span className="link-line">{l.label}</span>
                   </a>
                 </li>
@@ -100,7 +100,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
                   <li key={m.id}>
                     <a
                       href={`/destinations/${m.slug}`}
-                      className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70"
+                      className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70"
                     >
                       <AccentLine /> <span className="link-line">{m.label}</span>
                     </a>
@@ -157,7 +157,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
           </nav>
           <button
             onClick={() => scrollToTarget(0)}
-            className="group inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-[#7FD1AE]"
+            className="group inline-flex min-h-[44px] items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-[#7FD1AE]"
             aria-label="Back to top"
           >
             Back to top

@@ -173,7 +173,7 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
                 <span className="ax-news-text" style={{ '--i': 2 } as React.CSSProperties}>{leadItem.excerpt}</span>
               </p>
               <span className="ax-news-text mt-4" style={{ '--i': 3 } as React.CSSProperties}>
-                <a href={`/news/${leadItem.slug}`} className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep">
+                <a href={`/news/${leadItem.slug}`} className="group inline-flex min-h-[28px] items-center gap-2 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep">
                   <span className="link-line">Read Article</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
                 </a>

@@ -258,7 +258,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
       {/* Bottom bar */}
       <div className="relative z-10 border-t border-white/15 bg-night/35 backdrop-blur-md">
         <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3">
-          <nav aria-label="Markets" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Featured destinations" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Destinations</span>
             {markets.map((m) => (
                 <a
