@@ -89,7 +89,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Article',
+        // NewsArticle only for real, dated, non-placeholder articles.
+        '@type': !article.isPlaceholder && article.date ? 'NewsArticle' : 'Article',
         headline: article.title,
         ...(meaningful(article.excerpt) ? { description: article.excerpt } : {}),
         ...(article.heroImage ? { image: [article.heroImage] } : {}),

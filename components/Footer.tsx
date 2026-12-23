@@ -1,8 +1,9 @@
 'use client';
 
-import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import Logo from './Logo';
 import type { Market } from '@/lib/siteTypes';
+import WhatsAppButton from './WhatsAppButton';
 import { siteConfig } from '@/config/site';
 import { globalCopy, footerCopyright } from '@/src/copy/global';
 import { legalLinks, LEGAL_REVIEW_REQUIRED } from '@/data/legal';
@@ -63,12 +64,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
               <ArrowUpRight className="h-4 w-4" />
               Speak to an Advisor
             </button>
-            {whatsappHref ? (
-              <a href={whatsappHref} target="_blank" rel="noreferrer" className="ax-btn ax-btn-glass">
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp Us
-              </a>
-            ) : null}
+            {whatsappHref ? <WhatsAppButton href={whatsappHref} /> : null}
           </div>
         </div>
 
@@ -89,7 +85,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
             <ul className="mt-5 space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70">
+                  <a href={l.href} className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70">
                     <AccentLine /> <span className="link-line">{l.label}</span>
                   </a>
                 </li>
@@ -104,7 +100,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
                   <li key={m.id}>
                     <a
                       href={`/destinations/${m.slug}`}
-                      className="ax-footer-link ax-hit-area group inline-flex items-center gap-2.5 text-sm text-paper/70"
+                      className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70"
                     >
                       <AccentLine /> <span className="link-line">{m.label}</span>
                     </a>
@@ -120,10 +116,6 @@ export default function Footer({ markets }: { markets: Market[] }) {
               and next steps with the relevant parties — no obligation.
             </p>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <button onClick={() => openInquiry()} className="ax-btn ax-btn-teal">
-                Speak to an Advisor
-                <ArrowUpRight className="h-4 w-4" />
-              </button>
               <button
                 onClick={() => openInquiry({ subject: 'Partnerships' })}
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-[#7FD1AE]"
@@ -165,7 +157,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
           </nav>
           <button
             onClick={() => scrollToTarget(0)}
-            className="group inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-[#7FD1AE]"
+            className="group inline-flex min-h-[44px] items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-[#7FD1AE]"
             aria-label="Back to top"
           >
             Back to top

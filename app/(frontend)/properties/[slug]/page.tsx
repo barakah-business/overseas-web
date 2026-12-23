@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowUpRight, BadgeCheck, Download, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Download, MapPin } from 'lucide-react';
 import type { PropertyOpportunity } from '@/lib/siteTypes';
 import { getProperties, getProperty, getMarkets, getResources } from '@/src/server/queries';
 import { siteConfig } from '@/config/site';
 import PropertyCard from '@/components/PropertyCard';
 import PropertyEnquiryCTA from '@/components/PropertyEnquiryCTA';
 import AdvisorCTA from '@/components/AdvisorCTA';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 /**
  * PROPERTY DETAIL — /properties/[slug] (dynamic from @/data/properties).
@@ -303,11 +304,7 @@ export default async function PropertyDetailPage({
               <div className="mt-7 space-y-3 [&>button]:w-full">
                 <PropertyEnquiryCTA projectName={property.title} market={property.marketId} />
                 <AdvisorCTA />
-                {whatsappHref ? (
-                  <a href={whatsappHref} target="_blank" rel="noreferrer" className="ax-btn ax-btn-glass w-full !text-ink !border-[var(--line)]">
-                    <MessageCircle className="h-4 w-4" /> WhatsApp Us
-                  </a>
-                ) : null}
+                {whatsappHref ? <WhatsAppButton href={whatsappHref} className="w-full" /> : null}
               </div>
             </div>
           </aside>

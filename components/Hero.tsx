@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import LaunchRail from './LaunchRail';
+import Link from 'next/link';
 import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { cn, preloaderIsDone, prefersReducedMotion } from '@/lib/utils';
@@ -225,7 +226,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
               {brand.heroBody}
             </p>
             <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3">
-              <a
+              <Link
                 ref={magnetRef}
                 href="/properties"
                 onMouseMove={onMagnetMove}
@@ -234,11 +235,11 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
               >
                 <ArrowUpRight className="h-4 w-4" />
                 Explore Properties
-              </a>
-              <a href="/destinations" className="ax-btn ax-btn-dark">
+              </Link>
+              <Link href="/destinations" className="ax-btn ax-btn-dark">
                 <ArrowUpRight className="h-4 w-4" />
                 Explore Destinations
-              </a>
+              </Link>
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent('ax:open-inquiry'))}
                 className="ax-btn ax-btn-brand"
@@ -258,7 +259,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
       {/* Bottom bar */}
       <div className="relative z-10 border-t border-white/15 bg-night/35 backdrop-blur-md">
         <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3">
-          <nav aria-label="Markets" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Featured destinations" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Destinations</span>
             {markets.map((m) => (
                 <a

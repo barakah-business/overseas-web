@@ -253,7 +253,6 @@ export default function Preloader() {
       cancelled = true;
       unlock();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (done) return null;

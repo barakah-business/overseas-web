@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  height: 3.5rem;
+  min-height: 3.5rem;
   padding-inline: 1.9rem;
   border-radius: 999px;
   font-size: .72rem;
@@ -20,7 +20,9 @@
   letter-spacing: .2em;
   text-transform: uppercase;
   transition: transform .5s var(--ease), background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
-  white-space: nowrap;
+  /* Allow labels to wrap instead of overflowing at narrow widths / 200% zoom. */
+  white-space: normal;
+  text-align: center;
 }
 .ax-btn svg { width: 15px; height: 15px; flex: none; }
 @media (min-width: 1024px) { .ax-btn:hover { transform: translateY(-2px); } }
@@ -539,109 +541,38 @@ html.no-preloader [data-preloader] { display: none !important; }
 /* ════════════════════════════════════════════════════════════════════════
    GROUP 2 — SpaceGlobeTour
    ════════════════════════════════════════════════════════════════════════ */
+/* Destinations section (formerly the three.js globe tour — removed: the
+   canvas was sized 150vw on mobile and sat behind copy at several widths).
+   Background/colour only now; layout is ordinary flow in the component. */
 .ax-globe-section {
-  min-height: clamp(720px, 100vh, 980px);
-  height: auto;
-  overflow: visible;
-  padding-block: 5rem 4rem;
   background: radial-gradient(120% 90% at 78% 42%, #14507a 0%, #0b1f2a 52%, #060f16 100%);
   color: #f5f2ec;
 }
-@media (max-width: 1023px) {
-  .ax-globe-section { overflow: hidden; }
-}
-.ax-stars {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: transparent;
-  animation: ax-twinkle 7s ease-in-out infinite alternate;
-}
+.ax-globe-img-in { animation: ax-globe-wipe 1s var(--ease) both; }
 
-.ax-globe-wrap {
-  position: relative;
-  min-height: 420px;
-  pointer-events: none;
-}
-.ax-globe-wrap > canvas {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-}
-@media (max-width: 1023px) {
-  .ax-globe-wrap {
-    position: relative;
-    inset-inline-end: auto;
-    top: auto;
-    width: 150vw;
-    height: 150vw;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    margin-top: 2rem;
-  }
-  [dir="rtl"] .ax-globe-wrap { left: auto; right: 50%; transform: translateX(50%); }
-}
+/* Static cover globe: canvas fills the section; markers always visible. */
+.ax-globe-cover canvas { display: block !important; width: 100% !important; height: 100% !important; }
 .ax-globe-marker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: 0;
-  padding: 0;
-  will-change: transform;
+  position: absolute; top: 0; left: 0; width: 44px; height: 44px;
+  background: none; border: 0; padding: 0; will-change: transform;
 }
-.ax-globe-marker.is-occluded {
-  opacity: 0;
-  visibility: hidden;
-}
+.ax-globe-marker.is-occluded { opacity: 0; visibility: hidden; }
 .ax-marker-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgba(14,155,120,.9), 0 0 14px rgba(255,255,255,.8);
+  position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 2px rgba(14,155,120,.9), 0 0 14px rgba(255,255,255,.8);
   transform: translate(-50%, -50%);
 }
-.ax-marker-label {
-  position: absolute;
-  inset-inline-start: calc(100% - 8px);
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(11,31,42,.85);
-  border: 1px solid rgba(255,255,255,.18);
-  color: #f5f2ec;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s var(--ease);
-}
-.ax-globe-marker.is-active .ax-marker-label {
-  opacity: 1;
-}
 .ax-globe-marker[data-id="greece"] .ax-marker-dot {
-  background: transparent;
-  border: 1.5px solid rgba(255,255,255,.55);
-  box-shadow: none;
+  background: transparent; border: 1.5px solid rgba(255,255,255,.55); box-shadow: none;
 }
-.ax-globe-marker[data-id="greece"] .ax-marker-label {
-  display: none;
+.ax-marker-label {
+  position: absolute; inset-inline-start: calc(100% - 8px); top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: 6px 10px; border-radius: 999px; background: rgba(11,31,42,.85); border: 1px solid rgba(255,255,255,.18);
+  color: #f5f2ec; opacity: 1; pointer-events: none;
 }
-.ax-globe-img-in { animation: ax-globe-wipe 1s var(--ease) both; }
+.ax-globe-marker.is-active .ax-marker-dot { background: #2bae85; width: 13px; height: 13px; }
+
 
 .ax-vertical-label {
   writing-mode: vertical-rl;
@@ -958,3 +889,39 @@ html.no-preloader [data-preloader] { display: none !important; }
   0%, 100% { color: inherit; text-shadow: none; }
   45% { color: var(--brand-green); text-shadow: 0 0 12px rgba(14,155,120,.8); }
 }
+
+/* Shared WhatsApp button (components/WhatsAppButton.tsx) — Meta brand green
+   #25D366 with dark #111B21 text for AA contrast. */
+.ax-wa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 44px; padding: .7rem 1.6rem; border-radius: 999px;
+  background: #25D366; color: #111B21;
+  font-size: .95rem; font-weight: 700; line-height: 1.2; text-align: center;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+}
+.ax-wa-btn:hover, .ax-wa-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37,211,102,.35); }
+.ax-wa-btn:active { transform: translateY(0) scale(.98); }
+.ax-wa-btn:focus-visible { outline: 3px solid #111B21; outline-offset: 2px; }
+.ax-wa-btn .ax-wa-icon-glyph { transition: transform .35s var(--ease); }
+.ax-wa-btn:hover .ax-wa-icon-glyph, .ax-wa-btn:focus-visible .ax-wa-icon-glyph { transform: translateX(2px); }
+.ax-wa-icon { width: 52px; height: 52px; padding: 0; border-radius: 999px; }
+.ax-wa-inline {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+  color: #0B7A5F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.ax-wa-inline:hover { color: #111B21; }
+.ax-wa-inline:focus-visible { outline: 3px solid #111B21; outline-offset: 2px; }
+@keyframes ax-wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
+  70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+.ax-wa-pulse { animation: ax-wa-pulse 1.2s ease-out 3; } /* stops within 5s */
+@media (prefers-reduced-motion: reduce) {
+  .ax-wa-btn, .ax-wa-btn .ax-wa-icon-glyph { transition: none; }
+  .ax-wa-btn:hover, .ax-wa-btn:focus-visible, .ax-wa-btn:active { transform: none; }
+  .ax-wa-pulse { animation: none; }
+}
+
+/* Breadcrumb links: >=28px targets (Task 7 touch-target pass). */
+nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; min-height: 28px; }

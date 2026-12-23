@@ -65,7 +65,7 @@ const explore = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <>
       {/* A01 About hero */}
       <section className="bg-night px-6 pb-20 pt-36 text-paper md:pb-28 md:pt-44">
         <div className="ax-container">
@@ -208,6 +208,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

@@ -41,6 +41,16 @@ async function upsertBySlug(
 }
 
 async function main() {
+  // Production guard: seeding overwrites CMS-managed content (never enquiries).
+  // Require an explicit opt-in to run against production.
+  const allowProduction =
+    process.argv.includes('--allow-production') || process.env.SEED_ALLOW_PRODUCTION === '1';
+  if (process.env.NODE_ENV === 'production' && !allowProduction) {
+    console.error(
+      'Refusing to seed in production. Re-run with --allow-production (or SEED_ALLOW_PRODUCTION=1) if this is intentional.',
+    );
+    process.exit(1);
+  }
   const payload = await getPayload({ config });
 
   // Markets first (properties/news reference them).
@@ -168,6 +178,7 @@ async function main() {
   await payload.updateGlobal({
     slug: 'settings',
     data: {
+      contact: { whatsappHref: siteConfig.brand.whatsappHref },
       publicName: 'Overseas Property & Business Consultants',
       workingName: 'Overseas Property & Business Consultants',
       features: {
@@ -189,6 +200,13 @@ async function main() {
   });
   console.log('settings global seeded');
   console.log('Seed complete. Records are placeholders — verify/replace in /admin before launch.');
+  console.log('Placeholder content seeded (all flagged isPlaceholder where supported):');
+  console.log(`  markets (${markets.length}): ${markets.map((m) => m.label).join(', ')}`);
+  console.log(`  properties (${properties.length}): ${properties.map((pr) => pr.slug).join(', ')}`);
+  console.log(`  news (${news.length}): ${news.map((n) => n.slug).join(', ')}`);
+  console.log('  categories/services/journey-steps/resources: from /data contracts');
+  console.log('  settings: brand defaults incl. WhatsApp link from config/site.ts');
+  console.log('  form-submissions: NOT touched by seed (enquiries are never overwritten).');
   process.exit(0);
 }
 

@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, Check, ChevronDown, X } from 'lucide-react';
 import type { Market } from '@/lib/siteTypes';
 import { submitEnquiry, submitPartnershipRequest } from '@/src/server/actions';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
+import WhatsAppButton from './WhatsAppButton';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
 import { siteConfig } from '@/config/site';
 import { getLenis } from '@/lib/utils';
@@ -37,6 +39,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [ticket, setTicket] = useState('');
+  const [whatsappLink, setWhatsappLink] = useState('');
   const [consent, setConsent] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [country, setCountry] = useState<CountryCode>({ iso: 'GB', name: 'United Kingdom', dial: '+44' });
@@ -48,6 +51,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
   const autoCloseRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const close = useCallback(() => setOpen(false), []);
+  const waTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -64,7 +68,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
     };
     window.addEventListener('ax:open-inquiry', onOpen);
     return () => window.removeEventListener('ax:open-inquiry', onOpen);
-  }, []);
+  }, [markets]);
 
   useEffect(() => {
     if (!open) return;
@@ -118,7 +122,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
     const data = Object.fromEntries(fd.entries()) as Record<string, string>;
     const next: Errors = {};
     if (!data.name?.trim()) next.name = 'Please enter your full name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) next.email = 'Please enter a valid email address.';
+    if ((data.email ?? '').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) next.email = 'Please enter a valid email address.';
     if ((data.phone ?? '').replace(/\D/g, '').length < 6) next.phone = 'Please enter a valid phone number.';
     if (!data.message?.trim()) next.message = 'Tell us a little about what you are looking for.';
     if (!privacyConsent) next.privacy = 'Please accept the privacy policy to continue.';
@@ -152,13 +156,20 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
       };
       const result = subject === 'Partnerships' ? await submitPartnershipRequest(input) : await submitEnquiry(input);
       if (!result.ok) {
-        setErrors({ message: result.formError ?? 'Something went wrong sending your enquiry. Please try again in a moment.' });
+        // Not saved: keep typed values, show an accessible error, still offer WhatsApp.
+        setWhatsappLink(buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message }));
+        setErrors({ message: result.formError ?? 'Your enquiry was not saved. Please try again, or continue to WhatsApp below.' });
         setStatus('idle');
         return;
       }
+      const link = buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message });
+      setWhatsappLink(link);
       setTicket(result.ticketNumber);
+      // Same-tab redirect after save (popup-safe); visible link is the fallback.
+      waTimerRef.current = setTimeout(() => window.location.assign(link), 1500);
     } catch {
-      setErrors({ message: 'Something went wrong sending your enquiry. Please try again in a moment.' });
+      setWhatsappLink(buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message }));
+      setErrors({ message: 'Your enquiry was not saved. Please try again, or continue to WhatsApp below.' });
       setStatus('idle');
       return;
     }
@@ -219,8 +230,12 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
               <h3 className="mt-7 font-display text-[32px] font-light text-ink">Thank you — inquiry received.</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
                 An advisor from {siteConfig.brand.fullName} will be in touch shortly. Keep your ticket number
-                for reference.
+                for reference. WhatsApp will open with your message pre-filled — press Send in WhatsApp to send
+                it there as well.
               </p>
+              {whatsappLink ? (
+                <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" className="mt-6" />
+              ) : null}
               <p className="mt-5 rounded-full border border-[var(--line)] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue-deep tabular-nums">
                 Ticket {ticket}
               </p>
@@ -245,8 +260,8 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
                   {fieldErr('name')}
                 </div>
                 <div>
-                  <label htmlFor="inq-email" className={labelCls}>Email *</label>
-                  <input id="inq-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-required="true" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'inq-email-error' : undefined} className={cn('ax-field', errors.email && 'is-invalid')} />
+                  <label htmlFor="inq-email" className={labelCls}>Email (optional)</label>
+                  <input id="inq-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'inq-email-error' : undefined} className={cn('ax-field', errors.email && 'is-invalid')} />
                   {fieldErr('email')}
                 </div>
                 <div>
@@ -376,6 +391,12 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
                     </>
                   )}
                 </button>
+                {errors.message && whatsappLink ? (
+                  <p className="text-center text-sm text-ink-2" role="status">
+                    Your enquiry was not saved.{' '}
+                    <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" variant="inline" />
+                  </p>
+                ) : null}
                 <p className="text-center text-xs text-ink-2">
                   An advisor will reply by email or phone, as you prefer.
                 </p>

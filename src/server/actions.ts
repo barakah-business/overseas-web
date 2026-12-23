@@ -18,7 +18,7 @@ export type FormResult =
 
 export interface FormInput {
   fullName: string;
-  email: string;
+  email?: string;
   phoneCountryCode?: string;
   phone: string;
   countryOfInterest?: string;
@@ -38,7 +38,14 @@ const cleanText = (v: string, max: number) =>
 
 const baseSchema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name.').max(100),
-  email: z.string().trim().email('Please enter a valid email address.').max(254),
+  // Optional: validated for format only when provided.
+  email: z
+    .string()
+    .trim()
+    .max(254)
+    .optional()
+    .default('')
+    .refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'Please enter a valid email address.'),
   phoneCountryCode: z.string().trim().max(8).optional().default(''),
   phone: z
     .string()
@@ -176,7 +183,7 @@ async function submit(
         formKey,
         ticketNumber,
         fullName: cleanText(data.fullName, 100),
-        email: data.email.toLowerCase(),
+        email: data.email ? data.email.toLowerCase() : undefined,
         phoneCountryCode: data.phoneCountryCode || undefined,
         phone: cleanText(data.phone, 32),
         countryOfInterest: cleanText(data.countryOfInterest, 120) || undefined,
@@ -186,6 +193,7 @@ async function submit(
         attachment: attachmentId,
         message: data.message.slice(0, 4000),
         consentPrivacy: true,
+        consentAt: new Date().toISOString(),
         consentMarketing: Boolean(data.consentMarketing),
         honeypot: '',
         recaptchaScore: recaptcha.score ?? undefined,
@@ -207,7 +215,7 @@ async function submit(
             `Ticket: ${ticketNumber}`,
             `Form: ${formKey}`,
             `Name: ${data.fullName}`,
-            `Email: ${data.email}`,
+            `Email: ${data.email || '(not provided)'}`,
             `Phone: ${data.phoneCountryCode ? `${data.phoneCountryCode} ` : ''}${data.phone}`,
             `Country of interest: ${data.countryOfInterest || '—'}`,
             `Purpose: ${data.enquiryPurpose || '—'}`,
@@ -217,7 +225,7 @@ async function submit(
             '',
             `Submission id: ${(doc as { id: string }).id}`,
           ].join('\n'),
-          replyTo: data.email,
+          replyTo: data.email || undefined,
         });
       }
     } catch {

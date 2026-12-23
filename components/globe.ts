@@ -4,6 +4,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 /**
  * Space globe module — three.js scene created only when a [data-globe]
  * mount exists (dynamically imported by SpaceGlobeTour).
+ * Static framing (2026-12-23): the globe does NOT rotate, cannot be dragged
+ * or focus-tweened; the camera is fixed zoomed-in on the four globe markets
+ * so every marker stays visible at all times.
  * API (also exposed on the canvas dataset for page scripts):
  *   focus(lat, lng, ms, zoom) · setActive(id) · drawArc(id)
  *   drawAllArcs() · hideArcs() · highlightArc(id)
@@ -49,9 +52,19 @@ function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
   );
 }
 
-/* viewport-based sizing removed — renderer sized from mount container */
-function defaultCameraDist() {
-  return 8;
+/* Static framing centre: the four globe markets (UK/Türkiye/UAE/Greece)
+   cluster around lat 42 / lng 28. Camera distance/fov adapt to the mount
+   aspect so all four markers stay in frame (portrait phones widen fov). */
+const FRAME_CENTER = { lat: 42, lng: 28 };
+function frameCamera(camera: THREE.PerspectiveCamera, aspect: number) {
+  const portrait = aspect < 1.15;
+  const dist = portrait ? 8.4 : 5.9;
+  const dir = latLngToVec3(FRAME_CENTER.lat, FRAME_CENTER.lng, 1);
+  camera.position.copy(dir.multiplyScalar(dist));
+  camera.fov = portrait ? 58 : 42;
+  camera.aspect = aspect;
+  camera.lookAt(0, 0, 0);
+  camera.updateProjectionMatrix();
 }
 
 interface Arc {
@@ -79,10 +92,7 @@ export function createGlobe(
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   // Neutral route origin (first destination) — no HQ claim is made.
   const origin = points[0];
-  const startDist = defaultCameraDist();
-  camera.position.set(0, 0, startDist);
-  camera.lookAt(0, 0, 0);
-  camera.lookAt(0, 0, 0);
+  frameCamera(camera, 1.9);
   scene.add(camera);
 
   // Lights: ambient + directional attached to the camera.
@@ -153,6 +163,9 @@ export function createGlobe(
   canvas.addEventListener = origAdd;
   controls.enablePan = false;
   controls.enableZoom = false;
+  // Static showcase: no drag rotation (markers must always stay in view).
+  controls.enableRotate = false;
+  controls.enabled = false;
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.rotateSpeed = 0.55;
@@ -365,13 +378,8 @@ export function createGlobe(
     const dt = Math.min((now - lastTick) / 1000, 0.05);
     lastTick = now;
     if (!running || document.hidden) return;
-    // Continuous idle rotation (like the reference globe) — paused during
-    // focus tweens, user drags, and for reduced-motion users.
-    if (!tweening && !interacting && !reducedMotion) {
-      camera.position.applyAxisAngle(UP, dt * 0.05);
-      camera.lookAt(0, 0, 0);
-      dirty = true;
-    }
+    // Static globe (2026-12-23): no idle rotation. The camera framing is
+    // fixed so all four markers remain visible at all times.
     const anyBead = [...arcs.values()].some((a) => a.visible && a.progress > 0);
     if (!dirty && !anyBead) return;
     controls.update();
@@ -395,13 +403,7 @@ export function createGlobe(
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
-    camera.aspect = w / h;
-    const targetDist = defaultCameraDist();
-    const current = camera.position.length();
-    if (Math.abs(current - targetDist) > 0.01) {
-      camera.position.setLength(targetDist);
-    }
-    camera.updateProjectionMatrix();
+    frameCamera(camera, w / h);
     markDirty();
   };
   resize();

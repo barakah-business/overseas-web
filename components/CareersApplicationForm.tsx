@@ -248,7 +248,7 @@ export default function CareersApplicationForm({ markets }: { markets: Market[] 
           />
           <span className="text-[13px] leading-relaxed text-ink-2">
             I agree to the privacy policy and to be contacted about my application. *{' '}
-            <span className="text-ink-2/70">(Privacy policy — {LEGAL_REVIEW_REQUIRED})</span>
+            <span className="text-ink-2">(Privacy policy — {LEGAL_REVIEW_REQUIRED})</span>
           </span>
         </label>
         {fieldErr('privacy')}

@@ -66,7 +66,7 @@ export default async function HomePage() {
         <FeaturedOpportunities properties={properties} /> {/* H02 */}
         <MarketSelector markets={markets} /> {/* H03 */}
         <StatsGlance principles={settings.servicePrinciples} /> {/* H04 */}
-        <SpaceGlobeTour tourMarkets={tourMarkets} globeMarkets={globeMarkets} /> {/* H05 */}
+        <SpaceGlobeTour tourMarkets={tourMarkets} globeMarkets={globeMarkets} properties={properties} /> {/* H05 */}
         <FootprintBento markets={markets} properties={properties} /> {/* H06 */}
         <AssetPanels categories={categories} properties={properties} /> {/* H07 */}
         <ExpertiseDisciplines disciplines={disciplines} /> {/* H08 */}

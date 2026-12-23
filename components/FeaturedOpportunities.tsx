@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight, BadgeCheck } from 'lucide-react';
 import type { PropertyOpportunity } from '@/lib/siteTypes';
 import EmptyState from './EmptyState';
@@ -71,7 +72,7 @@ export default function FeaturedOpportunities({ properties }: { properties: Prop
         )}
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href="/properties" className="ax-btn ax-btn-dark">View All Properties <ArrowUpRight className="h-4 w-4" /></a>
+          <Link href="/properties" className="ax-btn ax-btn-dark">View All Properties <ArrowUpRight className="h-4 w-4" /></Link>
           <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('ax:open-inquiry'))} className="ax-btn ax-btn-brand">Enquire Now <ArrowUpRight className="h-4 w-4" /></button>
         </div>
         <p className="mt-4 text-xs text-ink-2" data-placeholder="true">Placeholder records shown for layout — availability, pricing and details are subject to confirmation.</p>

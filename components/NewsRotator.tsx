@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { NewsRecord } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
@@ -22,7 +23,56 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
   const [justEntered, setJustEntered] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [preview, setPreview] = useState<{ src: string; x: number; y: number } | null>(null);
+  const [previewSrc, setPreviewSrc] = useState<string | null>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const previewRaf = useRef<number | null>(null);
+  const previewPos = useRef<{ x: number; y: number } | null>(null);
+
+  // Cursor-following preview, positioned `fixed` from clientX/clientY directly.
+  // (Previously: coords computed against the <section> rect but applied to an
+  // absolutely-positioned element whose offsetParent was the inner grid div —
+  // ~346px lower — so the preview rendered far below the cursor.)
+  const PREVIEW_W = 240;
+  const PREVIEW_H = 150;
+  const placePreview = useCallback((clientX: number, clientY: number) => {
+    let x = clientX + 18;
+    if (x + PREVIEW_W > window.innerWidth - 8) x = clientX - PREVIEW_W - 18;
+    let y = clientY - 70;
+    y = Math.min(Math.max(y, 8), Math.max(8, window.innerHeight - PREVIEW_H - 8));
+    x = Math.min(Math.max(x, 8), Math.max(8, window.innerWidth - PREVIEW_W - 8));
+    previewPos.current = { x, y };
+    if (previewRaf.current == null) {
+      previewRaf.current = requestAnimationFrame(() => {
+        previewRaf.current = null;
+        const el = previewRef.current;
+        const pos = previewPos.current;
+        if (el && pos) {
+          el.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(-3deg)`;
+          el.style.opacity = '1';
+          el.style.visibility = 'visible';
+        }
+      });
+    }
+  }, []);
+
+  const hidePreview = useCallback(() => {
+    const el = previewRef.current;
+    if (el) {
+      el.style.opacity = '0';
+      el.style.visibility = 'hidden';
+    }
+  }, []);
+
+  const previewEnabled = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  useEffect(
+    () => () => {
+      if (previewRaf.current != null) cancelAnimationFrame(previewRaf.current);
+    },
+    [],
+  );
   const rootRef = useRef<HTMLElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -48,7 +98,6 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
       setExiting(null);
     }, 650);
     timers.current.push(t1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queue, lead]);
 
   useEffect(() => {
@@ -84,10 +133,10 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
               Read practical guides, market updates and property ownership explainers covering Türkiye, Dubai, the wider UAE and the United Kingdom.
             </p>
           </div>
-          <a href="/news" className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">
+          <Link href="/news" className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">
             <span className="link-line">View All Insights</span>
             <ArrowRight className="h-4 w-4 text-brand-blue-deep transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
-          </a>
+          </Link>
         </div>
 
         <div className="relative mt-12 grid gap-10 lg:grid-cols-12">
@@ -124,7 +173,7 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
                 <span className="ax-news-text" style={{ '--i': 2 } as React.CSSProperties}>{leadItem.excerpt}</span>
               </p>
               <span className="ax-news-text mt-4" style={{ '--i': 3 } as React.CSSProperties}>
-                <a href={`/news/${leadItem.slug}`} className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep">
+                <a href={`/news/${leadItem.slug}`} className="group inline-flex min-h-[28px] items-center gap-2 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue-deep">
                   <span className="link-line">Read Article</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
                 </a>
@@ -154,14 +203,21 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
                         setJustEntered(lead);
                       }}
                       onMouseEnter={(e) => {
-                        const r = (e.currentTarget.closest('section') as HTMLElement)?.getBoundingClientRect();
-                        setPreview({ src: item.heroImage, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
+                        if (!previewEnabled()) return;
+                        setPreviewSrc(item.heroImage);
+                        placePreview(e.clientX, e.clientY);
                       }}
                       onMouseMove={(e) => {
-                        const r = (e.currentTarget.closest('section') as HTMLElement)?.getBoundingClientRect();
-                        if (r) setPreview((p) => (p ? { ...p, x: e.clientX - r.left, y: e.clientY - r.top } : p));
+                        if (previewEnabled()) placePreview(e.clientX, e.clientY);
                       }}
-                      onMouseLeave={() => setPreview(null)}
+                      onMouseLeave={hidePreview}
+                      onFocus={(e) => {
+                        if (!previewEnabled()) return;
+                        setPreviewSrc(item.heroImage);
+                        const r = e.currentTarget.getBoundingClientRect();
+                        placePreview(r.right + 16, r.top + r.height / 2 + 70);
+                      }}
+                      onBlur={hidePreview}
                       className="group flex w-full items-center gap-4 py-4 text-start"
                     >
                       <span className="font-display text-lg italic tabular-nums text-brand-blue-deep">{pad(pos + 2)}</span>
@@ -184,17 +240,19 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
             </ol>
           </div>
 
-          {/* Cursor-following preview (desktop) */}
-          {preview && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute z-20 hidden w-60 -rotate-3 overflow-hidden rounded-xl shadow-2xl lg:block"
-              style={{ left: preview.x + 18, top: preview.y - 70 }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview.src} alt="" className="aspect-[16/10] w-full object-cover" />
-            </div>
-          )}
+          {/* Cursor-following preview (desktop, fine pointers only; touch
+              devices keep the static row thumbnail). Fixed + transform/rAF. */}
+          <div
+            ref={previewRef}
+            aria-hidden="true"
+            className="pointer-events-none fixed left-0 top-0 z-40 hidden w-60 overflow-hidden rounded-xl opacity-0 shadow-2xl will-change-transform lg:block"
+            style={{ visibility: 'hidden' }}
+          >
+            {previewSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={previewSrc} alt="" className="aspect-[16/10] w-full object-cover" />
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

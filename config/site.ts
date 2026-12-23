@@ -22,8 +22,9 @@ export const siteConfig = {
     utilityBarText: globalCopy.topStrip,
     footerTagline: globalCopy.footerTagline,
     disclaimer: globalCopy.globalDisclaimer,
-    /** Empty until a verified WhatsApp number is supplied (CTA routes to advisor form). */
-    whatsappHref: '',
+    /** Business WhatsApp number supplied by the client (+91 98480 35871), digits only in links. Single source of truth — see lib/whatsapp.ts. */
+    whatsappNumber: '919848035871',
+    whatsappHref: 'https://wa.me/919848035871',
   },
 
   /** Design tokens (mirrored as CSS variables in app/globals.css). */
@@ -42,7 +43,7 @@ export const siteConfig = {
     themeColor: '#0B1F2A',
   },
 
-  /** Supplied logo artwork; master public/image.png, variants derived (see scripts/). */
+  /** Supplied logo artwork (2026-12-23 masters in public/logo-master-*.png; variants derived by scripts/make-logo-variants.py). */
   logo: {
     light: '/logo-light.png',
     dark: '/logo-dark.png',

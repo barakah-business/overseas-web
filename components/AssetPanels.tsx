@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { CategoryInfo, PropertyCategory, PropertyOpportunity } from '@/lib/siteTypes';
 import { cn } from '@/lib/utils';
 
@@ -110,7 +111,7 @@ export default function AssetPanels({ categories, properties }: { categories: Ca
         </div>
 
         <div className="mt-10">
-          <a href="/properties" className="ax-btn ax-btn-dark">Explore Property Types</a>
+          <Link href="/properties" className="ax-btn ax-btn-dark">Explore Property Types</Link>
         </div>
       </div>
     </section>

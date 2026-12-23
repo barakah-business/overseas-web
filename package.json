@@ -10,7 +10,10 @@
     "generate:importmap": "payload generate:importmap",
     "generate:types": "payload generate:types",
     "seed": "tsx scripts/seed.ts",
-    "create-admin": "tsx scripts/create-admin.ts"
+    "create-admin": "tsx scripts/create-admin.ts",
+    "test:e2e": "node tests/news-preview.test.mjs",
+    "db:seed": "tsx scripts/seed.ts",
+    "lint": "eslint app components src lib config payload.config.ts"
   },
   "dependencies": {
     "@payloadcms/db-mongodb": "^3.97.0",
@@ -25,7 +28,7 @@
     "react-dom": "^19.1.0",
     "server-only": "^0.0.1",
     "sharp": "^0.35.6",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -33,7 +36,12 @@
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^15.4.11",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^5.8.3"

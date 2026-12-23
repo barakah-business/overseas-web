@@ -1,0 +1,786 @@
+{
+ "overflow": {
+  "320": "ok",
+  "360": "ok",
+  "375": "ok",
+  "390": "ok",
+  "414": "ok",
+  "430": "ok",
+  "768": "ok",
+  "820": "ok",
+  "1024": "ok",
+  "1280": "ok",
+  "1440": "ok",
+  "1920": "ok"
+ },
+ "header": {
+  "320": {
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 202,
+     "right": 246
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 256,
+     "right": 304
+    }
+   ]
+  },
+  "360": {
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 242,
+     "right": 286
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 296,
+     "right": 344
+    }
+   ]
+  },
+  "375": {
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 257,
+     "right": 301
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 311,
+     "right": 359
+    }
+   ]
+  },
+  "390": {
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 272,
+     "right": 316
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 326,
+     "right": 374
+    }
+   ]
+  },
+  "414": {
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 296,
+     "right": 340
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 350,
+     "right": 398
+    }
+   ]
+  },
+  "430": {
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 312,
+     "right": 356
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 366,
+     "right": 414
+    }
+   ]
+  },
+  "768": {
+   "advisor": {
+    "text": "Speak to an Advisor",
+    "visible": true,
+    "w": 232,
+    "h": 46,
+    "scrollW": 230,
+    "clientW": 230,
+    "left": 462,
+    "right": 694
+   },
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 408,
+     "right": 452
+    },
+    {
+     "text": "Speak to an Advisor",
+     "visible": true,
+     "w": 232,
+     "h": 46,
+     "scrollW": 230,
+     "clientW": 230,
+     "left": 462,
+     "right": 694
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 704,
+     "right": 752
+    }
+   ]
+  },
+  "820": {
+   "advisor": {
+    "text": "Speak to an Advisor",
+    "visible": true,
+    "w": 232,
+    "h": 46,
+    "scrollW": 230,
+    "clientW": 230,
+    "left": 514,
+    "right": 746
+   },
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 16,
+     "right": 146
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 460,
+     "right": 504
+    },
+    {
+     "text": "Speak to an Advisor",
+     "visible": true,
+     "w": 232,
+     "h": 46,
+     "scrollW": 230,
+     "clientW": 230,
+     "left": 514,
+     "right": 746
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 756,
+     "right": 804
+    }
+   ]
+  },
+  "1024": {
+   "advisor": {
+    "text": "Speak to an Advisor",
+    "visible": true,
+    "w": 232,
+    "h": 46,
+    "scrollW": 230,
+    "clientW": 230,
+    "left": 702,
+    "right": 934
+   },
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 32,
+     "right": 162
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 648,
+     "right": 692
+    },
+    {
+     "text": "Speak to an Advisor",
+     "visible": true,
+     "w": 232,
+     "h": 46,
+     "scrollW": 230,
+     "clientW": 230,
+     "left": 702,
+     "right": 934
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 944,
+     "right": 992
+    }
+   ]
+  },
+  "1280": {
+   "advisor": {
+    "text": "Speak to an Advisor",
+    "visible": true,
+    "w": 232,
+    "h": 46,
+    "scrollW": 230,
+    "clientW": 230,
+    "left": 910,
+    "right": 1142
+   },
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 80,
+     "right": 210
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 856,
+     "right": 900
+    },
+    {
+     "text": "Speak to an Advisor",
+     "visible": true,
+     "w": 232,
+     "h": 46,
+     "scrollW": 230,
+     "clientW": 230,
+     "left": 910,
+     "right": 1142
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 48,
+     "h": 44,
+     "scrollW": 46,
+     "clientW": 46,
+     "left": 1152,
+     "right": 1200
+    }
+   ]
+  },
+  "1440": {
+   "advisor": {
+    "text": "Speak to an Advisor",
+    "visible": true,
+    "w": 232,
+    "h": 46,
+    "scrollW": 230,
+    "clientW": 230,
+    "left": 1128,
+    "right": 1360
+   },
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 80,
+     "right": 210
+    },
+    {
+     "text": "Home",
+     "visible": true,
+     "w": 38,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 38,
+     "left": 340,
+     "right": 378
+    },
+    {
+     "text": "About Us",
+     "visible": true,
+     "w": 66,
+     "h": 44,
+     "scrollW": 70,
+     "clientW": 66,
+     "left": 398,
+     "right": 464
+    },
+    {
+     "text": "Our Expertise",
+     "visible": true,
+     "w": 102,
+     "h": 44,
+     "scrollW": 106,
+     "clientW": 102,
+     "left": 484,
+     "right": 586
+    },
+    {
+     "text": "Properties",
+     "visible": true,
+     "w": 81,
+     "h": 44,
+     "scrollW": 85,
+     "clientW": 81,
+     "left": 606,
+     "right": 688
+    },
+    {
+     "text": "Destinations",
+     "visible": true,
+     "w": 117,
+     "h": 44,
+     "scrollW": 121,
+     "clientW": 117,
+     "left": 708,
+     "right": 824
+    },
+    {
+     "text": "Partnerships",
+     "visible": true,
+     "w": 100,
+     "h": 44,
+     "scrollW": 104,
+     "clientW": 100,
+     "left": 844,
+     "right": 944
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 1074,
+     "right": 1118
+    },
+    {
+     "text": "Speak to an Advisor",
+     "visible": true,
+     "w": 232,
+     "h": 46,
+     "scrollW": 230,
+     "clientW": 230,
+     "left": 1128,
+     "right": 1360
+    }
+   ]
+  },
+  "1920": {
+   "advisor": {
+    "text": "Speak to an Advisor",
+    "visible": true,
+    "w": 232,
+    "h": 46,
+    "scrollW": 230,
+    "clientW": 230,
+    "left": 1448,
+    "right": 1680
+   },
+   "partner": {
+    "text": "Become a Partner",
+    "visible": true,
+    "w": 150,
+    "h": 44,
+    "scrollW": 150,
+    "clientW": 150,
+    "left": 1288,
+    "right": 1438
+   },
+   "collisions": [],
+   "btns": [
+    {
+     "text": "Overseas Property & Business Consultants",
+     "visible": true,
+     "w": 130,
+     "h": 44,
+     "scrollW": 130,
+     "clientW": 130,
+     "left": 240,
+     "right": 370
+    },
+    {
+     "text": "Home",
+     "visible": true,
+     "w": 44,
+     "h": 46,
+     "scrollW": 48,
+     "clientW": 44,
+     "left": 438,
+     "right": 482
+    },
+    {
+     "text": "About Us",
+     "visible": true,
+     "w": 77,
+     "h": 46,
+     "scrollW": 81,
+     "clientW": 77,
+     "left": 510,
+     "right": 588
+    },
+    {
+     "text": "Our Expertise",
+     "visible": true,
+     "w": 120,
+     "h": 46,
+     "scrollW": 124,
+     "clientW": 120,
+     "left": 616,
+     "right": 736
+    },
+    {
+     "text": "Properties",
+     "visible": true,
+     "w": 95,
+     "h": 46,
+     "scrollW": 99,
+     "clientW": 95,
+     "left": 764,
+     "right": 860
+    },
+    {
+     "text": "Destinations",
+     "visible": true,
+     "w": 134,
+     "h": 46,
+     "scrollW": 138,
+     "clientW": 134,
+     "left": 888,
+     "right": 1021
+    },
+    {
+     "text": "Partnerships",
+     "visible": true,
+     "w": 117,
+     "h": 46,
+     "scrollW": 121,
+     "clientW": 117,
+     "left": 1049,
+     "right": 1167
+    },
+    {
+     "text": "",
+     "visible": true,
+     "w": 44,
+     "h": 44,
+     "scrollW": 42,
+     "clientW": 42,
+     "left": 1234,
+     "right": 1278
+    },
+    {
+     "text": "Become a Partner",
+     "visible": true,
+     "w": 150,
+     "h": 44,
+     "scrollW": 150,
+     "clientW": 150,
+     "left": 1288,
+     "right": 1438
+    },
+    {
+     "text": "Speak to an Advisor",
+     "visible": true,
+     "w": 232,
+     "h": 46,
+     "scrollW": 230,
+     "clientW": 230,
+     "left": 1448,
+     "right": 1680
+    }
+   ]
+  }
+ },
+ "newsPreview": {
+  "0.2": {
+   "mouse": {
+    "x": 845,
+    "y": 272
+   },
+   "previewRect": null,
+   "sectionRect": {
+    "x": 0,
+    "y": -122
+   },
+   "offsetParent": null,
+   "chain": [],
+   "dx": null,
+   "dy": null
+  },
+  "0.5": {
+   "mouse": {
+    "x": 978,
+    "y": 272
+   },
+   "previewRect": null,
+   "sectionRect": {
+    "x": 0,
+    "y": -122
+   },
+   "offsetParent": null,
+   "chain": [],
+   "dx": null,
+   "dy": null
+  },
+  "0.8": {
+   "mouse": {
+    "x": 1111,
+    "y": 272
+   },
+   "previewRect": null,
+   "sectionRect": {
+    "x": 0,
+    "y": -122
+   },
+   "offsetParent": null,
+   "chain": [],
+   "dx": null,
+   "dy": null
+  },
+  "afterScroll": {
+   "mouse": {
+    "x": 978,
+    "y": -28
+   },
+   "preview": null,
+   "dy": null
+  }
+ },
+ "globe": {
+  "section": {
+   "x": 0,
+   "y": -25,
+   "w": 1280,
+   "h": 1362
+  },
+  "canvas": {
+   "x": 570,
+   "y": 135,
+   "w": 630,
+   "h": 630
+  },
+  "overlapping": [
+   {
+    "tag": "BUTTON",
+    "text": "United Kingdom",
+    "x": 1031,
+    "y": 217,
+    "w": 44,
+    "h": 44,
+    "overlap": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Türkiye",
+    "x": 1023,
+    "y": 269,
+    "w": 44,
+    "h": 44,
+    "overlap": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "UAE",
+    "x": 979,
+    "y": 337,
+    "w": 44,
+    "h": 44,
+    "overlap": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Greece",
+    "x": 1041,
+    "y": 277,
+    "w": 44,
+    "h": 44,
+    "overlap": true
+   }
+  ],
+  "id": "region"
+ }
+}
