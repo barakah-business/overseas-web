@@ -109,7 +109,7 @@ export const articleTypeBySlug: Record<string, ArticleType> = {
 /** Market ids (see @/data/markets) each record belongs to, for destination filtering. */
 export const destinationIdsBySlug: Record<string, string[]> = {
   'guide-turkiye-process': ['turkiye'],
-  'guide-dubai-areas': ['dubai'],
+  'guide-dubai-areas': ['uae'],
   'guide-uae-beyond-dubai': ['uae'],
   'guide-uk-leasehold': ['united-kingdom'],
   'guide-offplan-checks': ['turkiye', 'uae'],

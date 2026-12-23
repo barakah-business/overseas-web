@@ -31,7 +31,10 @@ const enforceGreeceStatus: FieldHook = ({ data, value }) => {
 
 export const Markets: CollectionConfig = {
   slug: 'markets',
-  admin: { useAsTitle: 'label', defaultColumns: ['label', 'slug', 'status', 'order'], group: 'Content' },
+  // Display-only rename: the collection/URLs stay "markets"; in the admin
+  // this is the Country level of Country -> City -> Property.
+  labels: { singular: 'Country', plural: 'Countries' },
+  admin: { useAsTitle: 'label', defaultColumns: ['label', 'slug', 'status', 'order'], group: 'Countries & Cities' },
   access: { read: publicReadPublished, create: isAdminOrEditor, update: isAdminOrEditor, delete: isAdminOrEditor },
   hooks: {
     afterChange: [afterChangeRevalidate('markets')],
@@ -49,7 +52,11 @@ export const Markets: CollectionConfig = {
       ],
     },
     {
-      name: 'cities', type: 'array', label: 'Cities (empty for Greece)', hooks: { beforeChange: [enforceGreece] },
+      // Legacy city list, kept for seed/fallback data. Managed via the Cities
+      // collection now; the public site derives city lists from active Cities
+      // when present (see src/server/queries.ts getMarkets).
+      name: 'cities', type: 'array', label: 'Cities (managed in Cities collection)', hooks: { beforeChange: [enforceGreece] },
+      admin: { disabled: true, description: 'Managed in the Cities collection (grouped by country). Kept for seed/fallback parity only.' },
       fields: [{ name: 'city', type: 'text', required: true }],
     },
     { name: 'summary', type: 'textarea', required: true },

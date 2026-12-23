@@ -40,6 +40,14 @@ export interface PropertyOpportunity {
   sourceStatus: PropertySourceStatus;
   isPlaceholder: boolean;
   featured?: boolean;
+  /** Linked City record id (Countries & Cities admin), when migrated/seeded. */
+  cityId?: string;
+  /** False when deactivated in admin (hidden publicly). Defaults to active. */
+  isActive?: boolean;
+  /** Set when soft-deleted in admin (hidden publicly, restorable). */
+  deletedAt?: string | null;
+  /** Internal: whether the linked city is active. */
+  cityIsActive?: boolean;
 }
 
 const img = (id: string) =>
@@ -70,7 +78,7 @@ export const properties: PropertyOpportunity[] = [
     id: 'placeholder-downtown-dubai-tower',
     slug: 'downtown-dubai-tower-residences',
     title: 'Downtown Dubai Tower Residences',
-    marketId: 'dubai',
+    marketId: 'uae',
     city: 'Downtown Dubai',
     district: 'Downtown Dubai',
     country: 'United Arab Emirates',
@@ -90,7 +98,7 @@ export const properties: PropertyOpportunity[] = [
     id: 'placeholder-dubai-marina-waterfront',
     slug: 'dubai-marina-waterfront-apartments',
     title: 'Dubai Marina Waterfront Apartments',
-    marketId: 'dubai',
+    marketId: 'uae',
     city: 'Dubai Marina',
     district: 'Dubai Marina',
     country: 'United Arab Emirates',

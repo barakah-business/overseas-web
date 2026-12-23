@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import type { Market } from '@/lib/siteTypes';
 import { getMarkets, getMarket, getProperties, getNews } from '@/src/server/queries';
@@ -36,10 +36,8 @@ export async function generateStaticParams() {
 /** H05 panel subhead = panelEyebrow text after the em dash (fallback: whole eyebrow). */
 const panelSubhead = (m: Market) => m.panelEyebrow.split('—')[1]?.trim() ?? m.panelEyebrow;
 
-const CROSS_LINK: Record<string, { id: string; label: string }> = {
-  dubai: { id: 'uae', label: 'UAE' },
-  uae: { id: 'dubai', label: 'Dubai' },
-};
+// Dubai is folded under UAE (city level): its old URL redirects to UAE.
+const CROSS_LINK: Record<string, { id: string; label: string }> = {};
 
 export async function generateMetadata({
   params,
@@ -80,6 +78,7 @@ export default async function DestinationDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === 'dubai') permanentRedirect('/destinations/uae'); // folded under UAE
   const [market, allProperties, news] = await Promise.all([getMarket(slug), getProperties(), getNews()]);
   if (!market) notFound();
   const propertiesByMarket = (id: string) => allProperties.filter((p) => p.marketId === id);

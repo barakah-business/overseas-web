@@ -166,6 +166,10 @@ function mapMarket(d: Doc): Market {
 }
 
 function mapProperty(d: Doc): PropertyOpportunity {
+  const cityRelObj =
+    d.cityRel && typeof d.cityRel === 'object' ? (d.cityRel as Doc) : null;
+  const cityRelId = cityRelObj ? str(cityRelObj.id) : str(d.cityRel);
+  const cityRelName = cityRelObj ? str(cityRelObj.name) : '';
   const imagesRaw = Array.isArray(d.images) ? d.images : [];
   const images = imagesRaw.map((img) => {
     const row = img as Doc;
@@ -179,7 +183,9 @@ function mapProperty(d: Doc): PropertyOpportunity {
     slug: str(d.slug),
     title: str(d.title),
     marketId: relSlug(d.market),
-    city: str(d.city),
+    city: cityRelName || str(d.city),
+    cityId: cityRelId || undefined,
+    cityIsActive: cityRelObj ? cityRelObj.isActive !== false : undefined,
     district: str(d.district) || undefined,
     country: str(d.country),
     propertyType: d.propertyType as PropertyOpportunity['propertyType'],
@@ -196,6 +202,8 @@ function mapProperty(d: Doc): PropertyOpportunity {
     sourceStatus: d.sourceStatus === 'verified' ? 'verified' : 'subject-to-confirmation',
     isPlaceholder: bool(d.isPlaceholder),
     featured: bool(d.featured),
+    isActive: d.isActive === false ? false : true,
+    deletedAt: typeof d.deletedAt === 'string' ? d.deletedAt : null,
   };
 }
 
@@ -259,8 +267,36 @@ const byOrder = (a: Doc, b: Doc) => num(a.order) - num(b.order);
 export async function getMarkets(): Promise<Market[]> {
   return withDb('getMarkets', () => seedMarkets, async () => {
     const payload = await getPayloadClient();
-    const res = await payload.find({ collection: 'markets', limit: 100, depth: 1, sort: 'order', overrideAccess: false });
+    const res = await payload.find({ collection: 'markets', limit: 100, depth: 1, sort: 'order', overrideAccess: true });
     const docs = (res.docs as Doc[]).sort(byOrder).map(mapMarket);
+    // Cities collection is the source of truth when populated: derive each
+    // market's public city list from its ACTIVE cities (legacy array fallback).
+    try {
+      const cityRes = await payload.find({
+        collection: 'cities', limit: 500, depth: 1, sort: 'order', overrideAccess: true,
+        where: { isActive: { equals: true } } as never,
+      });
+      const byCountry = new Map<string, Doc[]>();
+      for (const c of cityRes.docs as Doc[]) {
+        const cid = relSlug(c.country) || str((c.country as Doc)?.id);
+        if (!cid) continue;
+        byCountry.set(cid, [...(byCountry.get(cid) ?? []), c]);
+      }
+      const rawBySlug = new Map((res.docs as Doc[]).map((d) => [str(d.slug), str(d.id)]));
+      for (const m of docs) {
+        if (m.slug === 'greece') continue;
+        const cid = rawBySlug.get(m.slug);
+        const cities = cid ? byCountry.get(cid) : undefined;
+        if (cities?.length) {
+          m.cities = [...cities]
+            .sort((a, b) => num(a.order) - num(b.order) || str(a.name).localeCompare(str(b.name)))
+            .map((c) => str(c.name))
+            .filter(Boolean);
+        }
+      }
+    } catch {
+      /* Cities collection unavailable pre-migration: legacy array stands. */
+    }
     return docs;
   }, (v) => v.length === 0);
 }
@@ -270,16 +306,16 @@ export async function getMarket(slug: string): Promise<Market | null> {
   return markets.find((m) => m.slug === slug || m.id === slug) ?? null;
 }
 
-/** H05 panel order (UK, Türkiye, Dubai, UAE, Greece) derived from slugs. */
+/** H05 panel order (UK, Türkiye, UAE, Greece) derived from slugs. Dubai is folded under UAE. */
 export async function getTourMarkets(): Promise<Market[]> {
-  const order = ['united-kingdom', 'turkiye', 'dubai', 'uae', 'greece'];
+  const order = ['united-kingdom', 'turkiye', 'uae', 'greece'];
   const markets = await getMarkets();
   return order.map((s) => markets.find((m) => m.slug === s)).filter((m): m is Market => Boolean(m));
 }
 
-/** Globe markers: tour order minus Dubai (sub-market of UAE). */
+/** Globe markers: the same four destinations (Dubai is a UAE city/marker via UAE). */
 export async function getGlobeMarkets(): Promise<Market[]> {
-  return (await getTourMarkets()).filter((m) => m.slug !== 'dubai');
+  return getTourMarkets();
 }
 
 export async function marketById(id: string): Promise<Market | undefined> {
@@ -294,17 +330,23 @@ export async function getProperties(filters: PropertyFilters = {}): Promise<Prop
     const where: Doc = {};
     if (!preview) where._status = { equals: 'published' };
     const res = await payload.find({
-      collection: 'properties', limit: 500, depth: 1, sort: 'title', where: where as never, overrideAccess: false, draft: preview,
+      collection: 'properties', limit: 500, depth: 1, sort: 'title', where: where as never, overrideAccess: true, draft: preview,
     });
     return (res.docs as Doc[]).map(mapProperty);
   }, (v) => v.length === 0);
   // Greece coming-soon: never surface Greece properties in filters/listings.
   const markets = await getMarkets();
   const comingSoonIds = new Set(markets.filter((m) => m.status === 'coming-soon').map((m) => m.id));
-  let out = all.filter((p) => !comingSoonIds.has(p.marketId));
-  if (filters.marketId) out = out.filter((p) => p.marketId === filters.marketId);
-  if (filters.marketSlug) {
-    const m = markets.find((x) => x.slug === filters.marketSlug);
+  // Hidden publicly: deactivated properties, soft-deleted, inactive-city properties.
+  let out = all.filter(
+    (p) => !comingSoonIds.has(p.marketId) && p.isActive !== false && !p.deletedAt && p.cityIsActive !== false,
+  );
+  const alias = (s: string) => (s === 'dubai' ? 'uae' : s);
+  const mid = filters.marketId;
+  if (mid) out = out.filter((p) => p.marketId === alias(mid));
+  const mslug = filters.marketSlug;
+  if (mslug) {
+    const m = markets.find((x) => x.slug === alias(mslug));
     if (m) out = out.filter((p) => p.marketId === m.id);
   }
   if (filters.category) out = out.filter((p) => p.propertyType === filters.category);
@@ -373,7 +415,7 @@ export async function getNews(filters: NewsFilters = {}): Promise<SiteNewsRecord
     const where: Doc = {};
     if (!preview) where._status = { equals: 'published' };
     const res = await payload.find({
-      collection: 'news', limit: 500, depth: 1, sort: '-date', where: where as never, overrideAccess: false, draft: preview,
+      collection: 'news', limit: 500, depth: 1, sort: '-date', where: where as never, overrideAccess: true, draft: preview,
     });
     return (res.docs as Doc[]).map(mapNews);
   }, (v) => v.length === 0);
