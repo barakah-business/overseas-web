@@ -40,6 +40,52 @@ async function upsertBySlug(
   return (created as { id: string }).id;
 }
 
+const slugify = (name: string) =>
+  name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** Dubai's former areas, now cities under UAE (Dubai folded under UAE). */
+const UAE_EXTRA_CITIES = [
+  'Downtown Dubai', 'Dubai Marina', 'Palm Jumeirah', 'Business Bay',
+  'JVC', 'Dubai Hills', 'Dubai Creek Harbour', 'Dubai South',
+];
+
+type PayloadClient = Awaited<ReturnType<typeof getPayload>>;
+
+/** Create-if-missing city under a country; never overwrites an existing city. */
+async function ensureCity(
+  payload: PayloadClient,
+  countryId: string,
+  name: string,
+  order: number,
+): Promise<string> {
+  const slug = slugify(name);
+  const existing = await payload.find({
+    collection: 'cities',
+    where: { and: [{ country: { equals: countryId } }, { slug: { equals: slug } }] },
+    limit: 1, depth: 0, overrideAccess: true,
+  });
+  const doc = existing.docs[0] as { id: string } | undefined;
+  if (doc) return doc.id;
+  const created = await payload.create({
+    collection: 'cities',
+    data: { name, slug, country: countryId, isActive: true, order } as never,
+    overrideAccess: true,
+  });
+  return (created as { id: string }).id;
+}
+
+async function findBySlug(
+  payload: PayloadClient,
+  collection: 'markets' | 'properties',
+  slug: string,
+): Promise<string | null> {
+  const res = await payload.find({
+    collection, where: { slug: { equals: slug } }, limit: 1, depth: 0, overrideAccess: true,
+  });
+  const doc = res.docs[0] as { id: string } | undefined;
+  return doc?.id ?? null;
+}
+
 async function main() {
   // Production guard: seeding overwrites CMS-managed content (never enquiries).
   // Require an explicit opt-in to run against production.
@@ -53,9 +99,15 @@ async function main() {
   }
   const payload = await getPayload({ config });
 
-  // Markets first (properties/news reference them).
+  // Countries (markets) first — create-if-missing only, never overwrite
+  // admin edits. Dubai is folded under UAE, so it is no longer a country.
   const marketIdBySlug = new Map<string, string>();
   for (const [i, m] of markets.entries()) {
+    const existingId = await findBySlug(payload, 'markets', m.slug);
+    if (existingId) {
+      marketIdBySlug.set(m.slug, existingId);
+      continue;
+    }
     const id = await upsertBySlug(payload, 'markets', 'slug', m.slug, {
       label: m.label,
       slug: m.slug,
@@ -73,12 +125,32 @@ async function main() {
     });
     marketIdBySlug.set(m.slug, id);
   }
-  console.log(`markets: ${markets.length} seeded`);
+  console.log(`countries: ${markets.length} ensured (existing records left untouched)`);
 
-  for (const p of properties) {
+  // Cities under each country — create-if-missing only.
+  let cityCount = 0;
+  for (const m of markets) {
+    const countryId = marketIdBySlug.get(m.slug);
+    if (!countryId || m.slug === 'greece') continue;
+    const names = [...new Set([...(m.slug === 'uae' ? UAE_EXTRA_CITIES : []), ...m.cities])];
+    for (const [i, name] of names.entries()) {
+      await ensureCity(payload, countryId, name, i);
+      cityCount++;
+    }
+  }
+  console.log(`cities: ${cityCount} ensured (existing records left untouched)`);
+
+  // Sample properties: create-if-missing only, and never in production.
+  if (process.env.NODE_ENV === 'production') {
+    console.log('properties: skipped in production (sample properties are dev-only)');
+  }
+  for (const p of process.env.NODE_ENV === 'production' ? [] : properties) {
     const market = marketIdBySlug.get(p.marketId);
     if (!market) throw new Error(`seed: unknown marketId ${p.marketId} for ${p.slug}`);
+    if (await findBySlug(payload, 'properties', p.slug)) continue; // never overwrite admin edits
+    const cityRel = await ensureCity(payload, market, p.city, 99);
     await upsertBySlug(payload, 'properties', 'slug', p.slug, {
+      cityRel,
       title: p.title,
       slug: p.slug,
       market,

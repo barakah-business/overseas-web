@@ -267,7 +267,7 @@ async function requireStaff() {
   const { user } = await payload.auth({ headers: h });
   const role = (user as { role?: string } | null)?.role;
   if (!user || (role !== 'admin' && role !== 'editor')) return null;
-  return { payload, role };
+  return { payload, role, user };
 }
 
 function csvEscape(v: unknown): string {
@@ -303,6 +303,7 @@ export async function exportSubmissionsCsv(filters?: {
       depth: 1,
       where: where as never,
       overrideAccess: false,
+      user: staff.user,
     });
     const header = ['ticketNumber', 'createdAt', 'fullName', 'email', 'phoneCountryCode', 'phone', 'countryOfInterest', 'enquiryPurpose', 'formKey', 'status', 'assignedTo', 'consentPrivacy', 'consentMarketing', 'recaptchaScore', 'sourcePage', 'message'];
     const rows = (res.docs as Record<string, unknown>[]).map((d) =>
@@ -331,7 +332,7 @@ export async function markSubmissionStatus(
   const staff = await requireStaff().catch(() => null);
   if (!staff) return { ok: false, error: 'Not authorised.' };
   try {
-    await staff.payload.update({ collection: 'form-submissions', id, data: { status }, overrideAccess: false });
+    await staff.payload.update({ collection: 'form-submissions', id, data: { status }, overrideAccess: false, user: staff.user });
     return { ok: true };
   } catch {
     return { ok: false, error: 'Update failed.' };

@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { Users } from './src/collections/Users';
 import { Media } from './src/collections/Media';
 import { Markets } from './src/collections/Markets';
+import { Cities } from './src/collections/Cities';
 import { Properties } from './src/collections/Properties';
 import { Categories, Services, JourneySteps, Resources, FormDefinitions } from './src/collections/Content';
 import { News } from './src/collections/News';
@@ -80,6 +81,7 @@ export default buildConfig({
     Users,
     Media,
     Markets,
+    Cities,
     Properties,
     Categories,
     Services,
@@ -103,8 +105,12 @@ export default buildConfig({
           Component: './components/admin/FormSubmissionsView',
           path: '/form-submissions',
         },
+        PropertyManager: {
+          Component: './components/admin/PropertyManagerView',
+          path: '/property-manager',
+        },
       },
-      afterNavLinks: ['./components/admin/FormSubmissionsNavLink'],
+      afterNavLinks: ['./components/admin/FormSubmissionsNavLink', './components/admin/PropertyManagerNavLink'],
     },
   },
   typescript: {

@@ -51,47 +51,21 @@ export const markets: Market[] = [
     note: 'Türkiye — Istanbul, Antalya, Bodrum, Izmir / Urla and other inventory-backed locations.',
   },
   {
-    id: 'dubai',
-    label: 'Dubai',
-    slug: 'dubai',
-    status: 'live',
-    cities: [
-      'Downtown Dubai',
-      'Dubai Marina',
-      'Palm Jumeirah',
-      'Business Bay',
-      'JVC',
-      'Dubai Hills',
-      'Dubai Creek Harbour',
-      'Dubai South',
-    ],
-    summary:
-      "Discover off-plan and ready properties, premium apartments, villas and commercial opportunities across Dubai's established and emerging communities.",
-    heroImage: img('photo-1512453979798-5ea266f8880c'),
-    panelEyebrow: 'Dubai — Global Property Destination',
-    panelCopy:
-      'Explore Downtown Dubai, Dubai Marina, Palm Jumeirah, Business Bay, JVC and other communities supported by current inventory.',
-    ctaLabel: 'Explore Dubai',
-    lat: 25.2048,
-    lng: 55.2708,
-    note: "Dubai — established and emerging communities across the city's property market.",
-  },
-  {
     id: 'uae',
     label: 'UAE',
     slug: 'uae',
     status: 'live',
-    cities: ['Abu Dhabi', 'Sharjah', 'Ras Al Khaimah', 'Ajman', 'Fujairah'],
+    cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah', 'Ajman', 'Fujairah'],
     summary:
-      'Explore selected opportunities in Abu Dhabi, Sharjah, Ras Al Khaimah and other Emirates where local partner coverage and inventory are available.',
+      'Explore selected opportunities in Dubai, Abu Dhabi, Sharjah, Ras Al Khaimah and other Emirates where local partner coverage and inventory are available.',
     heroImage: img('photo-1518684079-3c830dcef090'),
     panelEyebrow: 'UAE — Opportunities Across the Emirates',
     panelCopy:
-      'Explore Abu Dhabi, Sharjah, Ras Al Khaimah, Ajman and Fujairah where verified listings and partner support exist.',
+      'Explore Dubai, Abu Dhabi, Sharjah, Ras Al Khaimah, Ajman and Fujairah where verified listings and partner support exist.',
     ctaLabel: 'Explore UAE',
     lat: 24.4539,
     lng: 54.3773,
-    note: 'UAE — Abu Dhabi and the wider Emirates, where partner coverage and inventory exist.',
+    note: 'UAE — Dubai, Abu Dhabi and the wider Emirates, where partner coverage and inventory exist.',
   },
   {
     id: 'united-kingdom',
@@ -129,22 +103,17 @@ export const markets: Market[] = [
   },
 ];
 
-/** Destination panel order (H05). Dubai included as a panel but excluded from globe markers. */
+/** Destination panel order (H05). Dubai is folded under UAE (city level), so
+ * the tour/globe stops are United Kingdom, Türkiye, UAE, Greece. */
 export const tourMarkets: Market[] = [
-  markets[3], // United Kingdom
+  markets[2], // United Kingdom
   markets[0], // Türkiye
-  markets[1], // Dubai
-  markets[2], // UAE
-  markets[4], // Greece
+  markets[1], // UAE
+  markets[3], // Greece
 ];
 
-/** Globe markers (no Dubai — sub-market of UAE; no HQ). */
-export const globeMarkets: Market[] = [
-  markets[3], // United Kingdom
-  markets[0], // Türkiye
-  markets[2], // UAE
-  markets[4], // Greece
-];
+/** Globe markers (same four destinations; no separate Dubai marker). */
+export const globeMarkets: Market[] = tourMarkets;
 
 export const availableMarkets = markets.filter((m) => m.status === 'live');
 export const marketById = (id: string) => markets.find((m) => m.id === id);

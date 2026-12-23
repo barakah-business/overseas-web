@@ -19,6 +19,8 @@ function pathsFor(slug: string, doc: Record<string, unknown>): string[] {
       const page = s === 'home' ? '/' : `/${s}`;
       return [page, '/'].filter((p, i, a) => a.indexOf(p) === i);
     }
+    case 'cities':
+      return ['/', '/destinations', '/properties'];
     case 'categories':
     case 'services':
     case 'journey-steps':

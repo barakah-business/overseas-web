@@ -57,9 +57,8 @@ function parseFilters(
   properties: PropertyOpportunity[],
 ): Filters {
   const stage = siteConfig.stages.find((s) => slugify(s) === (params.stage ?? '')) ?? '';
-  const destination = liveDestinations.some((m) => m.id === (params.destination ?? ''))
-    ? (params.destination as string)
-    : '';
+  const destParam = params.destination === 'dubai' ? 'uae' : params.destination;
+  const destination = liveDestinations.some((m) => m.id === (destParam ?? '')) ? (destParam as string) : '';
   const type = categories.find((c) => slugify(c.title) === (params.type ?? ''))?.title ?? '';
   const cityPool = properties.filter((p) => !destination || p.marketId === destination);
   const city = cityPool.find((p) => slugify(p.city) === (params.city ?? ''))?.city ?? '';
