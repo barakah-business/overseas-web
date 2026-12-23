@@ -31,6 +31,16 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
   const [videoIndex, setVideoIndex] = useState(0);
   const [videoFading, setVideoFading] = useState(false);
   const advancingRef = useRef(false);
+  /* Consecutive load errors: stop cycling after every clip has failed once
+     (poster stays) instead of remount-looping every 650ms. */
+  const errorStreakRef = useRef(0);
+
+  /* Callback ref: also set `muted` as a property — the JSX attribute alone is
+     not reliably reflected before load in Safari, which can block autoplay. */
+  const setVideoRef = useCallback((el: HTMLVideoElement | null) => {
+    videoRef.current = el;
+    if (el) el.muted = true;
+  }, []);
 
   const videos = siteConfig.media.heroVideos;
   const segmentSec = siteConfig.dwell.heroVideoSegmentMs / 1000;
@@ -167,11 +177,11 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
         {canVideo && videos[videoIndex] && (
           <video
             key={videoIndex}
-            ref={videoRef}
+            ref={setVideoRef}
             autoPlay
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             className={cn(
               'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-reveal',
               videoFading ? 'opacity-0' : 'opacity-100',
@@ -183,6 +193,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
             onPause={() => setPlaying(false)}
             onCanPlay={() => {
               advancingRef.current = false;
+              errorStreakRef.current = 0;
               setVideoFading(false);
               if (!userPausedRef.current) void videoRef.current?.play().catch(() => {});
             }}
@@ -193,11 +204,13 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
             onEnded={advanceVideo}
             onError={() => {
               advancingRef.current = false;
-              advanceVideo();
+              errorStreakRef.current += 1;
+              if (errorStreakRef.current < videos.length) advanceVideo();
             }}
           >
-            <source src={videos[videoIndex].webm} type="video/webm" />
+            {/* MP4 first: playable everywhere (older Safari has no WebM). */}
             <source src={videos[videoIndex].mp4} type="video/mp4" />
+            <source src={videos[videoIndex].webm} type="video/webm" />
           </video>
         )}
       </div>
