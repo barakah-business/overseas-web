@@ -541,107 +541,12 @@ html.no-preloader [data-preloader] { display: none !important; }
 /* ════════════════════════════════════════════════════════════════════════
    GROUP 2 — SpaceGlobeTour
    ════════════════════════════════════════════════════════════════════════ */
+/* Destinations section (formerly the three.js globe tour — removed: the
+   canvas was sized 150vw on mobile and sat behind copy at several widths).
+   Background/colour only now; layout is ordinary flow in the component. */
 .ax-globe-section {
-  min-height: clamp(720px, 100vh, 980px);
-  height: auto;
-  overflow: visible;
-  padding-block: 5rem 4rem;
   background: radial-gradient(120% 90% at 78% 42%, #14507a 0%, #0b1f2a 52%, #060f16 100%);
   color: #f5f2ec;
-}
-@media (max-width: 1023px) {
-  .ax-globe-section { overflow: hidden; }
-}
-.ax-stars {
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: transparent;
-  animation: ax-twinkle 7s ease-in-out infinite alternate;
-}
-
-.ax-globe-wrap {
-  position: relative;
-  min-height: 420px;
-  pointer-events: none;
-}
-.ax-globe-wrap > canvas {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-}
-@media (max-width: 1023px) {
-  .ax-globe-wrap {
-    position: relative;
-    inset-inline-end: auto;
-    top: auto;
-    width: 150vw;
-    height: 150vw;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    margin-top: 2rem;
-  }
-  [dir="rtl"] .ax-globe-wrap { left: auto; right: 50%; transform: translateX(50%); }
-}
-.ax-globe-marker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: 0;
-  padding: 0;
-  will-change: transform;
-}
-.ax-globe-marker.is-occluded {
-  opacity: 0;
-  visibility: hidden;
-}
-.ax-marker-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgba(14,155,120,.9), 0 0 14px rgba(255,255,255,.8);
-  transform: translate(-50%, -50%);
-}
-.ax-marker-label {
-  position: absolute;
-  inset-inline-start: calc(100% - 8px);
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(11,31,42,.85);
-  border: 1px solid rgba(255,255,255,.18);
-  color: #f5f2ec;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s var(--ease);
-}
-.ax-globe-marker.is-active .ax-marker-label {
-  opacity: 1;
-}
-.ax-globe-marker[data-id="greece"] .ax-marker-dot {
-  background: transparent;
-  border: 1.5px solid rgba(255,255,255,.55);
-  box-shadow: none;
-}
-.ax-globe-marker[data-id="greece"] .ax-marker-label {
-  display: none;
 }
 .ax-globe-img-in { animation: ax-globe-wipe 1s var(--ease) both; }
 

@@ -10,7 +10,7 @@ import ExpertiseDisciplines from '@/components/ExpertiseDisciplines';
 import BuyerJourney from '@/components/BuyerJourney';
 import NewsRotator from '@/components/NewsRotator';
 import InvestCTA from '@/components/InvestCTA';
-import { getMarkets, getProperties, getCategories, getServices, getJourneySteps, getNews, getResources, getGlobalSettings, getTourMarkets, getGlobeMarkets } from '@/src/server/queries';
+import { getMarkets, getProperties, getCategories, getServices, getJourneySteps, getNews, getResources, getGlobalSettings, getTourMarkets } from '@/src/server/queries';
 
 export const metadata: Metadata = {
   title: 'Overseas Property Investment | Türkiye and the UAE & UK',
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
  * H12 Closing CTA (footer).
  */
 export default async function HomePage() {
-  const [markets, properties, categories, disciplines, steps, news, resources, settings, tourMarkets, globeMarkets] = await Promise.all([
-    getMarkets(), getProperties(), getCategories(), getServices(), getJourneySteps(), getNews(), getResources(), getGlobalSettings(), getTourMarkets(), getGlobeMarkets(),
+  const [markets, properties, categories, disciplines, steps, news, resources, settings, tourMarkets] = await Promise.all([
+    getMarkets(), getProperties(), getCategories(), getServices(), getJourneySteps(), getNews(), getResources(), getGlobalSettings(), getTourMarkets(),
   ]);
   const featuredProperties = properties.filter((p) => p.featured);
   const orgJsonLd = {
@@ -66,7 +66,7 @@ export default async function HomePage() {
         <FeaturedOpportunities properties={properties} /> {/* H02 */}
         <MarketSelector markets={markets} /> {/* H03 */}
         <StatsGlance principles={settings.servicePrinciples} /> {/* H04 */}
-        <SpaceGlobeTour tourMarkets={tourMarkets} globeMarkets={globeMarkets} /> {/* H05 */}
+        <SpaceGlobeTour tourMarkets={tourMarkets} properties={properties} /> {/* H05 */}
         <FootprintBento markets={markets} properties={properties} /> {/* H06 */}
         <AssetPanels categories={categories} properties={properties} /> {/* H07 */}
         <ExpertiseDisciplines disciplines={disciplines} /> {/* H08 */}
