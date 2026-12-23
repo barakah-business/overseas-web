@@ -123,4 +123,12 @@ npm run db:seed        # seed content from /data (idempotent upserts on stable k
 npm run create-admin   # first admin user (FIRST_ADMIN_* env, see .env.example)
 ```
 
-`db:seed` upserts markets, properties, categories, services, journey steps, resources, news, form definitions and site settings (including the WhatsApp link from `config/site.ts`). Running it twice creates no duplicates, and it never touches `form-submissions` (enquiries are never overwritten). All seeded content records are flagged `isPlaceholder: true` where supported and listed in the seed output — replace them with verified content in `/admin`. The seed refuses to run with `NODE_ENV=production` unless you pass `--allow-production` (or `SEED_ALLOW_PRODUCTION=1`).
+`db:seed` creates-if-missing countries (markets), cities and sample properties, and upserts the remaining content (categories, services, journey steps, resources, news, form definitions, site settings incl. the WhatsApp link from `config/site.ts`). Re-running never overwrites existing records' edits and never touches `form-submissions`. Sample properties are flagged `isPlaceholder: true`, listed in the seed output, and are **skipped in production** even with `--allow-production`. The seed refuses to run with `NODE_ENV=production` unless you pass `--allow-production` (or `SEED_ALLOW_PRODUCTION=1`).
+
+Admin is organised **Country → City → Property** (`/admin/property-manager`): cities are managed under Countries & Cities, properties can be filtered by country and city, deactivated/reactivated, or soft-deleted (Remove) and restored. Deactivated properties, removed properties and properties in deactivated cities are hidden from the public site without changing their stored status. Dubai has been folded under UAE (city level); `/destinations/dubai` redirects to `/destinations/uae`.
+
+One-off migration for existing databases (creates Cities from legacy market city lists, folds Dubai under UAE, links properties to cities — idempotent, run after a Mongo backup):
+
+```bash
+npm run migrate:country-city   # add --allow-production in production
+```
