@@ -1,9 +1,20 @@
 import type { CollectionConfig } from 'payload';
 import { isAdmin, isAdminOrEditor } from './access';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
+const cookieSecure =
+  process.env.PAYLOAD_COOKIE_SECURE === 'true'
+    ? true
+    : process.env.PAYLOAD_COOKIE_SECURE === 'false'
+      ? false
+      : siteUrl.startsWith('https://') && !siteUrl.includes('example.com') && !siteUrl.includes('localhost');
+
 export const Users: CollectionConfig = {
   slug: 'users',
-  auth: true,
+  // Secure cookie only on a real HTTPS origin: with the placeholder
+  // https://example.com URL (or plain-http preview hosts) browsers drop
+  // Secure cookies, so admin UI login appears to do nothing.
+  auth: { cookies: { secure: cookieSecure } },
   admin: {
     useAsTitle: 'email',
     group: 'System',

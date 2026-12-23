@@ -100,6 +100,10 @@ export default buildConfig({
     user: 'users',
     importMap: { baseDir: path.resolve(dirname) },
     components: {
+      graphics: {
+        Logo: './components/admin/AdminLogo',
+        Icon: './components/admin/AdminIcon',
+      },
       views: {
         FormSubmissions: {
           Component: './components/admin/FormSubmissionsView',

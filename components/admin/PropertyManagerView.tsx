@@ -101,8 +101,8 @@ export default function PropertyManagerView() {
   };
 
   const inputStyle: React.CSSProperties = { padding: '0.4rem 0.6rem', fontSize: '0.8125rem' };
-  const thStyle: React.CSSProperties = { textAlign: 'left', padding: '0.5rem', borderBottom: '1px solid #ddd', fontSize: '0.75rem', textTransform: 'uppercase' };
-  const tdStyle: React.CSSProperties = { padding: '0.5rem', borderBottom: '1px solid #eee', fontSize: '0.8125rem', verticalAlign: 'top' };
+  const thStyle: React.CSSProperties = { textAlign: 'left', padding: '0.5rem', borderBottom: '1px solid var(--theme-elevation-200)', fontSize: '0.75rem', textTransform: 'uppercase' };
+  const tdStyle: React.CSSProperties = { padding: '0.5rem', borderBottom: '1px solid var(--theme-elevation-150)', fontSize: '0.8125rem', verticalAlign: 'top' };
   const btnStyle: React.CSSProperties = { ...inputStyle, cursor: 'pointer', marginRight: '0.35rem' };
 
   return (
@@ -152,7 +152,7 @@ export default function PropertyManagerView() {
         <button type="button" onClick={() => void load()} style={btnStyle}>Refresh</button>
       </div>
 
-      {error && <p role="alert" style={{ color: '#b03a2e', marginBottom: '1rem' }}>{error}</p>}
+      {error && <p role="alert" style={{ color: 'var(--theme-error-600)', marginBottom: '1rem' }}>{error}</p>}
       {loading && <p>Loading…</p>}
 
       <div style={{ overflowX: 'auto' }}>

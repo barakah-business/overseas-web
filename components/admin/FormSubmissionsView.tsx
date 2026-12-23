@@ -144,8 +144,8 @@ export default function FormSubmissionsView() {
   };
 
   const inputStyle: React.CSSProperties = { padding: '0.4rem 0.6rem', fontSize: '0.8125rem' };
-  const thStyle: React.CSSProperties = { textAlign: 'left', padding: '0.5rem', borderBottom: '1px solid #ddd', fontSize: '0.75rem', textTransform: 'uppercase' };
-  const tdStyle: React.CSSProperties = { padding: '0.5rem', borderBottom: '1px solid #eee', fontSize: '0.8125rem', verticalAlign: 'top' };
+  const thStyle: React.CSSProperties = { textAlign: 'left', padding: '0.5rem', borderBottom: '1px solid var(--theme-elevation-200)', fontSize: '0.75rem', textTransform: 'uppercase' };
+  const tdStyle: React.CSSProperties = { padding: '0.5rem', borderBottom: '1px solid var(--theme-elevation-150)', fontSize: '0.8125rem', verticalAlign: 'top' };
 
   return (
     <div style={{ padding: '1.5rem', maxWidth: 1280 }}>
@@ -193,7 +193,7 @@ export default function FormSubmissionsView() {
         </div>
       </div>
 
-      {error && <p role="alert" style={{ color: '#b03a2e', marginBottom: '1rem' }}>{error}</p>}
+      {error && <p role="alert" style={{ color: 'var(--theme-error-600)', marginBottom: '1rem' }}>{error}</p>}
       {loading && <p>Loading…</p>}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 360px', gap: '1.5rem', alignItems: 'start' }}>
@@ -208,7 +208,7 @@ export default function FormSubmissionsView() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} onClick={() => setSelected(r)} style={{ cursor: 'pointer', background: selected?.id === r.id ? '#eef3f4' : undefined }}>
+                <tr key={r.id} onClick={() => setSelected(r)} style={{ cursor: 'pointer', background: selected?.id === r.id ? 'var(--theme-elevation-100)' : undefined }}>
                   <td style={tdStyle}>{r.ticketNumber}</td>
                   <td style={tdStyle}>{r.fullName}</td>
                   <td style={tdStyle}>{r.email}</td>
@@ -226,7 +226,7 @@ export default function FormSubmissionsView() {
           </table>
         </div>
 
-        <aside style={{ border: '1px solid #ddd', borderRadius: 8, padding: '1rem' }} aria-label="Submission detail">
+        <aside style={{ border: '1px solid var(--theme-elevation-200)', borderRadius: 8, padding: '1rem' }} aria-label="Submission detail">
           {selected ? (
             <>
               <h2 style={{ fontSize: '1rem', marginTop: 0 }}>{selected.ticketNumber}</h2>

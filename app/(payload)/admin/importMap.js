@@ -21,6 +21,8 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_a9476a6fd6a5c40a275ff80f24127c7c } from '../../../components/admin/AdminIcon'
+import { default as default_56b58cfdfd9d12efeac26d6201d62c94 } from '../../../components/admin/AdminLogo'
 import { default as default_9b016c7f74fe9de8ba371a5578794dab } from '../../../components/admin/FormSubmissionsNavLink'
 import { default as default_01df0687f204ac1f57d45214666eaf39 } from '../../../components/admin/PropertyManagerNavLink'
 import { default as default_65539c7f1e2be1fc9cd6218452d8eb6f } from '../../../components/admin/FormSubmissionsView'
@@ -52,6 +54,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "./components/admin/AdminIcon#default": default_a9476a6fd6a5c40a275ff80f24127c7c,
+  "./components/admin/AdminLogo#default": default_56b58cfdfd9d12efeac26d6201d62c94,
   "./components/admin/FormSubmissionsNavLink#default": default_9b016c7f74fe9de8ba371a5578794dab,
   "./components/admin/PropertyManagerNavLink#default": default_01df0687f204ac1f57d45214666eaf39,
   "./components/admin/FormSubmissionsView#default": default_65539c7f1e2be1fc9cd6218452d8eb6f,
