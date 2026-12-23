@@ -68,7 +68,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
     };
     window.addEventListener('ax:open-inquiry', onOpen);
     return () => window.removeEventListener('ax:open-inquiry', onOpen);
-  }, []);
+  }, [markets]);
 
   useEffect(() => {
     if (!open) return;

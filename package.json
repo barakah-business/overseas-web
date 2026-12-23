@@ -12,7 +12,8 @@
     "seed": "tsx scripts/seed.ts",
     "create-admin": "tsx scripts/create-admin.ts",
     "test:e2e": "node tests/news-preview.test.mjs",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "lint": "eslint app components src lib config payload.config.ts"
   },
   "dependencies": {
     "@payloadcms/db-mongodb": "^3.97.0",
@@ -37,6 +38,8 @@
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.188.0",
     "axe-core": "^4.14.1",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^15.4.11",
     "lighthouse": "^13.9.1",
     "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",

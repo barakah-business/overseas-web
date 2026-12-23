@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 
@@ -51,7 +52,7 @@ export default function Logo({
 }) {
   const src = variant === 'light' ? siteConfig.logo.light : siteConfig.logo.dark;
   return (
-    <a
+    <Link
       href="/"
       data-nav-logo
       aria-label={`${siteConfig.brand.fullName} — home`}
@@ -77,6 +78,6 @@ export default function Logo({
         />
         <span className="sr-only">{siteConfig.logo.alt}</span>
       </span>
-    </a>
+    </Link>
   );
 }

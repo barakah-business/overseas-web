@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { NewsRecord } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
@@ -97,7 +98,6 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
       setExiting(null);
     }, 650);
     timers.current.push(t1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queue, lead]);
 
   useEffect(() => {
@@ -133,10 +133,10 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
               Read practical guides, market updates and property ownership explainers covering Türkiye, Dubai, the wider UAE and the United Kingdom.
             </p>
           </div>
-          <a href="/news" className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">
+          <Link href="/news" className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">
             <span className="link-line">View All Insights</span>
             <ArrowRight className="h-4 w-4 text-brand-blue-deep transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
-          </a>
+          </Link>
         </div>
 
         <div className="relative mt-12 grid gap-10 lg:grid-cols-12">
