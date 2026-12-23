@@ -8,6 +8,7 @@ import Preloader from '@/components/Preloader';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import EnquiryModal from '@/components/EnquiryModal';
+import LeadChat from '@/components/chat/LeadChat';
 import BackToTop from '@/components/BackToTop';
 import SeasonalLayer from '@/components/SeasonalLayer';
 import { siteConfig } from '@/config/site';
@@ -127,6 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <main id="main">{children}</main>
             <Footer markets={markets} />
             <EnquiryModal markets={markets} />
+            <LeadChat />
             <BackToTop />
             <SeasonalLayer enabled={settings.features.seasonalLayer} />
           </RevealProvider>

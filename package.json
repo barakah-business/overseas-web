@@ -12,6 +12,7 @@
     "seed": "tsx scripts/seed.ts",
     "create-admin": "tsx scripts/create-admin.ts",
     "test:e2e": "node tests/news-preview.test.mjs",
+    "test:chat": "tsx tests/chat-flow.test.ts",
     "db:seed": "tsx scripts/seed.ts",
     "lint": "eslint app components src lib config payload.config.ts",
     "migrate:country-city": "tsx scripts/migrate-country-city.ts"
