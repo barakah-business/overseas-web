@@ -8,13 +8,13 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Twitter,
   Youtube,
 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import ContactForm from '@/components/ContactForm';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 import { getGlobalSettings, getMarkets, type SiteSettings } from '@/src/server/queries';
 
 /**
@@ -68,7 +68,7 @@ function buildContactData(settings: SiteSettings) {
   const channelRows = [
     ...(contact.phone ? [{ label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, '')}`, Icon: Phone }] : []),
     ...(contact.email ? [{ label: 'Email', value: contact.email, href: `mailto:${contact.email}`, Icon: Mail }] : []),
-    ...(whatsappHref ? [{ label: 'WhatsApp', value: 'WhatsApp Us', href: whatsappHref, external: true, Icon: MessageCircle }] : []),
+    ...(whatsappHref ? [{ label: 'WhatsApp', value: 'WhatsApp Us', href: whatsappHref, external: true, Icon: WhatsAppIcon }] : []),
     ...(contact.address ? [{ label: 'Address', value: contact.address, Icon: MapPin }] : []),
   ];
 

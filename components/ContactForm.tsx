@@ -6,6 +6,7 @@ import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
 import type { Market } from '@/lib/siteTypes';
 import { submitContact } from '@/src/server/actions';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
+import WhatsAppButton from './WhatsAppButton';
 import { LEGAL_REVIEW_REQUIRED } from '@/data/legal';
 import { cn } from '@/lib/utils';
 
@@ -110,9 +111,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
         </p>
         {whatsappLink ? (
           <p className="mt-5">
-            <a href={whatsappLink} className="ax-btn ax-btn-brand" aria-label="Continue to WhatsApp with your enquiry message">
-              Continue to WhatsApp
-            </a>
+            <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" />
           </p>
         ) : null}
         {reference ? (
@@ -156,7 +155,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
         <p role="alert" className="mb-6 rounded-[12px] border border-[#B03A2E]/40 bg-[#B03A2E]/10 px-4 py-3 text-sm text-[#B03A2E]">
           Your enquiry was not saved — please check your details and try again, or continue to WhatsApp.
           {whatsappLink ? (
-            <> <a href={whatsappLink} className="font-semibold underline underline-offset-2">Continue to WhatsApp</a></>
+            <> <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" variant="inline" /></>
           ) : null}
         </p>
       ) : null}

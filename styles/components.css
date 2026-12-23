@@ -889,3 +889,36 @@ html.no-preloader [data-preloader] { display: none !important; }
   0%, 100% { color: inherit; text-shadow: none; }
   45% { color: var(--brand-green); text-shadow: 0 0 12px rgba(14,155,120,.8); }
 }
+
+/* Shared WhatsApp button (components/WhatsAppButton.tsx) — Meta brand green
+   #25D366 with dark #111B21 text for AA contrast. */
+.ax-wa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 44px; padding: .7rem 1.6rem; border-radius: 999px;
+  background: #25D366; color: #111B21;
+  font-size: .95rem; font-weight: 700; line-height: 1.2; text-align: center;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+}
+.ax-wa-btn:hover, .ax-wa-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37,211,102,.35); }
+.ax-wa-btn:active { transform: translateY(0) scale(.98); }
+.ax-wa-btn:focus-visible { outline: 3px solid #111B21; outline-offset: 2px; }
+.ax-wa-btn .ax-wa-icon-glyph { transition: transform .35s var(--ease); }
+.ax-wa-btn:hover .ax-wa-icon-glyph, .ax-wa-btn:focus-visible .ax-wa-icon-glyph { transform: translateX(2px); }
+.ax-wa-icon { width: 52px; height: 52px; padding: 0; border-radius: 999px; }
+.ax-wa-inline {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+  color: #0B7A5F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.ax-wa-inline:hover { color: #111B21; }
+.ax-wa-inline:focus-visible { outline: 3px solid #111B21; outline-offset: 2px; }
+@keyframes ax-wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
+  70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+.ax-wa-pulse { animation: ax-wa-pulse 1.2s ease-out 3; } /* stops within 5s */
+@media (prefers-reduced-motion: reduce) {
+  .ax-wa-btn, .ax-wa-btn .ax-wa-icon-glyph { transition: none; }
+  .ax-wa-btn:hover, .ax-wa-btn:focus-visible, .ax-wa-btn:active { transform: none; }
+  .ax-wa-pulse { animation: none; }
+}

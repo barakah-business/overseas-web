@@ -1,8 +1,9 @@
 'use client';
 
-import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import Logo from './Logo';
 import type { Market } from '@/lib/siteTypes';
+import WhatsAppButton from './WhatsAppButton';
 import { siteConfig } from '@/config/site';
 import { globalCopy, footerCopyright } from '@/src/copy/global';
 import { legalLinks, LEGAL_REVIEW_REQUIRED } from '@/data/legal';
@@ -63,12 +64,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
               <ArrowUpRight className="h-4 w-4" />
               Speak to an Advisor
             </button>
-            {whatsappHref ? (
-              <a href={whatsappHref} target="_blank" rel="noreferrer" className="ax-btn ax-btn-glass">
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp Us
-              </a>
-            ) : null}
+            {whatsappHref ? <WhatsAppButton href={whatsappHref} /> : null}
           </div>
         </div>
 

@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, ChevronDown, X } from 'lucide-react';
 import type { Market } from '@/lib/siteTypes';
 import { submitEnquiry, submitPartnershipRequest } from '@/src/server/actions';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
+import WhatsAppButton from './WhatsAppButton';
 import CountryCodePicker, { type CountryCode } from './CountryCodePicker';
 import { siteConfig } from '@/config/site';
 import { getLenis } from '@/lib/utils';
@@ -233,9 +234,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
                 it there as well.
               </p>
               {whatsappLink ? (
-                <a href={whatsappLink} className="ax-btn ax-btn-brand mt-6" aria-label="Continue to WhatsApp with your enquiry message">
-                  Continue to WhatsApp
-                </a>
+                <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" className="mt-6" />
               ) : null}
               <p className="mt-5 rounded-full border border-[var(--line)] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue-deep tabular-nums">
                 Ticket {ticket}
@@ -395,9 +394,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
                 {errors.message && whatsappLink ? (
                   <p className="text-center text-sm text-ink-2" role="status">
                     Your enquiry was not saved.{' '}
-                    <a href={whatsappLink} className="font-semibold text-brand-blue-deep underline underline-offset-2">
-                      Continue to WhatsApp
-                    </a>
+                    <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" variant="inline" />
                   </p>
                 ) : null}
                 <p className="text-center text-xs text-ink-2">

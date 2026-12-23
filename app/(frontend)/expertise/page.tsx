@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { getServices, getJourneySteps } from '@/src/server/queries';
 import { siteConfig } from '@/config/site';
 import AdvisorCTA from '@/components/AdvisorCTA';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 /**
  * OUR EXPERTISE — /expertise
@@ -235,12 +236,7 @@ export default async function ExpertisePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <AdvisorCTA />
-            {whatsappHref ? (
-              <a href={whatsappHref} target="_blank" rel="noreferrer" className="ax-btn ax-btn-glass !text-ink !border-[var(--line)]">
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp Us
-              </a>
-            ) : null}
+            {whatsappHref ? <WhatsAppButton href={whatsappHref} /> : null}
             <Link href="/properties" className="ax-btn ax-btn-dark">
               Explore Properties <ArrowUpRight className="h-4 w-4" />
             </Link>
