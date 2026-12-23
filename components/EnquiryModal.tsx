@@ -52,6 +52,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
 
   const close = useCallback(() => setOpen(false), []);
   const waTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const submittedIdentityRef = useRef<{ name?: string; phone?: string; phoneCountryCode?: string }>({});
 
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -165,8 +166,17 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
       const link = buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message });
       setWhatsappLink(link);
       setTicket(result.ticketNumber);
-      // Same-tab redirect after save (popup-safe); visible link is the fallback.
-      waTimerRef.current = setTimeout(() => window.location.assign(link), 1500);
+      submittedIdentityRef.current = { name: data.name ?? '', phone: data.phone ?? '', phoneCountryCode: country.dial };
+      // Preview flow: close this modal and open the chat preview, reusing
+      // the name/phone just submitted (no real WhatsApp yet).
+      waTimerRef.current = setTimeout(() => {
+        close();
+        window.dispatchEvent(
+          new CustomEvent('ax:open-chat', {
+            detail: { ...submittedIdentityRef.current, source: window.location.pathname },
+          }),
+        );
+      }, 1500);
     } catch {
       setWhatsappLink(buildWhatsAppLink({ name: data.name, interest: countryOfInterest, message: data.message }));
       setErrors({ message: 'Your enquiry was not saved. Please try again, or continue to WhatsApp below.' });
@@ -230,12 +240,23 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
               <h3 className="mt-7 font-display text-[32px] font-light text-ink">Thank you — inquiry received.</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
                 An advisor from {siteConfig.brand.fullName} will be in touch shortly. Keep your ticket number
-                for reference. WhatsApp will open with your message pre-filled — press Send in WhatsApp to send
-                it there as well.
+                for reference. Next, a short preview chat will open so we can narrow down what you’re looking
+                for — it reuses the details you just entered.
               </p>
-              {whatsappLink ? (
-                <WhatsAppButton href={whatsappLink} label="Continue to WhatsApp" className="mt-6" />
-              ) : null}
+              <button
+                type="button"
+                onClick={() => {
+                  close();
+                  window.dispatchEvent(
+                    new CustomEvent('ax:open-chat', {
+                      detail: { ...submittedIdentityRef.current, source: window.location.pathname },
+                    }),
+                  );
+                }}
+                className="ax-btn ax-btn-brand mt-6 !h-12"
+              >
+                Answer a few questions
+              </button>
               <p className="mt-5 rounded-full border border-[var(--line)] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue-deep tabular-nums">
                 Ticket {ticket}
               </p>

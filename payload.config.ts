@@ -13,6 +13,7 @@ import { Categories, Services, JourneySteps, Resources, FormDefinitions } from '
 import { News } from './src/collections/News';
 import { Pages } from './src/collections/Pages';
 import { FormSubmissions } from './src/collections/FormSubmissions';
+import { ChatLeads } from './src/collections/ChatLeads';
 import { Settings } from './src/collections/Settings';
 
 const filename = fileURLToPath(import.meta.url);
@@ -101,6 +102,7 @@ export default buildConfig({
     Pages,
     FormDefinitions,
     FormSubmissions,
+    ChatLeads,
   ],
   globals: [Settings],
   editor: lexicalEditor(),

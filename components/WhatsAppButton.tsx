@@ -1,3 +1,5 @@
+'use client';
+
 import { cn } from '@/lib/utils';
 import { WHATSAPP_GENERIC_LINK } from '@/lib/whatsapp';
 
@@ -31,12 +33,19 @@ export default function WhatsAppButton({
   pulse?: boolean;
   className?: string;
 }) {
+  /* Preview behaviour (2026-12-23): "WhatsApp us" opens the on-site chat
+     preview for now; the href stays the real wa.me link (right-click /
+     open-in-new-tab, and the eventual live channel). */
+  const openPreview = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('ax:open-chat'));
+  };
+
   if (variant === 'inline') {
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noreferrer"
+        onClick={openPreview}
         className={cn('ax-wa-inline', className)}
         aria-label={label === 'WhatsApp Us' ? 'Chat with us on WhatsApp' : undefined}
       >
@@ -49,8 +58,7 @@ export default function WhatsAppButton({
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noreferrer"
+        onClick={openPreview}
         className={cn('ax-wa-btn ax-wa-icon', pulse && 'ax-wa-pulse', className)}
         aria-label="Chat with us on WhatsApp"
       >
@@ -61,8 +69,7 @@ export default function WhatsAppButton({
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noreferrer"
+      onClick={openPreview}
       className={cn('ax-wa-btn', pulse && 'ax-wa-pulse', className)}
     >
       <WhatsAppIcon className="ax-wa-icon-glyph h-5 w-5 shrink-0" />
