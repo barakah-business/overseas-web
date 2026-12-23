@@ -5,13 +5,18 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import Image from 'next/image';
 import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
+import type { GlobeApi } from './globe';
 import { pad, prefersReducedMotion, cn } from '@/lib/utils';
 
 /**
  * Destinations ("Around the region") — rebuilt after studying the reference
  * pattern (large market image with a count chip, country eyebrow, featured
  * title + tagline, three figures, explore link, 01 / 05 position indicator).
- * The three.js globe previously sat behind/overlapping this copy; it is gone.
+ * Updated 2026-12-23 per client request: the three.js globe returns as a
+ * STATIC, zoomed-in cover background for the whole section — no rotation,
+ * no drag, camera fixed so the four globe markers stay visible at all times
+ * (marker clicks still select a market). Copy sits in its own column over a
+ * left-hand scrim so text never sits directly on the busy globe limb.
  * Desktop: image and details side by side. Mobile: stacked card. All slides
  * stay in the DOM (inactive ones hidden); prev/next are keyboard-operable
  * buttons; auto-advance pauses on hover/focus and honours reduced motion.
@@ -21,6 +26,7 @@ import { pad, prefersReducedMotion, cn } from '@/lib/utils';
  */
 export default function SpaceGlobeTour({
   tourMarkets,
+  globeMarkets = [],
   properties = [],
 }: {
   tourMarkets: Market[];
@@ -28,6 +34,8 @@ export default function SpaceGlobeTour({
   properties?: PropertyOpportunity[];
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const mountRef = useRef<HTMLDivElement>(null);
+  const globeApiRef = useRef<GlobeApi | null>(null);
   const [index, setIndex] = useState(0);
   const [touring, setTouring] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -43,6 +51,45 @@ export default function SpaceGlobeTour({
     },
     [tourMarkets.length],
   );
+
+  /* Static cover globe: mounted once, never rotated or focus-tweened. */
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount || !siteConfig.features.globe || globeMarkets.length === 0) return;
+    let disposed = false;
+    let api: GlobeApi | null = null;
+    import('./globe')
+      .then(({ createGlobe }) => {
+        if (disposed || !mount.isConnected) return;
+        api = createGlobe(
+          mount,
+          globeMarkets.map((m) => ({ id: m.id, label: m.label, lat: m.lat, lng: m.lng })),
+          (id) => {
+            const i = tourMarkets.findIndex((m) => m.id === id);
+            if (i >= 0) goTo(i);
+          },
+        );
+        globeApiRef.current = api;
+        const first = tourMarkets[0];
+        if (first) api.setActive(first.id === 'dubai' ? 'uae' : first.id);
+      })
+      .catch(() => {
+        /* WebGL/texture failure: details UI still works over the gradient */
+      });
+    return () => {
+      disposed = true;
+      api?.dispose();
+      globeApiRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* Highlight the active market's globe marker (Dubai shares the UAE marker). */
+  useEffect(() => {
+    const api = globeApiRef.current;
+    if (!api || !market) return;
+    api.setActive(market.id === 'dubai' ? 'uae' : market.id);
+  }, [index, market]);
 
   /* Auto-start when 30% visible */
   useEffect(() => {
@@ -91,7 +138,7 @@ export default function SpaceGlobeTour({
     <section
       id="region"
       ref={sectionRef}
-      className="ax-globe-section relative overflow-hidden"
+      className="ax-globe-section relative overflow-hidden lg:flex lg:min-h-[760px] lg:items-center"
       aria-labelledby="globe-title"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -99,7 +146,13 @@ export default function SpaceGlobeTour({
       onBlur={() => setPaused(false)}
     >
       <span id="destinations" className="absolute -top-24" aria-hidden="true" />
-      <div className="ax-container relative z-10 pb-16 pt-16 lg:pb-24 lg:pt-24">
+      {/* Static zoomed globe covering the whole section (markers always in frame) */}
+      <div ref={mountRef} data-globe className="ax-globe-cover absolute inset-0" aria-hidden="true" />
+      {/* Legibility scrims: strong on the left where copy sits; bottom-up on mobile */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060f16]/92 via-[#060f16]/60 to-[#060f16]/5" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[#060f16]/45 lg:hidden" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060f16]/85 via-transparent to-[#060f16]/30 lg:hidden" aria-hidden="true" />
+      <div className="ax-container relative z-10 w-full pb-16 pt-16 lg:pb-24 lg:pt-24">
         <p data-reveal className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7FD1AE]">
           Our Destinations
         </p>
@@ -117,37 +170,7 @@ export default function SpaceGlobeTour({
         </p>
 
         <div role="group" aria-roledescription="carousel" aria-label="Destination markets" className="mt-10">
-          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
-            {/* Image panel (own space, never behind text) */}
-            <div className="relative min-h-[280px] overflow-hidden rounded-[18px] sm:min-h-[360px] lg:min-h-[460px]">
-              {tourMarkets.map((m, i) => (
-                <div
-                  key={m.id}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${tourMarkets.length}: ${m.label}`}
-                  aria-hidden={i !== index}
-                  hidden={i !== index}
-                  className="absolute inset-0"
-                >
-                  <div key={`${m.id}-${i === index}`} className={cn('absolute inset-0', i === index && 'ax-globe-img-in motion-reduce:animate-none')}>
-                    <Image
-                      src={m.heroImage}
-                      alt={i === index ? m.label : ''}
-                      fill
-                      sizes="(max-width:1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              ))}
-              <span className="absolute bottom-4 start-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#0B1F2A]/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                {market.status === 'coming-soon'
-                  ? 'Coming soon'
-                  : `${market.cities.length} ${market.cities.length === 1 ? 'city' : 'cities'}`}
-              </span>
-            </div>
-
+          <div className="max-w-[36rem]">
             {/* Details panel */}
             <div className="flex min-w-0 flex-col justify-center">
               {tourMarkets.map((m, i) => {
