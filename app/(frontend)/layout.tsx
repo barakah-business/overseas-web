@@ -12,6 +12,7 @@ import LeadChat from '@/components/chat/LeadChat';
 import BackToTop from '@/components/BackToTop';
 import SeasonalLayer from '@/components/SeasonalLayer';
 import { siteConfig } from '@/config/site';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 import { getMarkets, getProperties, getSearchIndex, getGlobalSettings } from '@/src/server/queries';
 
 /**
@@ -67,13 +68,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     alternateLocale: ['ar_QA'],
-    images: [{ url: siteConfig.logo.dark, width: 1200, height: 405, alt: siteConfig.brand.fullName }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
-    images: [siteConfig.logo.dark],
+    images: [...DEFAULT_TWITTER_IMAGES],
   },
   robots: { index: true, follow: true },
 };

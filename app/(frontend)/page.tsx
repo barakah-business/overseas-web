@@ -11,6 +11,7 @@ import BuyerJourney from '@/components/BuyerJourney';
 import NewsRotator from '@/components/NewsRotator';
 import InvestCTA from '@/components/InvestCTA';
 import { getMarkets, getProperties, getCategories, getServices, getJourneySteps, getNews, getResources, getGlobalSettings, getTourMarkets, getGlobeMarkets } from '@/src/server/queries';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Overseas Property Investment | Türkiye and the UAE & UK',
@@ -23,12 +24,14 @@ export const metadata: Metadata = {
       'Explore selected overseas property opportunities in Türkiye, the UAE, the UK and Greece. Get international property guidance, project information and purchase support.',
     url: '/',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Overseas Property Investment | Türkiye and the UAE & UK',
     description:
       'Explore selected overseas property opportunities in Türkiye, the UAE, the UK and Greece. Get international property guidance, project information and purchase support.',
+    images: [...DEFAULT_TWITTER_IMAGES],
   },
 };
 

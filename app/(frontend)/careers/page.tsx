@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { getVacancies, getMarkets } from '@/src/server/queries';
@@ -39,11 +40,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: '/careers',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
+    images: [...DEFAULT_TWITTER_IMAGES],
   },
 };
 

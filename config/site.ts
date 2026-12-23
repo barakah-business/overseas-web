@@ -89,7 +89,15 @@ export const siteConfig = {
     title: 'Overseas Property Investment | Türkiye and the UAE & UK',
     description:
       'Explore selected overseas property opportunities in Türkiye, the UAE, the UK and Greece. Get international property guidance, project information and purchase support.',
-    url: 'https://overseasproperty.example',
+    // Absolute base for canonicals, og:url/image and JSON-LD. Real domain via
+    // NEXT_PUBLIC_SITE_URL (Coolify/Vercel env); Vercel preview deployments
+    // fall back to their own deployment URL; placeholder only for local/seed.
+    url: (() => {
+      const env = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '');
+      if (env && !env.includes('example.com')) return env;
+      const vercel = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
+      return vercel || 'https://overseasproperty.example';
+    })(),
   },
 
   /**

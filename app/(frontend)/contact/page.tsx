@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -44,11 +45,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: '/contact',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
+    images: [...DEFAULT_TWITTER_IMAGES],
   },
 };
 

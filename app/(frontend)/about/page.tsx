@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -13,12 +14,14 @@ export const metadata: Metadata = {
       'Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Türkiye, UAE, the UK and Greece.',
     url: '/about',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About Us | Overseas Property & Business Consultants',
     description:
       'Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Türkiye, UAE, the UK and Greece.',
+    images: [...DEFAULT_TWITTER_IMAGES],
   },
 };
 
