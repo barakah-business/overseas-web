@@ -599,6 +599,58 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-globe-marker.is-active .ax-marker-label { opacity: 1; }
 .ax-globe-marker.is-active .ax-marker-dot { background: #2bae85; width: 13px; height: 13px; }
 
+/* Global Presence globe (2026-12-24): HTML markers over the canvas. */
+.gp-globe-mount { position: absolute; inset: 0; z-index: 1; }
+.gp-globe-mount canvas { width: 100% !important; height: 100% !important; display: block; }
+.gp-marker-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.gp-marker {
+  position: absolute; top: 0; left: 0; width: 44px; height: 44px;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  transition: opacity .2s linear;
+}
+.gp-marker-dot {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: #2bae85; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 12px rgba(43,174,133,.8);
+  transition: width .25s var(--ease), height .25s var(--ease), background .25s var(--ease);
+}
+.gp-marker-halo {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  border: 1.5px solid #2bae85; opacity: .5;
+  animation: gp-halo 2.2s ease-in-out infinite;
+}
+@keyframes gp-halo {
+  0% { transform: translate(-50%,-50%) scale(1); opacity: .55; }
+  100% { transform: translate(-50%,-50%) scale(2.2); opacity: 0; }
+}
+.gp-marker-chip {
+  position: absolute; left: 50%; bottom: calc(50% + 14px); transform: translate(-50%, 4px);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  background: rgba(6,15,22,.92); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 4px 14px rgba(0,0,0,.45);
+  opacity: 0; pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.gp-marker-chip strong { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; }
+.gp-marker-chip span { font-size: 10px; color: rgba(255,255,255,.6); }
+.gp-marker.is-active .gp-marker-dot { width: 14px; height: 14px; background: #7fd1ae; }
+.gp-marker.is-active .gp-marker-halo { border-color: #7fd1ae; animation-duration: 1.4s; }
+/* Reference layout: every marker label is visible (small dark pill). */
+.gp-marker-chip { opacity: 1; transform: translate(-50%, 0); }
+.gp-marker.is-active .gp-marker-chip, .gp-marker:hover .gp-marker-chip, .gp-marker:focus-visible .gp-marker-chip { transform: translate(-50%, 0); }
+/* Greece/Türkiye markers are geographically close — offset Greece's chip left. */
+.gp-marker[data-id="greece"] .gp-marker-chip { transform: translate(-82%, 0); }
+@keyframes gp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.gp-slide-progress { transform-origin: left; animation: gp-progress 6s linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .gp-marker-halo { animation: none; opacity: 0; }
+}
+@media (max-width: 639px) {
+  .gp-marker-chip { padding: 4px 8px; }
+  .gp-marker-chip strong { font-size: 9px; }
+  .gp-marker-chip span { font-size: 9px; }
+}
+
 
 .ax-vertical-label {
   writing-mode: vertical-rl;

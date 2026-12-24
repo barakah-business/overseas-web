@@ -130,13 +130,6 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
               >
                 <Search className="h-4 w-4" />
               </button>
-              <button
-                onClick={() => openInquiry({ subject: 'Partnerships' })}
-                className="hidden min-h-[44px] min-w-0 items-center gap-1.5 text-center text-sm font-bold uppercase leading-tight tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
-              >
-                Become a Partner
-                <ArrowUpRight className="h-3.5 w-3.5 text-brand-teal" />
-              </button>
               {/* Visible from 768px up (below that it lives in the mobile drawer). No fixed
                   height/width: padding + min-height from .ax-btn, 14px fluid label. */}
               <button

@@ -88,18 +88,20 @@ export const markets: Market[] = [
     id: 'greece',
     label: 'Greece',
     slug: 'greece',
-    status: 'coming-soon',
+    // Live since 2026-12-24 per client instruction. No cities supplied yet —
+    // do not invent coverage; city list stays empty until confirmed.
+    status: 'live',
     cities: [],
     summary:
-      'Coming soon — selected opportunities in Greece will be published once local partner coverage and inventory are confirmed.',
+      'Explore selected opportunities in Greece, with local partner coverage and inventory confirmed on enquiry.',
     heroImage: img('photo-1613395877344-13d4a8e0d49e'),
-    panelEyebrow: 'Greece — Coming Soon',
+    panelEyebrow: 'Greece — Islands & Mainland Markets',
     panelCopy:
-      'Selected opportunities in Greece will be published once local partner coverage and inventory are confirmed. No cities are listed yet.',
-    ctaLabel: 'Register Interest',
+      'Explore selected locations in Greece where current listings are available through local partner coverage. Cities and availability are confirmed on enquiry.',
+    ctaLabel: 'Explore Greece',
     lat: 37.9838,
     lng: 23.7275,
-    note: 'Greece — coming soon. Cities and availability confirmed on enquiry.',
+    note: 'Greece — selected locations with current availability confirmed on enquiry.',
   },
 ];
 
