@@ -94,10 +94,10 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
         <div onMouseLeave={scheduleCloseMega}>
           {/* flex-wrap + min-height (not fixed height): at 200% text zoom the row
               wraps instead of compressing buttons below their label width. */}
-          <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 md:min-h-[84px]">
+          <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 md:min-h-[84px] min-[1440px]:gap-x-5">
             <Logo className="h-9 shrink-0 sm:h-11" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-4 min-[1280px]:flex min-[1680px]:gap-7">
+            <nav aria-label="Primary" className="hidden items-center gap-3 min-[1280px]:flex min-[1440px]:gap-5 min-[1680px]:gap-4">
               {siteConfig.nav.map((link) =>
                 'mega' in link && link.mega ? (
                   <a
@@ -141,7 +141,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
                   height/width: padding + min-height from .ax-btn, 14px fluid label. */}
               <button
                 onClick={() => openInquiry()}
-                className="ax-btn ax-btn-brand hidden min-w-0 px-5 text-sm leading-tight min-[768px]:inline-flex"
+                className="ax-btn ax-btn-brand hidden min-w-0 px-4 text-sm leading-tight min-[768px]:inline-flex min-[1440px]:px-5"
               >
                 Speak to an Advisor
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />

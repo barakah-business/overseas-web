@@ -299,7 +299,9 @@ html.no-preloader [data-preloader] { display: none !important; }
   padding-block: .85rem; /* ≥44px touch height in the desktop bar */
 }
 @media (min-width: 1680px) {
-  .ax-nav-link { font-size: .78rem; letter-spacing: .18em; }
+  /* Modest bump only: the previous .78rem/.18em version inflated the nav
+     ~85px and (with the ≥1920px partner link) wrapped the header row. */
+  .ax-nav-link { font-size: .75rem; letter-spacing: .14em; }
 }
 /* Hit-area width for short labels (e.g. "Home" at 38px) without layout change */
 .ax-nav-link::before {

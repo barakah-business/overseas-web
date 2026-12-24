@@ -108,7 +108,9 @@ body {
   width: 100%;
 }
 @media (min-width: 1024px) { .ax-container { padding-inline: 2rem; } }
-@media (min-width: 1280px) { .ax-container { padding-inline: 5rem; } }
+/* 5rem gutters start at 1440px, not 1280px: at 1280–1439 the wide padding
+   left the header row ~1px of slack and it wrapped (1312px report). */
+@media (min-width: 1440px) { .ax-container { padding-inline: 5rem; } }
 
 /* Touch / small screens: NO backdrop-filter anywhere */
 @media (pointer: coarse), (max-width: 1279px) {
