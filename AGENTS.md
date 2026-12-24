@@ -4,7 +4,7 @@
 
 ## Project summary
 
-Website for **Overseas Property & Business Consultants**, an international property & business advisory. Four live markets (**Türkiye, Dubai, UAE, United Kingdom**) plus **Greece (coming-soon, no cities, no properties)**. Premium advisory site (property listings, destinations, insights, enquiry forms) with a Payload CMS at `/admin` and a forms dashboard for submissions. Do not redesign the frontend; preserve the locked homepage section order and motion system.
+Website for **Overseas Property & Business Consultants**, an international property & business advisory. Four live markets (**Türkiye, UAE, United Kingdom, Greece**; Greece has no cities supplied yet). Premium advisory site (property listings, destinations, insights, enquiry forms) with a Payload CMS at `/admin` and a forms dashboard for submissions. Do not redesign the frontend; preserve the locked homepage section order and motion system.
 
 ## Stack
 
@@ -47,7 +47,7 @@ Access shorthand: **A**=admin, **E**=editor, **P**=public. Editors create/edit c
 
 - **users** (Payload auth): `name*`, `role*` (`admin|editor`, default editor). Create/update/delete: A. Read: A+E (assignment lists).
 - **media** (upload, local volume): allowed MIME only — `image/jpeg|png|webp|avif|gif`, `application/pdf` (SVG/HTML/JS/ZIP/executables rejected by hook + Payload restrictions); max size `MAX_UPLOAD_MB` (default 25MB) enforced in `beforeValidate`; stored filenames are Payload-generated (path separators/illegal chars stripped, de-duplicated). `alt*`, `caption`. Read P; create/update A+E; delete A. Image sizes: thumbnail/card/hero.
-- **markets (Countries in admin)**: `label*`, `slug*` unique, `status*` (`live|coming-soon`), `cities[]` (empty for coming-soon), `summary*`, `heroImage`→media, `heroImageUrl` (seed fallback), `panelEyebrow*`, `panelCopy*`, `ctaLabel*`, `lat*`, `lng*`, `note`, `order*`, `inventoryCount?` (only when verified — UI renders nothing otherwise). Read P(published)/A+E.
+- **markets (Countries in admin)**: `label*`, `slug*` unique, `cities[]`, `summary*`, `heroImage`→media, `heroImageUrl` (seed fallback), `panelEyebrow*`, `panelCopy*`, `ctaLabel*`, `lat*`, `lng*`, `note`, `order*`, `inventoryCount?` (only when verified — UI renders nothing otherwise). Read P(published)/A+E.
 - **cities**: `name*`, `slug*` (unique per country, hook + compound index), `country*`→markets, `isActive` default true, `order`. Deactivating a city hides its properties publicly without changing their status. Delete blocked while properties reference it.
 - **properties** (drafts+preview): `title*`, `slug*` unique, `market*`→markets (Country), `city` text (legacy/fallback), `cityRel`→cities (must belong to the market), `district`, `country*`, `isActive` default true (deactivate hides publicly), `deletedAt` (soft delete; Remove action, restorable), `propertyType*` enum (Residential | Waterfront & Lifestyle | Luxury | Commercial | Off-Plan & New Launches | Rental Investment), `stage*` enum (New Launches | Off-Plan | Under Development | Ready to Move | Completed | Resale), `priceFrom?`, `currency?` (AED|GBP|TRY|EUR|USD), `priceOnRequest` default true, `unitMix*`, `areaRange*`, `summary*`, `images[]`{image→media,imageUrl,alt} (1st primary, 2nd hover), `sellerOrDeveloper`, `lastVerifiedAt` date, `sourceStatus*` (verified|subject-to-confirmation), `isPlaceholder`, `featured`.
 - **categories**: `title*`, `description*`, `image`→media, `imageUrl`, `order*` (6).
@@ -62,10 +62,9 @@ Access shorthand: **A**=admin, **E**=editor, **P**=public. Editors create/edit c
 
 ### Enforced rules (collection hooks in `src/collections/`)
 
-- **Greece**: slug `greece` ⇒ status forced `coming-soon`, `cities=[]`; any coming-soon market has no cities; **no property may reference a coming-soon/Greece market** (validated on write + filtered on read). Read-side also forces Greece cities empty.
+- **Greece**: live like every other market; `cities=[]` until cities are supplied (city list derives from the Cities collection / seed data, nothing invented).
 - **Prices**: verified `priceFrom`+`currency` XOR `priceOnRequest=true` — never both.
 - `priceOnRequest=false` + no `lastVerifiedAt` ⇒ `sourceStatus` must be `subject-to-confirmation`.
-- Query layer excludes coming-soon markets from property filters/listings.
 
 ## Env vars (see `.env.example`; set service-level in Coolify, never commit)
 
@@ -146,7 +145,7 @@ Existing conventions are locked: `lib/motion.ts` (WAAPI spring helpers), `Reveal
 
 ## Copy guardrails
 
-No developer language in UI copy. No fabricated figures/prices/offices/partners/testimonials. Greece = coming-soon everywhere. **No “Broker Portal”/“Partner Login” UI** (none exists). `[XX]+` stat placeholders remain visible-as-placeholders in `data/stats.ts` contracts only — never rendered as numbers. Placeholder records stay flagged `isPlaceholder` (dev banner `NEXT_PUBLIC_PLACEHOLDER_BANNER`).
+No developer language in UI copy. No fabricated figures/prices/offices/partners/testimonials. Greece is live everywhere (no cities supplied yet). **No “Broker Portal”/“Partner Login” UI** (none exists). `[XX]+` stat placeholders remain visible-as-placeholders in `data/stats.ts` contracts only — never rendered as numbers. Placeholder records stay flagged `isPlaceholder` (dev banner `NEXT_PUBLIC_PLACEHOLDER_BANNER`).
 
 ## Known gaps (client input still missing)
 
@@ -161,6 +160,8 @@ Founder name/quote · verified statistics ([XX]+ definitions in `data/stats.ts`)
 
 ## Changelog
 
+- 2026-12-24 — Hero compact at short viewports (1360×768 report): at `max-height ≤840px` only, hero H1 drops to `clamp(2.25rem,4vw,3.25rem)` (globals.css), hero CTAs shrink to 2.75rem/no-wrap (components.css), and Hero.tsx tightens top/bottom padding, grid gap, margins, paragraph width/size and bottom-bar height — all three CTAs now fit one row and the bottom bar is fully visible at 1360×768 (verified by Playwright screenshot `screenshots/after/hero-1360x768-compact.png`). Tall viewports unchanged.
+- 2026-12-24 — Coming Soon removed site-wide (per client instruction): the market `status` concept is deleted end to end — `MarketStatus`/`status` dropped from `data/markets.ts` + `lib/siteTypes.ts`, the `status` select + coming-soon city/property validation removed from the Markets/Properties collections, read-side exclusion removed in `src/server/queries.ts` (legacy DB values are ignored, so a stored coming-soon Greece record now renders live with no DB flip needed), and every UI branch unwrapped (Hero bottom bar, MarketSelector/MarketCard, destinations index + detail notice, PropertyListing/News disabled chips, Careers location select, sitemap priority, expertise meta copy, search subtitle). Stray `data/markets.ts.bak` deleted. Hero keeps its neutral grey video overlay for text readability.
 - 2026-12-24 — Contact country codes on `feat/contact-country-code` (pending approval): `CountryCodePicker` expanded from 37 to the full international dial list (~240 entries, searchable by name/ISO/dial); Contact form defaults to India (+91) — enquiry modal picker default unchanged (GB). Contact page WhatsApp channel now uses the shared green `WhatsAppButton` pill like the homepage.
 - 2026-12-24 — Global Presence globe replaces Our Destinations (`feat/mobile-header-home-footer`, still unmerged) + Greece goes live: new `GlobalPresence` section (sticky textured 3D globe left, scrollable country list right) fed by existing `getMarkets()`/`getProperties()` props — counts and ongoing/completed derived from property stages at render, hub = most-projects country used silently as arc origin (no HQ claim), no km/flags (absent in data). Globe (`components/Globe.tsx`, plain three, code-split via next/dynamic) auto-rotates slowly per client spec (paused on hover/drag/focus; reduced-motion disables), drag with inertia that never hijacks vertical scroll, row hover/focus rotates to the country. Textures self-hosted in `public/textures/` (NASA Blue Marble derivatives via three.js examples; regenerate with `scripts/fetch-globe-textures.mjs`), poster shown until first frame. Greece: slug-specific coming-soon locks removed from queries/collections/data — Greece is a live market (no cities supplied yet); **live DB still needs its status flipped to Live in Payload admin** (or re-seed) because the stored record remains coming-soon until edited. “Become a Partner” removed from the header (drawer retained).
 - 2026-12-24 — Mobile-first header/home/footer pass on `feat/mobile-header-home-footer` (NOT merged — awaiting client approval): full header restored per client correction (inline nav + search + “Speak to an Advisor” CTA from **1240px** up, MENU/CLOSE three-line button below 1240px opening the full-screen menu; Partnerships removed from `siteConfig.nav`); Logo gains a nowrap “PROPERTY & BUSINESS CONSULTANTS” tagline under the wordmark (header, drawer, footer); Greece market card now links “Explore Greece” like other markets (badge removed; `/destinations/greece` exists and renders its coming-soon detail page); SpaceGlobeTour restored to the earlier full-screen cover-globe design from git history (8ad56f6) with auto-tour removed — globe never rotates on its own, country changes only on user action (tab-design rendering improvements retained); AssetPanels closed-label pill darkened (.68) with heavier type; footer gains Contact Us link, legal-stub text removed (links kept), and “Developed & Maintained by **BMA**” credit linking bluemonkey.agency.

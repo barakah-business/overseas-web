@@ -4,7 +4,7 @@
  * Runtime values come from src/server/queries.ts (Payload Local API,
  * falling back to the /data seed source only before the DB is seeded).
  */
-export type { Market, MarketStatus } from '@/data/markets';
+export type { Market } from '@/data/markets';
 export type { PropertyOpportunity, PropertyCategory, PropertySourceStatus } from '@/data/properties';
 export type { CategoryInfo } from '@/data/categories';
 export type { ServiceDiscipline } from '@/data/services';

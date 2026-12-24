@@ -26,7 +26,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 
 const TITLE = 'Our Expertise | Overseas Property & Business Consultants';
 const DESCRIPTION =
-  'Explore international property advisory from Overseas Property & Business Consultants — property advisory, acquisition and sales support, investment assessment and ownership coordination across Türkiye, the UAE and the United Kingdom, with Greece coming soon.';
+  'Explore international property advisory from Overseas Property & Business Consultants — property advisory, acquisition and sales support, investment assessment and ownership coordination across Türkiye, the UAE, the United Kingdom and Greece.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,8 +48,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Service + BreadcrumbList JSON-LD. areaServed lists only the live markets;
- * Greece is named as coming soon in the description, not claimed as served.
+ * Service + BreadcrumbList JSON-LD. areaServed lists the live markets.
  */
 function buildJsonLd(serviceTypes: string[]) {
   return {

@@ -15,8 +15,7 @@ import AdvisorCTA from './AdvisorCTA';
  * filter resets the "load more" limit.
  *
  * Guardrails:
- *  - Greece is 'coming-soon' in @/data/markets: its chip is disabled and
- *    a hand-edited ?destination=greece is ignored (falls back to All).
+ *  - Unknown destination values are ignored (falls back to All).
  *  - Unknown stage/type/city values are dropped, not matched loosely;
  *    a city from another destination is likewise dropped.
  *  - No counts are rendered anywhere (no CMS count query exists), and
@@ -101,8 +100,7 @@ function FilterGroup({
 }
 
 export default function PropertyListing({ params, properties, markets, categories }: { params: PropertyFilterParams; properties: PropertyOpportunity[]; markets: Market[]; categories: CategoryInfo[] }) {
-  const liveDestinations = markets.filter((m) => m.status === 'live');
-  const comingSoonDestinations = markets.filter((m) => m.status === 'coming-soon');
+  const liveDestinations = markets;
   const filters = parseFilters(params, liveDestinations, categories, properties);
   const limit = Math.max(PAGE_SIZE, Number(params.limit) || 0);
   const hasActiveFilters = Boolean(filters.stage || filters.destination || filters.type || filters.city);
@@ -161,16 +159,6 @@ export default function PropertyListing({ params, properties, markets, categorie
               >
                 {m.label}
               </Link>
-            ))}
-            {comingSoonDestinations.map((m) => (
-              <span
-                key={m.id}
-                aria-disabled="true"
-                title={`${m.label} — Coming soon`}
-                className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-full border border-dashed border-[var(--line)] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2/60"
-              >
-                {m.label} — Coming soon
-              </span>
             ))}
           </FilterGroup>
 

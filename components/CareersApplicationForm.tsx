@@ -25,7 +25,7 @@ export default function CareersApplicationForm({ markets }: { markets: Market[] 
   const [errors, setErrors] = useState<Errors>({});
   const [reference, setReference] = useState('');
   const [country, setCountry] = useState<CountryCode>({ iso: 'GB', name: 'United Kingdom', dial: '+44' });
-  const [location, setLocation] = useState(markets.find((m) => m.status === 'live')?.id ?? '');
+  const [location, setLocation] = useState(markets[0]?.id ?? '');
   const [consent, setConsent] = useState(false);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -184,8 +184,8 @@ export default function CareersApplicationForm({ markets }: { markets: Market[] 
               className="ax-field appearance-none pe-10"
             >
               {markets.map((m) => (
-                <option key={m.id} value={m.id} disabled={m.status === 'coming-soon'}>
-                  {m.status === 'coming-soon' ? `${m.label} — coming soon` : m.label}
+                <option key={m.id} value={m.id}>
+                  {m.label}
                 </option>
               ))}
             </select>

@@ -55,7 +55,7 @@ const startSchema = z.object({
 
 async function buildContext(): Promise<ChatContext> {
   const [markets, properties] = await Promise.all([getMarkets(), getProperties()]);
-  const live = markets.filter((m) => m.status === 'live');
+  const live = markets;
   const citiesByCountry: Record<string, string[]> = {};
   for (const m of live) {
     const cities = [...new Set(properties.filter((p) => p.marketId === m.id).map((p) => p.city))].sort();

@@ -1,11 +1,8 @@
-export type MarketStatus = 'live' | 'coming-soon';
-
 export interface Market {
   id: string;
   label: string;
   slug: string;
-  status: MarketStatus;
-  /** Cities cleared for publication. Greece is coming-soon and lists none. */
+  /** Cities cleared for publication. Greece lists none yet. */
   cities: string[];
   summary: string;
   heroImage: string;
@@ -28,8 +25,7 @@ const img = (id: string) =>
   `https://images.unsplash.com/${id}?q=80&w=1800&auto=format&fit=crop`;
 
 /**
- * Advisory markets. Status is 'live' or 'coming-soon' (Greece is
- * coming-soon and publishes no cities yet).
+ * Advisory markets (all live; Greece publishes no cities yet).
  * H03 card copy and H05 panel copy are verbatim from PAGE 01.
  */
 export const markets: Market[] = [
@@ -37,7 +33,6 @@ export const markets: Market[] = [
     id: 'turkiye',
     label: 'Türkiye',
     slug: 'turkiye',
-    status: 'live',
     cities: ['Istanbul', 'Antalya', 'Bodrum', 'Izmir/Urla', 'Ankara'],
     summary:
       'Explore city apartments, coastal residences, villas and selected commercial opportunities across Istanbul, Antalya, Bodrum and other inventory-backed locations.',
@@ -54,7 +49,6 @@ export const markets: Market[] = [
     id: 'uae',
     label: 'UAE',
     slug: 'uae',
-    status: 'live',
     cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah', 'Ajman', 'Fujairah'],
     summary:
       'Explore selected opportunities in Dubai, Abu Dhabi, Sharjah, Ras Al Khaimah and other Emirates where local partner coverage and inventory are available.',
@@ -71,7 +65,6 @@ export const markets: Market[] = [
     id: 'united-kingdom',
     label: 'United Kingdom',
     slug: 'united-kingdom',
-    status: 'live',
     cities: ['London', 'Manchester', 'Birmingham', 'Liverpool', 'Leeds', 'Nottingham'],
     summary:
       'Explore residential, buy-to-let, student accommodation and commercial property opportunities in London and selected regional cities.',
@@ -90,7 +83,6 @@ export const markets: Market[] = [
     slug: 'greece',
     // Live since 2026-12-24 per client instruction. No cities supplied yet —
     // do not invent coverage; city list stays empty until confirmed.
-    status: 'live',
     cities: [],
     summary:
       'Explore selected opportunities in Greece, with local partner coverage and inventory confirmed on enquiry.',
@@ -117,5 +109,5 @@ export const tourMarkets: Market[] = [
 /** Globe markers (same four destinations; no separate Dubai marker). */
 export const globeMarkets: Market[] = tourMarkets;
 
-export const availableMarkets = markets.filter((m) => m.status === 'live');
+export const availableMarkets = markets;
 export const marketById = (id: string) => markets.find((m) => m.id === id);

@@ -6,8 +6,8 @@ type MarketCardProps = {
 };
 
 /**
- * Shared market card — label, live/coming-soon status, cities,
- * summary, hero image and the market panel copy.
+ * Shared market card — label, cities, summary, hero image and
+ * the market panel copy.
  */
 export default function MarketCard({ market }: MarketCardProps) {
   return (
@@ -18,15 +18,7 @@ export default function MarketCard({ market }: MarketCardProps) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em]">
           <span className="rounded-full bg-[var(--card)] px-2.5 py-1 text-ink">{market.label}</span>
-          <span
-            className={
-              market.status === 'coming-soon'
-                ? 'rounded-full bg-[#B03A2E]/10 px-2.5 py-1 text-[#B03A2E]'
-                : 'rounded-full bg-[#0E9B78]/10 px-2.5 py-1 text-[#0E9B78]'
-            }
-          >
-            {market.status === 'coming-soon' ? 'Coming soon' : 'Live'}
-          </span>
+          <span className="rounded-full bg-[#0E9B78]/10 px-2.5 py-1 text-[#0E9B78]">Live</span>
         </div>
         <h3 className="font-display text-xl font-light leading-snug text-ink">{market.label}</h3>
         <p className="text-sm text-ink-2">

@@ -145,15 +145,11 @@ function mapMarket(d: Doc): Market {
     ? citiesRaw.map((c) => (typeof c === 'string' ? c : str((c as Doc)?.city))).filter(Boolean)
     : [];
   const slug = str(d.slug);
-  // Coming-soon markets publish no cities (read-side defence in depth).
-  // Greece went live 2026-12-24 per client instruction — no slug-specific rules.
-  const comingSoon = d.status === 'coming-soon';
   return {
     id: slug || str(d.id),
     label: str(d.label),
     slug,
-    status: comingSoon ? 'coming-soon' : d.status === 'coming-soon' ? 'coming-soon' : 'live',
-    cities: comingSoon ? [] : cities,
+    cities,
     summary: str(d.summary),
     heroImage: mediaUrl(d.heroImage, d.heroImageUrl),
     panelEyebrow: str(d.panelEyebrow),
@@ -285,7 +281,6 @@ export async function getMarkets(): Promise<Market[]> {
       }
       const rawBySlug = new Map((res.docs as Doc[]).map((d) => [str(d.slug), str(d.id)]));
       for (const m of docs) {
-        if (m.status === 'coming-soon') continue;
         const cid = rawBySlug.get(m.slug);
         const cities = cid ? byCountry.get(cid) : undefined;
         if (cities?.length) {
@@ -335,12 +330,10 @@ export async function getProperties(filters: PropertyFilters = {}): Promise<Prop
     });
     return (res.docs as Doc[]).map(mapProperty);
   }, (v) => v.length === 0);
-  // Greece coming-soon: never surface Greece properties in filters/listings.
   const markets = await getMarkets();
-  const comingSoonIds = new Set(markets.filter((m) => m.status === 'coming-soon').map((m) => m.id));
   // Hidden publicly: deactivated properties, soft-deleted, inactive-city properties.
   let out = all.filter(
-    (p) => !comingSoonIds.has(p.marketId) && p.isActive !== false && !p.deletedAt && p.cityIsActive !== false,
+    (p) => p.isActive !== false && !p.deletedAt && p.cityIsActive !== false,
   );
   const alias = (s: string) => (s === 'dubai' ? 'uae' : s);
   const mid = filters.marketId;
@@ -512,7 +505,7 @@ export async function getSearchIndex(): Promise<SearchEntry[]> {
       id: `market-${m.slug}`,
       kind: 'Market',
       title: m.label,
-      subtitle: m.cities.length ? m.cities.join(' · ') : 'Coming soon — cities and availability confirmed on enquiry',
+      subtitle: m.cities.length ? m.cities.join(' · ') : 'Cities and availability confirmed on enquiry',
       href: `/destinations/${m.slug}`,
       image: m.heroImage || undefined,
     })),

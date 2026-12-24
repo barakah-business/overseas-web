@@ -1,28 +1,13 @@
-import type { CollectionConfig, FieldHook } from 'payload';
+import type { CollectionConfig } from 'payload';
 import { publicReadPublished, isAdminOrEditor } from './access';
 import { afterChangeRevalidate, afterDeleteRevalidate } from './hooks';
-
-/**
- * Coming-soon rule (enforced here, not just in the UI):
- * any market with status "coming-soon" must have cities = [].
- * (Greece went live 2026-12-24 per client instruction; the former
- * Greece-specific status lock was removed.)
- */
-const enforceComingSoonCities: FieldHook = ({ data, value }) => {
-  if (String(data?.status ?? '') === 'coming-soon') {
-    if (Array.isArray(value) && value.length > 0) {
-      throw new Error('A coming-soon market must not list cities.');
-    }
-  }
-  return value;
-};
 
 export const Markets: CollectionConfig = {
   slug: 'markets',
   // Display-only rename: the collection/URLs stay "markets"; in the admin
   // this is the Country level of Country -> City -> Property.
   labels: { singular: 'Country', plural: 'Countries' },
-  admin: { useAsTitle: 'label', defaultColumns: ['label', 'slug', 'status', 'order'], group: 'Countries & Cities' },
+  admin: { useAsTitle: 'label', defaultColumns: ['label', 'slug', 'order'], group: 'Countries & Cities' },
   access: { read: publicReadPublished, create: isAdminOrEditor, update: isAdminOrEditor, delete: isAdminOrEditor },
   hooks: {
     afterChange: [afterChangeRevalidate('markets')],
@@ -32,17 +17,10 @@ export const Markets: CollectionConfig = {
     { name: 'label', type: 'text', required: true, index: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { description: 'Stable id used by the frontend (e.g. turkiye, greece). Do not rename after seeding.' } },
     {
-      name: 'status', type: 'select', required: true, defaultValue: 'live', index: true,
-      options: [
-        { label: 'Live', value: 'live' },
-        { label: 'Coming soon', value: 'coming-soon' },
-      ],
-    },
-    {
       // Legacy city list, kept for seed/fallback data. Managed via the Cities
       // collection now; the public site derives city lists from active Cities
       // when present (see src/server/queries.ts getMarkets).
-      name: 'cities', type: 'array', label: 'Cities (managed in Cities collection)', hooks: { beforeChange: [enforceComingSoonCities] },
+      name: 'cities', type: 'array', label: 'Cities (managed in Cities collection)',
       admin: { disabled: true, description: 'Managed in the Cities collection (grouped by country). Kept for seed/fallback parity only.' },
       fields: [{ name: 'city', type: 'text', required: true }],
     },

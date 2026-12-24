@@ -111,7 +111,6 @@ async function main() {
     const id = await upsertBySlug(payload, 'markets', 'slug', m.slug, {
       label: m.label,
       slug: m.slug,
-      status: m.status,
       cities: m.slug === 'greece' ? [] : m.cities.map((city) => ({ city })),
       summary: m.summary,
       heroImageUrl: m.heroImage,

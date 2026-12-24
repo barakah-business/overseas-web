@@ -17,8 +17,8 @@ import AdvisorCTA from '@/components/AdvisorCTA';
  * panelCopy verbatim), contract cities only, market properties, a marked
  * dossier placeholder (no verified dossier content has been supplied —
  * no legal/tax/visa text is invented), market insights, CTA band and the
- * global disclaimer. Greece (coming-soon) renders hero + notice + CTA
- * only: no cities, properties, insights or dossier.
+ * global disclaimer. Markets with no cities/properties yet render the
+ * same template; the properties section shows its empty state.
  *
  * Dubai ⇄ UAE: each page cross-links to the other and neither duplicates
  * the other's cities, properties or insights.
@@ -83,7 +83,6 @@ export default async function DestinationDetailPage({
   if (!market) notFound();
   const propertiesByMarket = (id: string) => allProperties.filter((p) => p.marketId === id);
 
-  const comingSoon = market.status === 'coming-soon';
   const title = `${market.label} Property | Overseas Property & Business Consultants`;
 
   const jsonLd = {
@@ -112,7 +111,7 @@ export default async function DestinationDetailPage({
   };
 
   const marketProperties = propertiesByMarket(market.id);
-  const insights = comingSoon ? [] : news.filter((n) => n.marketIds.includes(market.id));
+  const insights = news.filter((n) => n.marketIds.includes(market.id));
   const crossLink = CROSS_LINK[market.id];
 
   return (
@@ -146,35 +145,16 @@ export default async function DestinationDetailPage({
             {market.label} — <em className="italic text-[#7FD1AE]">{panelSubhead(market)}</em>
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">{market.panelCopy}</p>
-          {comingSoon ? null : (
-            <div className="mt-8 flex flex-wrap gap-3 [&>button]:w-auto">
-              <Link href={`/properties?destination=${market.id}`} className="ax-btn ax-btn-brand">
-                View Market Properties <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <AdvisorCTA />
-            </div>
-          )}
+          <div className="mt-8 flex flex-wrap gap-3 [&>button]:w-auto">
+            <Link href={`/properties?destination=${market.id}`} className="ax-btn ax-btn-brand">
+              View Market Properties <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <AdvisorCTA />
+          </div>
         </div>
       </section>
 
-      {comingSoon ? (
-        /* Greece: coming-soon notice + advisor CTA only */
-        <section className="bg-paper px-6 py-24 md:py-32">
-          <div className="ax-container">
-            <div className="rounded-[16px] border border-dashed border-[var(--line)] bg-paper-2 px-6 py-14 text-center md:px-12">
-              <p className="ax-eyebrow text-brand-blue-deep">COMING SOON</p>
-              <h2 className="mx-auto mt-5 max-w-2xl font-display text-[30px] font-light leading-snug text-ink">
-                {market.label} — <em className="italic text-brand-teal">Coming Soon</em>
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl leading-relaxed text-ink-2">{market.summary}</p>
-              <div className="mt-8 flex justify-center">
-                <AdvisorCTA />
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : (
-        <>
+      <>
           {/* 3) Cities & coverage — contract cities only */}
           <section className="bg-paper py-20 md:py-28" aria-labelledby="cities-title">
             <div className="ax-container">
@@ -348,8 +328,7 @@ export default async function DestinationDetailPage({
               </p>
             </div>
           </section>
-        </>
-      )}
+      </>
     </>
   );
 }

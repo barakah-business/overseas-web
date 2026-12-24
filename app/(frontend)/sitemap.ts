@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...markets.map((m) => ({
       url: `${base}/destinations/${m.slug}`,
       changeFrequency: 'weekly' as const,
-      priority: m.status === 'coming-soon' ? 0.4 : 0.8,
+      priority: 0.8,
     })),
     ...properties.map((p) => ({
       url: `${base}/properties/${p.slug}`,

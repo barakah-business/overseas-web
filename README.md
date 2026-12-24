@@ -112,7 +112,7 @@ npm run seed                 # /data -> MongoDB (records flagged isPlaceholder)
 FIRST_ADMIN_EMAIL=you@example.com FIRST_ADMIN_PASSWORD='…' npm run create-admin
 ```
 
-Production (Coolify): services are `app` + `mongo` in `docker-compose.coolify.yml`, with `media-data`/`mongo-data`/`backups-data` volumes (see guide in `AGENTS.md` for domains, healthchecks, scheduled backups and redeploy). Forms submit via Server Actions (Zod → honeypot → rate-limit → reCAPTCHA v3 → `FormSubmissions` → email notification → ticket number) and land in the `/admin/form-submissions` dashboard (filter/assign/status/CSV export). Greece remains coming-soon (no cities, no properties — enforced in the CMS schema).
+Production (Coolify): services are `app` + `mongo` in `docker-compose.coolify.yml`, with `media-data`/`mongo-data`/`backups-data` volumes (see guide in `AGENTS.md` for domains, healthchecks, scheduled backups and redeploy). Forms submit via Server Actions (Zod → honeypot → rate-limit → reCAPTCHA v3 → `FormSubmissions` → email notification → ticket number) and land in the `/admin/form-submissions` dashboard (filter/assign/status/CSV export). Greece is live with no cities supplied yet (city/property availability is confirmed on enquiry).
 
 ## Database: migrations & seeding
 

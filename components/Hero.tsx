@@ -224,11 +224,11 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
       <div className="ax-hero-shade-bottom absolute inset-0" aria-hidden="true" />
 
       {/* Copy */}
-      <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14 [@media(max-height:840px)]:pb-6 [@media(max-height:840px)]:pt-36">
-        <div ref={copyRef} className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14 [@media(max-height:840px)]:pb-4 [@media(max-height:840px)]:pt-10">
+        <div ref={copyRef} className="grid items-center gap-12 lg:grid-cols-12 [@media(max-height:840px)]:gap-8">
           <div className="lg:col-span-7">
             <p className="ax-hero-fade ax-eyebrow text-[#7FD1AE]">{brand.heroEyebrow}</p>
-            <h1 aria-label={brand.heroTitle} className="ax-h1 mt-6 font-display font-light leading-[1.04] tracking-[-0.01em] text-[#f5f2ec]">
+            <h1 aria-label={brand.heroTitle} className="ax-h1 mt-6 font-display font-light leading-[1.04] tracking-[-0.01em] text-[#f5f2ec] [@media(max-height:840px)]:mt-3">
               <span aria-hidden="true">
                 {words.map((w, i) => (
                   <span key={i} className="ax-hero-word" style={{ "--i": i } as React.CSSProperties}>
@@ -238,8 +238,8 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
                 ))}
               </span>
             </h1>
-            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{brand.heroBody}</p>
-            <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3">
+            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg [@media(max-height:840px)]:mt-3 [@media(max-height:840px)]:max-w-2xl [@media(max-height:840px)]:text-base">{brand.heroBody}</p>
+            <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3 [@media(max-height:840px)]:mt-5 [@media(max-height:840px)]:flex-nowrap">
               <Link
                 ref={magnetRef}
                 href="/properties"
@@ -269,27 +269,22 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
 
       {/* Bottom bar */}
       <div className="relative z-10 border-t border-white/15 bg-night/35 backdrop-blur-md">
-        <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3">
+        <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3 [@media(max-height:840px)]:min-h-[52px] [@media(max-height:840px)]:py-2">
           <nav aria-label="Featured destinations" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Destinations</span>
             {markets.map((m) => (
               <a
                 key={m.id}
-                href={m.status === "coming-soon" ? "/destinations" : `/destinations/${m.slug}`}
+                href={`/destinations/${m.slug}`}
                 onClick={(e) => {
-                  if (m.status !== "coming-soon") {
-                    e.preventDefault();
-                    window.dispatchEvent(new CustomEvent("ax:filter-market", { detail: m.id }));
-                    const el = document.getElementById("properties");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                  }
+                  e.preventDefault();
+                  window.dispatchEvent(new CustomEvent("ax:filter-market", { detail: m.id }));
+                  const el = document.getElementById("properties");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
                 className="group inline-flex min-h-[44px] items-center text-[13px] font-medium text-white/85 transition-colors hover:text-[#7FD1AE]"
               >
-                <span className="link-line">
-                  {m.label}
-                  {m.status === "coming-soon" ? " (Coming soon)" : ""}
-                </span>
+                <span className="link-line">{m.label}</span>
               </a>
             ))}
           </nav>

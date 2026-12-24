@@ -80,6 +80,11 @@ body {
 
 /* TYPE SCALE (unchanged) */
 .ax-h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); }
+/* Short viewports (e.g. 1360×768 laptops): keep the hero copy compact so
+   headline + CTAs + bottom bar fit without wrapping/clipping. */
+@media (max-height: 840px) {
+  .ax-hero-sticky h1.ax-h1 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
+}
 .ax-h2 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
 
 .ax-eyebrow {

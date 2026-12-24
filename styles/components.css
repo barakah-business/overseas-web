@@ -753,6 +753,16 @@
   .ax-hero-sticky .ax-hero-fade {
     text-shadow: 0 1px 22px rgba(11, 31, 42, 0.5);
   }
+  /* Short viewports: slimmer hero CTAs so all three fit on one row. */
+  @media (max-height: 840px) {
+    .ax-hero-sticky .ax-btn {
+      min-height: 2.75rem;
+      padding-inline: 1.15rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+  }
 
   /* Word-by-word hero entrance (waits for preloader-done via .is-ready) */
   .ax-hero-word {

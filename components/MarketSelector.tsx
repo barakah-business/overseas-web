@@ -4,7 +4,7 @@ import type { Market } from '@/lib/siteTypes';
 
 /**
  * H03 — Destination / market selector.
- * Four live cards + Greece coming soon. Copy verbatim from PAGE 01.
+ * Four live destination cards. Copy verbatim from PAGE 01.
  */
 export default function MarketSelector({ markets }: { markets: Market[] }) {
   return (
@@ -32,7 +32,7 @@ export default function MarketSelector({ markets }: { markets: Market[] }) {
                 <p className="text-sm leading-relaxed text-ink-2">{m.summary}</p>
                 <div className="mt-auto pt-6">
                   <Link href={`/destinations/${m.slug}`} className="group/link inline-flex min-h-[44px] items-center gap-2 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep">
-                    <span className="link-line">{m.status === 'coming-soon' ? `Explore ${m.label}` : m.ctaLabel}</span>
+                    <span className="link-line">{m.ctaLabel}</span>
                   </Link>
                 </div>
               </div>

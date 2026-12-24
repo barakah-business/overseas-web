@@ -11,7 +11,7 @@ and is channel-independent — going live means writing one new adapter, not rew
   property type → budget → bedrooms (skipped for Commercial) → timeline → matches →
   book a viewing / request a call / talk to an agent. Back / restart / stop / agent at any point.
 - `src/chat/matching.ts` — ranks **active** properties (`getProperties()` already excludes
-  drafts, deactivated, soft-deleted, inactive-city and coming-soon properties).
+  drafts, deactivated, soft-deleted and inactive-city properties).
   Budget is a soft signal (most prices are on-request, never invented); bedrooms are
   parsed from the `unitMix` text; no exact match → "closest options" fallback.
 - `src/chat/scoring.ts` — transparent hot/warm/cold rules (see file header).

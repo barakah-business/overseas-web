@@ -17,8 +17,7 @@ import { siteConfig } from '@/config/site';
  *  - Regional panels: H05 eyebrow/heading/body verbatim (see
  *    SpaceGlobeTour); panel eyebrow/copy verbatim from the markets
  *    contract (`panelEyebrow` / `panelCopy`, tour order).
- *  - Greece is 'coming-soon' with an empty cities list: no cities, no
- *    property/destination links, CTA rendered disabled.
+ *  - Greece has an empty cities list: no city chips are rendered.
  *  - No counts are shown anywhere on this page.
  */
 
@@ -111,7 +110,6 @@ export default async function DestinationsPage() {
           </h2>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {markets.map((m) => {
-              const comingSoon = m.status === 'coming-soon';
               return (
                 <article
                   key={m.id}
@@ -126,11 +124,6 @@ export default async function DestinationsPage() {
                       className="object-cover transition-transform duration-700 ease-reveal group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F2A]/75 via-black/10 to-transparent" aria-hidden="true" />
-                    {comingSoon ? (
-                      <span className="absolute start-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                        Coming soon
-                      </span>
-                    ) : null}
                     <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                       <h3 className="font-display text-[28px] font-light leading-tight">{m.label}</h3>
                     </div>
@@ -150,22 +143,13 @@ export default async function DestinationsPage() {
                       </ul>
                     ) : null}
                     <div className="mt-auto pt-6">
-                      {comingSoon ? (
-                        <span
-                          aria-disabled="true"
-                          className="inline-flex cursor-not-allowed items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-2/60"
-                        >
-                          Coming soon <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                      ) : (
-                        <Link
-                          href={`/destinations/${m.slug}`}
-                          className="group/link inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep"
-                        >
-                          <span className="link-line">{m.ctaLabel}</span>
-                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" aria-hidden="true" />
-                        </Link>
-                      )}
+                      <Link
+                        href={`/destinations/${m.slug}`}
+                        className="group/link inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep"
+                      >
+                        <span className="link-line">{m.ctaLabel}</span>
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -193,47 +177,30 @@ export default async function DestinationsPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {tourMarkets.map((m) => {
-              const comingSoon = m.status === 'coming-soon';
               return (
                 <article
                   key={m.id}
-                  className={`overflow-hidden rounded-[16px] border border-white/12 bg-white/[0.06] ${
-                    comingSoon ? 'opacity-80' : ''
-                  }`}
+                  className="overflow-hidden rounded-[16px] border border-white/12 bg-white/[0.06]"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image src={m.heroImage} alt={m.label} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F2A]/70 via-transparent to-transparent" aria-hidden="true" />
-                    {comingSoon ? (
-                      <span className="absolute start-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                        Coming soon
-                      </span>
-                    ) : null}
                   </div>
                   <div className="p-6">
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7FD1AE]">{m.panelEyebrow}</p>
                     <h3 className="mt-2 font-display text-[30px] font-light leading-tight">{m.label}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/65">{m.panelCopy}</p>
                     <div className="mt-6">
-                      {comingSoon ? (
-                        <span
-                          aria-disabled="true"
-                          className="inline-flex cursor-not-allowed items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/40"
-                        >
-                          Coming soon <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                      ) : (
-                        <Link
-                          href={`/properties?destination=${m.id}`}
-                          className="group/panel inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7FD1AE]"
-                        >
-                          <span className="link-line">View Market Properties</span>
-                          <ArrowUpRight
-                            className="h-4 w-4 transition-transform group-hover/panel:translate-x-0.5 group-hover/panel:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      )}
+                      <Link
+                        href={`/properties?destination=${m.id}`}
+                        className="group/panel inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7FD1AE]"
+                      >
+                        <span className="link-line">View Market Properties</span>
+                        <ArrowUpRight
+                          className="h-4 w-4 transition-transform group-hover/panel:translate-x-0.5 group-hover/panel:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
                     </div>
                   </div>
                 </article>

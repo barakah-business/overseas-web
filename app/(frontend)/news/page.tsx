@@ -22,8 +22,8 @@ import { cn } from '@/lib/utils';
  *    date/reading-time elements rather than inventing them, and flag
  *    placeholders with the homepage's "Guide in preparation" wording.
  *  - Filters are URL params (?category=…&destination=…, kebab slugs /
- *    market ids) exactly like /properties; Greece is disabled and a
- *    hand-edited ?destination=greece falls back to All. No counts are
+ *    market ids) exactly like /properties; an unknown destination
+ *    falls back to All. No counts are
  *    shown (no CMS count query exists). Article-type and destination
  *    mappings are the editorial slug maps in @/data/news.
  *  - No newsletter block: no real signup endpoint exists, so none is shown.
@@ -128,8 +128,7 @@ export default async function NewsPage({
 }) {
   const params = await searchParams;
   const [news, markets] = await Promise.all([getNews(), getMarkets()]);
-  const liveDestinations = markets.filter((m) => m.status === 'live');
-  const comingSoonDestinations = markets.filter((m) => m.status === 'coming-soon');
+  const liveDestinations = markets;
   const filters = parseFilters(params, liveDestinations.map((m) => m.id));
   const limit = Math.max(PAGE_SIZE, Number(params.limit) || 0);
   const hasActiveFilters = Boolean(filters.category || filters.destination);
@@ -242,16 +241,6 @@ export default async function NewsPage({
                 >
                   {m.label}
                 </Link>
-              ))}
-              {comingSoonDestinations.map((m) => (
-                <span
-                  key={m.id}
-                  aria-disabled="true"
-                  title={`${m.label} — Coming soon`}
-                  className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center rounded-full border border-dashed border-[var(--line)] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-2/60"
-                >
-                  {m.label} — Coming soon
-                </span>
               ))}
             </FilterGroup>
 
