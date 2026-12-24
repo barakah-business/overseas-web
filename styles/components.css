@@ -663,14 +663,14 @@ html.no-preloader [data-preloader] { display: none !important; }
 .ax-panel-img { position: absolute; inset: 0; transform: scale(1.12); transition: transform 1.1s var(--ease); }
 .ax-panel.is-open .ax-panel-img { transform: scale(1); }
 .ax-panel-closed-label {
-  /* Physical left + individual translate/rotate: logical inset-inline-start
-     resolves to `top` under vertical writing-mode, which pinned the label
-     to the panel's edge and clipped the glyphs. Font scales with viewport
-     height so long titles fit short laptop viewports. */
+  /* Left-aligned vertical label (client preference), but positioned with
+     physical `left` + individual `rotate`: logical inset-inline-start
+     resolves to `top` under vertical writing-mode, which clipped glyphs
+     at the edge. Font scales with viewport height so long titles fit
+     short laptop viewports; the label sits fully inside the panel. */
   position: absolute;
-  left: 50%;
+  left: 0.9rem;
   bottom: 1.2rem;
-  translate: -50% 0;
   rotate: 180deg;
   writing-mode: vertical-rl;
   white-space: nowrap;

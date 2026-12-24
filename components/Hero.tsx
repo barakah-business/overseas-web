@@ -222,7 +222,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
 
       {/* Copy */}
       <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14 [@media(max-height:840px)]:pb-6 [@media(max-height:840px)]:pt-36">
-        <div ref={copyRef} className="grid items-start gap-12 lg:grid-cols-12">
+        <div ref={copyRef} className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="ax-hero-fade ax-eyebrow text-[#7FD1AE]">
               {brand.heroEyebrow}
@@ -265,7 +265,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
             </div>
           </div>
 
-          <div className="ax-hero-fade ax-hero-fade-d3 hidden lg:col-span-5 lg:block lg:self-start">
+          <div className="ax-hero-fade ax-hero-fade-d3 hidden lg:col-span-5 lg:block lg:self-center">
             <LaunchRail ready={ready} projects={featuredProperties} />
           </div>
         </div>
