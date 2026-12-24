@@ -79,7 +79,6 @@ export default function MobileDrawer({ open, onClose, markets }: { open: boolean
             <span className="ax-burger-line" />
             <span className="ax-burger-line" />
           </span>
-          <span>Close</span>
         </button>
       </div>
 

@@ -160,7 +160,6 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
                   <span className="ax-burger-line" />
                   <span className="ax-burger-line" />
                 </span>
-                <span>{mobileOpen ? 'Close' : 'Menu'}</span>
               </button>
             </div>
           </div>
