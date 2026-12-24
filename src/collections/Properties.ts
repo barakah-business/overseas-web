@@ -32,10 +32,7 @@ const validateProperty: CollectionBeforeValidateHook = async ({ data, originalDo
   if (marketId && req.payload) {
     const market = await req.payload.findByID({ collection: 'markets', id: marketId, depth: 0 }).catch(() => null);
     if (market && (market as { status?: string }).status === 'coming-soon') {
-      throw new Error('A property cannot reference a coming-soon market (Greece). Properties may only reference live markets.');
-    }
-    if (market && String((market as { slug?: string }).slug ?? '') === 'greece') {
-      throw new Error('Greece is coming-soon: no properties may reference Greece as a market.');
+      throw new Error('A property cannot reference a coming-soon market. Properties may only reference live markets.');
     }
   }
   // City (if linked) must belong to the property's country/market.

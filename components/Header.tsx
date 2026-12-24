@@ -97,7 +97,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
           <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 md:min-h-[84px] min-[1440px]:gap-x-5">
             <Logo className="h-9 shrink-0 sm:h-11" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-3 min-[1280px]:flex min-[1440px]:gap-5 min-[1680px]:gap-4">
+            <nav aria-label="Primary" className="hidden items-center gap-3 min-[1240px]:flex min-[1440px]:gap-5 min-[1680px]:gap-4">
               {siteConfig.nav.map((link) =>
                 'mega' in link && link.mega ? (
                   <a
@@ -125,17 +125,10 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search (press /)"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border p-3 transition-colors"
+                className="hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-full border p-3 transition-colors min-[640px]:flex"
                 style={{ borderColor: 'rgba(150,150,150,.45)' }}
               >
                 <Search className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => openInquiry({ subject: 'Partnerships' })}
-                className="hidden min-h-[44px] min-w-0 items-center gap-1.5 text-center text-sm font-bold uppercase leading-tight tracking-[0.14em] text-ink-2 transition-colors hover:text-brand-blue-deep min-[1920px]:inline-flex"
-              >
-                Become a Partner
-                <ArrowUpRight className="h-3.5 w-3.5 text-brand-teal" />
               </button>
               {/* Visible from 768px up (below that it lives in the mobile drawer). No fixed
                   height/width: padding + min-height from .ax-btn, 14px fluid label. */}
@@ -147,14 +140,19 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </button>
               <button
+                type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
-                className={cn('ax-burger min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[6px] rounded-full border p-3 min-[1280px]:hidden', mobileOpen && 'is-open')}
+                aria-haspopup="dialog"
+                className={cn('ax-burger min-h-[48px] items-center gap-2.5 rounded-full border px-4 py-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep min-[1240px]:hidden', mobileOpen && 'is-open')}
                 style={{ borderColor: 'rgba(150,150,150,.45)' }}
               >
-                <span className="ax-burger-line" />
-                <span className="ax-burger-line" />
+                <span className="flex flex-col gap-[6px]" aria-hidden="true">
+                  <span className="ax-burger-line" />
+                  <span className="ax-burger-line" />
+                  <span className="ax-burger-line" />
+                </span>
               </button>
             </div>
           </div>

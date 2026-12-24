@@ -3,14 +3,14 @@ import Hero from '@/components/Hero';
 import FeaturedOpportunities from '@/components/FeaturedOpportunities';
 import MarketSelector from '@/components/MarketSelector';
 import StatsGlance from '@/components/StatsGlance';
-import SpaceGlobeTour from '@/components/SpaceGlobeTour';
+import GlobalPresence from '@/components/GlobalPresence';
 import FootprintBento from '@/components/FootprintBento';
 import AssetPanels from '@/components/AssetPanels';
 import ExpertiseDisciplines from '@/components/ExpertiseDisciplines';
 import BuyerJourney from '@/components/BuyerJourney';
 import NewsRotator from '@/components/NewsRotator';
 import InvestCTA from '@/components/InvestCTA';
-import { getMarkets, getProperties, getCategories, getServices, getJourneySteps, getNews, getResources, getGlobalSettings, getTourMarkets, getGlobeMarkets } from '@/src/server/queries';
+import { getMarkets, getProperties, getCategories, getServices, getJourneySteps, getNews, getResources, getGlobalSettings } from '@/src/server/queries';
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
  * H12 Closing CTA (footer).
  */
 export default async function HomePage() {
-  const [markets, properties, categories, disciplines, steps, news, resources, settings, tourMarkets, globeMarkets] = await Promise.all([
-    getMarkets(), getProperties(), getCategories(), getServices(), getJourneySteps(), getNews(), getResources(), getGlobalSettings(), getTourMarkets(), getGlobeMarkets(),
+  const [markets, properties, categories, disciplines, steps, news, resources, settings] = await Promise.all([
+    getMarkets(), getProperties(), getCategories(), getServices(), getJourneySteps(), getNews(), getResources(), getGlobalSettings(),
   ]);
   const featuredProperties = properties.filter((p) => p.featured);
   const orgJsonLd = {
@@ -69,7 +69,7 @@ export default async function HomePage() {
         <FeaturedOpportunities properties={properties} /> {/* H02 */}
         <MarketSelector markets={markets} /> {/* H03 */}
         <StatsGlance principles={settings.servicePrinciples} /> {/* H04 */}
-        <SpaceGlobeTour tourMarkets={tourMarkets} globeMarkets={globeMarkets} properties={properties} /> {/* H05 */}
+        <GlobalPresence markets={markets} properties={properties} /> {/* H05 — Global Presence globe */}
         <FootprintBento markets={markets} properties={properties} /> {/* H06 */}
         <AssetPanels categories={categories} properties={properties} /> {/* H07 */}
         <ExpertiseDisciplines disciplines={disciplines} /> {/* H08 */}

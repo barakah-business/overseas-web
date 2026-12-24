@@ -149,7 +149,6 @@ export const siteConfig = {
     { label: 'Our Expertise', href: '/expertise' },
     { label: 'Properties', href: '/properties' },
     { label: 'Destinations', href: '/destinations', mega: true },
-    { label: 'Partnerships', href: '/partnerships' },
   ],
 
   /** Property stages (filters/mega-menu) — no counts, none verified. */

@@ -6,7 +6,7 @@ import type { Market } from '@/lib/siteTypes';
 import WhatsAppButton from './WhatsAppButton';
 import { siteConfig } from '@/config/site';
 import { globalCopy, footerCopyright } from '@/src/copy/global';
-import { legalLinks, LEGAL_REVIEW_REQUIRED } from '@/data/legal';
+import { legalLinks } from '@/data/legal';
 import { scrollToTarget } from '@/lib/utils';
 
 const companyLinks = [
@@ -17,6 +17,7 @@ const companyLinks = [
   { label: 'Partnerships', href: '/partnerships' },
   { label: 'News & Insights', href: '/news' },
   { label: 'Careers', href: '/careers' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 function AccentLine() {
@@ -137,6 +138,17 @@ export default function Footer({ markets }: { markets: Market[] }) {
         {/* Bottom bar */}
         <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-7">
           <p className="text-xs text-paper/45">{footerCopyright(year)}</p>
+          <p className="text-xs text-paper/55">
+            Developed &amp; Maintained by{' '}
+            <a
+              href="https://www.bluemonkey.agency/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ax-hit-area inline-flex min-h-[44px] items-center font-bold text-paper transition-colors hover:text-[#7FD1AE]"
+            >
+              BMA
+            </a>
+          </p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-paper/55">
             {globalCopy.footerLegal.map((label) => {
               const legal = legalLinks.find((l) => l.label === label);
@@ -150,7 +162,6 @@ export default function Footer({ markets }: { markets: Market[] }) {
                   className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#7FD1AE]"
                 >
                   <span className="link-line">{label}</span>
-                  {legal?.stub ? <span> ({LEGAL_REVIEW_REQUIRED})</span> : null}
                 </a>
               );
             })}

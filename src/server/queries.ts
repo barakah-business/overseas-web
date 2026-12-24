@@ -145,8 +145,9 @@ function mapMarket(d: Doc): Market {
     ? citiesRaw.map((c) => (typeof c === 'string' ? c : str((c as Doc)?.city))).filter(Boolean)
     : [];
   const slug = str(d.slug);
-  // Greece coming-soon rule, read-side defence in depth (also enforced on write).
-  const comingSoon = slug === 'greece';
+  // Coming-soon markets publish no cities (read-side defence in depth).
+  // Greece went live 2026-12-24 per client instruction — no slug-specific rules.
+  const comingSoon = d.status === 'coming-soon';
   return {
     id: slug || str(d.id),
     label: str(d.label),
@@ -284,7 +285,7 @@ export async function getMarkets(): Promise<Market[]> {
       }
       const rawBySlug = new Map((res.docs as Doc[]).map((d) => [str(d.slug), str(d.id)]));
       for (const m of docs) {
-        if (m.slug === 'greece') continue;
+        if (m.status === 'coming-soon') continue;
         const cid = rawBySlug.get(m.slug);
         const cities = cid ? byCountry.get(cid) : undefined;
         if (cities?.length) {

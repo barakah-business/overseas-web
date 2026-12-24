@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import Logo from './Logo';
 import type { Market } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
@@ -65,15 +65,20 @@ export default function MobileDrawer({ open, onClose, markets }: { open: boolean
   };
 
   return (
-    <div ref={panelRef} className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col min-[1280px]:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-      <div className="flex h-[72px] items-center justify-between border-b border-[var(--line-soft)] px-5">
+    <div ref={panelRef} className="ax-mobile-drawer is-open fixed inset-0 z-[105] flex flex-col min-[1240px]:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+      <div className="flex min-h-[72px] items-center justify-between gap-3 border-b border-[var(--line-soft)] px-5 py-2">
         <Logo />
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="rounded-full border border-[var(--line)] p-3 text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep"
+          className="ax-burger is-open inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] px-4 py-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep"
         >
-          <X className="h-4 w-4" />
+          <span className="flex flex-col gap-[6px]" aria-hidden="true">
+            <span className="ax-burger-line" />
+            <span className="ax-burger-line" />
+            <span className="ax-burger-line" />
+          </span>
         </button>
       </div>
 

@@ -56,7 +56,7 @@ export default function Logo({
       href="/"
       data-nav-logo
       aria-label={`${siteConfig.brand.fullName} — home`}
-      className="ax-logo-link relative inline-flex shrink-0 items-center"
+      className="ax-logo-link relative inline-flex shrink-0 flex-col items-start"
     >
       <span className={cn('relative block', className ?? 'h-11')} style={{ aspectRatio: '1200 / 257' }}>
         {/* Greyscale resting layer */}
@@ -77,6 +77,17 @@ export default function Logo({
           className="ax-logo-colour absolute inset-0 h-full w-full"
         />
         <span className="sr-only">{siteConfig.logo.alt}</span>
+      </span>
+      {/* Tagline under the wordmark (header + footer, every size). Small but
+          nowrap with tight tracking so it stays on one readable line. */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'mt-1 block whitespace-nowrap text-[8px] font-semibold uppercase leading-none tracking-[0.16em]',
+          variant === 'light' ? 'text-paper/75' : 'text-ink-2',
+        )}
+      >
+        Property &amp; Business Consultants
       </span>
     </Link>
   );

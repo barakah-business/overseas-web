@@ -139,7 +139,7 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-xs leading-relaxed text-ink-2">Greece is a coming-soon market and is not listed as an active operating location until local partner coverage and inventory are confirmed.</p>
+          <p className="mt-6 text-xs leading-relaxed text-ink-2">Greece joined our live markets in December 2026; local partner coverage and inventory there are confirmed on enquiry.</p>
         </div>
       </section>
 
