@@ -97,7 +97,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
           <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 md:min-h-[84px]">
             <Logo className="h-9 shrink-0 sm:h-11" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-5 min-[1440px]:flex min-[1680px]:gap-7">
+            <nav aria-label="Primary" className="hidden items-center gap-4 min-[1280px]:flex min-[1680px]:gap-7">
               {siteConfig.nav.map((link) =>
                 'mega' in link && link.mega ? (
                   <a
@@ -150,7 +150,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
-                className={cn('ax-burger min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[6px] rounded-full border p-3', mobileOpen && 'is-open')}
+                className={cn('ax-burger min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[6px] rounded-full border p-3 min-[1280px]:hidden', mobileOpen && 'is-open')}
                 style={{ borderColor: 'rgba(150,150,150,.45)' }}
               >
                 <span className="ax-burger-line" />

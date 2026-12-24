@@ -63,7 +63,7 @@ export default function LaunchRail({ ready, projects }: { ready: boolean; projec
       </div>
 
       {/* Stage: one visible slide */}
-      <div className="relative h-[112px]">
+      <div className="relative h-[126px]">
         {projects.map((p, i) => (
           <button
             type="button"
@@ -85,7 +85,7 @@ export default function LaunchRail({ ready, projects }: { ready: boolean; projec
               <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">
                 {p.city} · {p.country}
               </span>
-              <span className="mt-1 block truncate font-display text-[24px] leading-tight text-white">
+              <span className="mt-1 block line-clamp-2 font-display text-[22px] leading-tight text-white">
                 {p.title}
               </span>
               <span className="mt-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#7FD1AE]">
