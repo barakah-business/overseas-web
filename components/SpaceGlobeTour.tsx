@@ -1,28 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, MapPin } from 'lucide-react';
-import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
 import { siteConfig } from '@/config/site';
 import type { GlobeApi } from './globe';
-import { cn } from '@/lib/utils';
+import { pad, cn } from '@/lib/utils';
 
 /**
- * Destinations ("Around the region") — redesigned 2026-12-23.
- * Structure borrowed from the reference pattern (country tabs with counts →
- * globe turns to the country → detail card), with our own branding/copy/data:
- *   - Country tabs (server-rendered buttons with real active-property counts)
- *     always work, even if WebGL fails.
- *   - The three.js globe sits in its own contained panel beside the card.
- *     It NEVER rotates on its own: no idle spin, no auto-tour. It turns only
- *     when the user selects a country tab or clicks a marker (api.focus).
- *   - The country card shows the market image, property count, its cities,
- *     its properties, and an Explore link.
- * Dragging the globe (mouse/touch) rotates it; touch-action: pan-y on the
- * canvas keeps vertical page scroll working over it on mobile.
- * Figures derive only from supplied CMS data — no counts are invented.
- * Greece is a coming-soon tab (0 properties, no cities, no Explore link).
+ * Destinations ("Around the region") — restored 2026-12-24 from the earlier
+ * full-screen design (git history at 8ad56f6), per client request, replacing
+ * the contained-panel "Drag to rotate" layout. The three.js globe covers the
+ * whole section as an interactive background: drag (mouse/touch) rotates it
+ * and markers stay attached/clickable. It NEVER rotates on its own: no idle
+ * spin and NO auto-tour/auto-advance (removed in this restoration) — the
+ * country changes only when the user clicks a marker, a destination-strip
+ * stop, or prev/next. Copy sits in its own column over a left-hand scrim.
+ * All slides stay in the DOM (inactive ones hidden); controls are
+ * keyboard-operable buttons. (Globe rendering improvements from the panel
+ * redesign — high-DPI, antialiasing, day-map contrast — are retained.)
+ *
+ * Figures are derived from the supplied CMS data only (city list and the
+ * published property records) — no counts are invented.
  */
 export default function SpaceGlobeTour({
   tourMarkets,
@@ -36,39 +35,20 @@ export default function SpaceGlobeTour({
   const mountRef = useRef<HTMLDivElement>(null);
   const globeApiRef = useRef<GlobeApi | null>(null);
   const [index, setIndex] = useState(0);
-  const [globeFailed, setGlobeFailed] = useState(false);
 
   const market = tourMarkets[index];
-  const reduced = useMemo(() => prefersReducedMotionSafe(), []);
 
-  const countFor = useCallback(
-    (m: Market) => properties.filter((p) => p.marketId === m.id).length,
-    [properties],
-  );
-
-  const select = useCallback(
-    (i: number, focusGlobe = true) => {
-      const m = tourMarkets[i];
-      if (!m) return;
-      setIndex(i);
-      const api = globeApiRef.current;
-      if (api && focusGlobe) {
-        api.setActive(m.id === 'dubai' ? 'uae' : m.id);
-        api.focus(m.lat, m.lng, reduced ? 0 : 1200);
-      }
+  const goTo = useCallback(
+    (i: number) => {
+      setIndex(((i % tourMarkets.length) + tourMarkets.length) % tourMarkets.length);
     },
-    [tourMarkets, reduced],
+    [tourMarkets.length],
   );
 
-  /* Globe: mounted once; drag-rotatable by the user, never auto-rotated.
-     On any WebGL/texture failure the tabs + card still work (panel shows a
-     gradient placeholder) — the section never depends on the canvas. */
+  /* Cover globe: mounted once; drag-rotatable by the user, never auto-rotated/focused. */
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount || !siteConfig.features.globe || globeMarkets.length === 0) {
-      setGlobeFailed(true);
-      return;
-    }
+    if (!mount || !siteConfig.features.globe || globeMarkets.length === 0) return;
     let disposed = false;
     let api: GlobeApi | null = null;
     import('./globe')
@@ -78,14 +58,8 @@ export default function SpaceGlobeTour({
           mount,
           globeMarkets.map((m) => ({ id: m.id, label: m.label, lat: m.lat, lng: m.lng })),
           (id) => {
-            const gi = globeMarkets.findIndex((m) => m.id === id);
-            const ti = tourMarkets.findIndex((m) => m.id === id);
-            if (ti >= 0) select(ti, false);
-            if (gi >= 0 && tourMarkets[ti]) {
-              /* Marker click: user action — the marker is already facing the
-                 camera, so just highlight it (no camera move needed). */
-              api?.setActive(id);
-            }
+            const i = tourMarkets.findIndex((m) => m.id === id);
+            if (i >= 0) goTo(i);
           },
         );
         globeApiRef.current = api;
@@ -93,7 +67,7 @@ export default function SpaceGlobeTour({
         if (first) api.setActive(first.id === 'dubai' ? 'uae' : first.id);
       })
       .catch(() => {
-        if (!disposed) setGlobeFailed(true);
+        /* WebGL/texture failure: details UI still works over the gradient */
       });
     return () => {
       disposed = true;
@@ -103,15 +77,42 @@ export default function SpaceGlobeTour({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /* Highlight the active market's globe marker (Dubai shares the UAE marker). */
+  useEffect(() => {
+    const api = globeApiRef.current;
+    if (!api || !market) return;
+    api.setActive(market.id === 'dubai' ? 'uae' : market.id);
+  }, [index, market]);
+
+  /* No auto-tour: the active country changes only on user action. */
+
   if (!market) return null;
 
   const marketProperties = properties.filter((p) => p.marketId === market.id);
-  const isComingSoon = market.status === 'coming-soon';
+  const featured = marketProperties.find((p) => p.featured) ?? marketProperties[0];
+  const facts = [
+    { label: 'Cities in coverage', value: market.cities.length ? String(market.cities.length) : '—' },
+    { label: 'Opportunities listed', value: String(marketProperties.length) },
+    {
+      label: 'Featured opportunities',
+      value: String(marketProperties.filter((p) => p.featured).length),
+    },
+  ];
 
   return (
-    <section id="region" className="ax-globe-section relative overflow-hidden" aria-labelledby="globe-title">
+    <section
+      id="region"
+      className="ax-globe-section relative overflow-hidden lg:flex lg:min-h-[760px] lg:items-center"
+      aria-labelledby="globe-title"
+    >
       <span id="destinations" className="absolute -top-24" aria-hidden="true" />
-      <div className="ax-container relative z-10 w-full py-16 lg:py-24">
+      {/* Static zoomed globe covering the whole section (markers always in frame) */}
+      <div ref={mountRef} data-globe className="ax-globe-cover absolute inset-0" aria-hidden="true" />
+      {/* Legibility scrims: strong on the left where copy sits; bottom-up on mobile */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060f16]/92 via-[#060f16]/60 to-[#060f16]/5" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[#060f16]/45 lg:hidden" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060f16]/85 via-transparent to-[#060f16]/30 lg:hidden" aria-hidden="true" />
+      <div className="ax-container pointer-events-none relative z-10 w-full pb-16 pt-16 lg:pb-24 lg:pt-24">
         <p data-reveal className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7FD1AE]">
           Our Destinations
         </p>
@@ -125,170 +126,145 @@ export default function SpaceGlobeTour({
         <p data-reveal className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">
           Our advisory network is designed to help clients compare selected property markets through relevant
           local information and professional connections. Service scope and local representation differ by
-          destination. Select a country to turn the globe to it.
+          destination.
         </p>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Country tabs + detail card */}
-          <div className="min-w-0 lg:col-span-4">
-            <div
-              role="tablist"
-              aria-label="Destination markets"
-              className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible"
-              onKeyDown={(e) => {
-                if (e.key !== 'ArrowDown' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowLeft') return;
-                e.preventDefault();
-                const dir = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
-                const next = (index + dir + tourMarkets.length) % tourMarkets.length;
-                select(next);
-                document.getElementById(`globe-tab-${tourMarkets[next]?.id}`)?.focus();
-              }}
-            >
+        <div role="group" aria-roledescription="carousel" aria-label="Destination markets" className="pointer-events-none mt-10">
+          <div className="pointer-events-auto max-w-[36rem]">
+            {/* Details panel */}
+            <div className="flex min-w-0 flex-col justify-center">
               {tourMarkets.map((m, i) => {
-                const count = countFor(m);
+                const propsFor = properties.filter((p) => p.marketId === m.id);
+                const feat = propsFor.find((p) => p.featured) ?? propsFor[0];
                 const active = i === index;
                 return (
-                  <button
-                    key={m.id}
-                    id={`globe-tab-${m.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-controls="globe-panel"
-                    onClick={() => select(i)}
-                    className={cn(
-                      'flex min-h-[48px] shrink-0 items-center justify-between gap-3 rounded-full border px-4 py-2 text-left transition-colors lg:w-full lg:rounded-[14px] lg:px-5 lg:py-3.5',
-                      active
-                        ? 'border-brand-green bg-white/10 text-white'
-                        : 'border-white/20 bg-transparent text-white/70 hover:border-white/50 hover:text-white',
-                    )}
-                  >
-                    <span className="whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.14em] lg:text-[13px]">
-                      {m.label}
-                    </span>
-                    <span
-                      className={cn(
-                        'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums',
-                        active ? 'bg-brand-teal text-white' : 'bg-white/10 text-white/60',
+                  <div key={m.id} hidden={!active} aria-hidden={!active}>
+                    <div key={active ? m.id : 'idle'} className={cn(active && 'ax-globe-img-in motion-reduce:animate-none')}>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7FD1AE] break-words">
+                        {m.panelEyebrow}
+                      </p>
+                      <h3 className="mt-2 font-display text-[36px] font-light leading-[1.05] break-words md:text-[44px]">
+                        {m.label}
+                      </h3>
+                      {feat && active ? (
+                        <p className="mt-3 font-display text-[20px] italic leading-snug text-white/85 break-words">
+                          {feat.title}
+                        </p>
+                      ) : null}
+                      <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/70">{m.panelCopy}</p>
+
+                      <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-white/12 py-4">
+                        {(active
+                          ? facts
+                          : [
+                              { label: 'Cities in coverage', value: m.cities.length ? String(m.cities.length) : '—' },
+                              { label: 'Opportunities listed', value: String(propsFor.length) },
+                              { label: 'Featured opportunities', value: String(propsFor.filter((p) => p.featured).length) },
+                            ]
+                        ).map((f) => (
+                          <div key={f.label} className="min-w-0">
+                            <dd className="font-display text-[24px] leading-none tabular-nums break-words">{f.value}</dd>
+                            <dt className="mt-1.5 text-[10px] uppercase leading-tight tracking-[0.12em] text-white/50">
+                              {f.label}
+                            </dt>
+                          </div>
+                        ))}
+                      </dl>
+
+                      {m.status === 'coming-soon' ? (
+                        <span className="mt-6 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-white/40" aria-disabled="true">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25">
+                            <ArrowUpRight className="h-4 w-4" />
+                          </span>
+                          {m.label} — coming soon
+                        </span>
+                      ) : (
+                        <a
+                          href={`/destinations/${m.slug}`}
+                          tabIndex={active ? undefined : -1}
+                          className="group mt-6 inline-flex min-h-[44px] items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7FD1AE]"
+                        >
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-green/60 transition-all group-hover:bg-brand-teal group-hover:text-white">
+                            <ArrowUpRight className="h-4 w-4" />
+                          </span>
+                          Explore {m.label}
+                        </a>
                       )}
-                    >
-                      {m.status === 'coming-soon' ? 'Coming soon' : `${count} ${count === 1 ? 'property' : 'properties'}`}
-                    </span>
-                  </button>
+                    </div>
+                  </div>
                 );
               })}
-            </div>
 
-            {/* Country card */}
-            <div
-              role="tabpanel"
-              id="globe-panel"
-              aria-label={`${market.label} details`}
-              className="mt-5 overflow-hidden rounded-[18px] border border-white/12 bg-white/[0.04] backdrop-blur-md"
-            >
-              <div className="relative aspect-[16/9] w-full">
-                {market.heroImage ? (
-                  <Image src={market.heroImage} alt={market.label} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
-                ) : null}
-                <span className="absolute bottom-3 right-3 rounded-full bg-[#060f16]/85 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white tabular-nums">
-                  {isComingSoon ? 'Coming soon' : `${marketProperties.length} ${marketProperties.length === 1 ? 'property' : 'properties'}`}
-                </span>
-              </div>
-              <div className="p-5 sm:p-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7FD1AE]">{market.panelEyebrow}</p>
-                <h3 className="mt-2 font-display text-[30px] font-light leading-[1.05]">{market.label}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-white/70">{market.panelCopy}</p>
-
-                {market.cities.length > 0 ? (
-                  <div className="mt-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">Cities</p>
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
-                      {market.cities.map((c) => (
-                        <li key={c} className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-[12px] text-white/75">
-                          <MapPin className="h-3 w-3 text-[#7FD1AE]" aria-hidden="true" />
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-
-                {!isComingSoon && marketProperties.length > 0 ? (
-                  <div className="mt-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">Properties</p>
-                    <ul className="mt-2 space-y-1.5">
-                      {marketProperties.slice(0, 4).map((p) => (
-                        <li key={p.id}>
-                          <a href={`/properties/${p.slug}`} className="group flex min-h-[36px] items-center justify-between gap-2 text-[14px] text-white/85">
-                            <span className="min-w-0">
-                              <span className="block truncate font-medium group-hover:text-[#7FD1AE]">{p.title}</span>
-                              <span className="block text-[12px] text-white/50">{p.city}{p.district ? ` · ${p.district}` : ''}</span>
-                            </span>
-                            <ArrowUpRight className="h-4 w-4 shrink-0 text-white/40 group-hover:text-[#7FD1AE]" aria-hidden="true" />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                    {marketProperties.length > 4 ? (
-                      <p className="mt-2 text-[12px] text-white/50">+ {marketProperties.length - 4} more in {market.label}</p>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                {isComingSoon ? (
-                  <p className="mt-5 text-[12px] leading-relaxed text-white/55" aria-live="polite">
-                    {market.note}
-                  </p>
-                ) : (
-                  <a
-                    href={`/destinations/${market.slug}`}
-                    className="group mt-6 inline-flex min-h-[44px] items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7FD1AE]"
+              {/* Controls */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <p className="tabular-nums text-white/70" aria-live="polite">
+                  <span className="font-display text-[26px] text-white">{pad(index + 1)}</span>
+                  <span className="mx-1 text-white/40">/</span>
+                  {pad(tourMarkets.length)}
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(index - 1)}
+                    aria-label="Previous market"
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-brand-green hover:text-brand-green"
                   >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-green/60 transition-all group-hover:bg-brand-teal group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                    Explore {market.label}
-                  </a>
-                )}
+                    <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goTo(index + 1)}
+                    aria-label="Next market"
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-brand-green hover:text-brand-green"
+                  >
+                    <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+                  </button>
+                </div>
               </div>
+              <p className="mt-3 min-h-[1.5rem] text-[13px] leading-relaxed text-white/60" aria-live="polite">
+                {market.note}
+              </p>
             </div>
           </div>
 
-          {/* Globe panel */}
-          <div className="min-w-0 lg:col-span-8">
-            <div className="relative h-[68vw] max-h-[430px] min-h-[300px] overflow-hidden rounded-[18px] border border-white/12 lg:h-full lg:max-h-none lg:min-h-[560px]">
-              <div
-                ref={mountRef}
-                data-globe
-                className="ax-globe-panel absolute inset-0"
-                {...(globeFailed ? { 'aria-label': 'Globe unavailable — choose a country from the list.' } : { 'aria-hidden': 'true' as const })}
-              />
-              {globeFailed ? (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center">
-                  <p className="max-w-xs text-sm leading-relaxed text-white/60">
-                    The interactive globe isn’t available here — every country and its properties are in the list.
-                  </p>
-                </div>
-              ) : (
-                <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#060f16]/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">
-                  Drag to rotate
-                </p>
-              )}
-            </div>
-            <p className="mt-3 min-h-[1.5rem] text-[13px] leading-relaxed text-white/55" aria-live="polite">
-              {market.note}
-            </p>
+          {/* Destination strip */}
+          <div className="pointer-events-auto relative mt-10">
+            <div className="absolute inset-x-0 top-[21px] h-px bg-white/15" aria-hidden="true" />
+            <div
+              className="absolute top-[21px] h-px bg-gradient-to-r from-brand-blue to-brand-teal transition-all duration-500 ease-reveal motion-reduce:transition-none"
+              style={{ width: `${tourMarkets.length > 1 ? (index / (tourMarkets.length - 1)) * 100 : 0}%` }}
+              aria-hidden="true"
+            />
+            <ol className="relative flex justify-between gap-1" aria-label="Destination stops">
+              {tourMarkets.map((m, i) => (
+                <li key={m.id} className={cn('min-w-0 flex flex-col items-center', i === 0 && 'items-start', i === tourMarkets.length - 1 && 'items-end')}>
+                  <button
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-current={i === index ? 'true' : undefined}
+                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-start gap-2 px-1 pt-1"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'h-[11px] w-[11px] shrink-0 rounded-full border-2 transition-all duration-500',
+                        i <= index ? 'border-brand-green bg-brand-teal' : 'border-white/50 bg-transparent',
+                        i === index && 'scale-150 shadow-[0_0_14px_rgba(14,155,120,.8)]',
+                      )}
+                    />
+                    <span className={cn('max-w-full truncate text-[11px] font-bold uppercase tracking-[0.14em]', i === index ? 'text-[#7FD1AE]' : 'text-white/60')}>
+                      {m.label}
+                    </span>
+                    <span className="text-[11px] tabular-nums text-white/40">
+                      {m.cities.length ? `${m.cities.length} cities` : 'On enquiry'}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>
     </section>
   );
-}
-
-function prefersReducedMotionSafe(): boolean {
-  try {
-    return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  } catch {
-    return false;
-  }
 }
