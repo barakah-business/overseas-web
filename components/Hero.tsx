@@ -217,18 +217,21 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
         )}
       </div>
       {/* Gray overlay for text readability */}
-      <div className="pointer-events-none absolute inset-0 bg-neutral-800/65" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-neutral-800/35" aria-hidden="true" />
 
       <div className="ax-hero-shade-top absolute inset-0" aria-hidden="true" />
       <div className="ax-hero-shade-start absolute inset-0" aria-hidden="true" />
       <div className="ax-hero-shade-bottom absolute inset-0" aria-hidden="true" />
 
       {/* Copy */}
-      <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14 [@media(max-height:840px)]:pb-4 [@media(max-height:840px)]:pt-10">
-        <div ref={copyRef} className="grid items-center gap-12 lg:grid-cols-12 [@media(max-height:840px)]:gap-8">
-          <div className="lg:col-span-7">
+      <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14 [@media(min-width:1024px)_and_(max-height:840px)]:pb-4 [@media(min-width:1024px)_and_(max-height:840px)]:pt-10">
+        <div ref={copyRef} className="grid items-center gap-12 lg:grid-cols-12 [@media(min-width:1024px)_and_(max-height:840px)]:gap-8">
+          <div className="min-w-0 lg:col-span-7">
             <p className="ax-hero-fade ax-eyebrow text-[#7FD1AE]">{brand.heroEyebrow}</p>
-            <h1 aria-label={brand.heroTitle} className="ax-h1 mt-6 font-display font-light leading-[1.04] tracking-[-0.01em] text-[#f5f2ec] [@media(max-height:840px)]:mt-3">
+            <h1
+              aria-label={brand.heroTitle}
+              className="ax-h1 mt-6 font-display font-light leading-[1.04] tracking-[-0.01em] text-[#f5f2ec] [@media(min-width:1024px)_and_(max-height:840px)]:mt-3"
+            >
               <span aria-hidden="true">
                 {words.map((w, i) => (
                   <span key={i} className="ax-hero-word" style={{ "--i": i } as React.CSSProperties}>
@@ -238,8 +241,10 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
                 ))}
               </span>
             </h1>
-            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg [@media(max-height:840px)]:mt-3 [@media(max-height:840px)]:max-w-2xl [@media(max-height:840px)]:text-base">{brand.heroBody}</p>
-            <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3 [@media(max-height:840px)]:mt-5 [@media(max-height:840px)]:flex-nowrap">
+            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg [@media(min-width:1024px)_and_(max-height:840px)]:mt-3 [@media(min-width:1024px)_and_(max-height:840px)]:max-w-2xl [@media(min-width:1024px)_and_(max-height:840px)]:text-base">
+              {brand.heroBody}
+            </p>
+            <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3 [@media(min-width:1024px)_and_(max-height:840px)]:mt-5 [@media(min-width:1024px)_and_(max-height:840px)]:flex-nowrap">
               <Link
                 ref={magnetRef}
                 href="/properties"
@@ -269,7 +274,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
 
       {/* Bottom bar */}
       <div className="relative z-10 border-t border-white/15 bg-night/35 backdrop-blur-md">
-        <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3 [@media(max-height:840px)]:min-h-[52px] [@media(max-height:840px)]:py-2">
+        <div className="ax-container flex min-h-[64px] flex-wrap items-center justify-between gap-4 py-3 [@media(min-width:1024px)_and_(max-height:840px)]:min-h-[52px] [@media(min-width:1024px)_and_(max-height:840px)]:py-2">
           <nav aria-label="Featured destinations" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Destinations</span>
             {markets.map((m) => (
