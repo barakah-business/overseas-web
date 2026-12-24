@@ -1,15 +1,16 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Search } from 'lucide-react';
-import Logo from './Logo';
-import DestinationsMegaMenu from './DestinationsMegaMenu';
-import MobileDrawer from './MobileDrawer';
-import SearchOverlay from './SearchOverlay';
-import { siteConfig } from '@/config/site';
-import { cn } from '@/lib/utils';
-import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
-import type { SearchEntry } from '@/lib/searchIndex';
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Search } from "lucide-react";
+import Logo from "./Logo";
+import DestinationsMegaMenu from "./DestinationsMegaMenu";
+import MobileDrawer from "./MobileDrawer";
+import SearchOverlay from "./SearchOverlay";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+import type { Market, PropertyOpportunity } from "@/lib/siteTypes";
+import type { SearchEntry } from "@/lib/searchIndex";
 
 /**
  * Fixed two-layer header:
@@ -17,7 +18,15 @@ import type { SearchEntry } from '@/lib/searchIndex';
  * · Main bar — paper-frosted from the start, `.is-solid` shadow after 40px.
  * Always visible (no hide-on-scroll) with a 2px blue/teal reading-progress line.
  */
-export default function Header({ markets, properties, searchIndex }: { markets: Market[]; properties: PropertyOpportunity[]; searchIndex: SearchEntry[] }) {
+export default function Header({
+  markets,
+  properties,
+  searchIndex,
+}: {
+  markets: Market[];
+  properties: PropertyOpportunity[];
+  searchIndex: SearchEntry[];
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,6 +34,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
   const progressRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ticking = useRef(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,29 +51,29 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
       });
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // "/" or Cmd/Ctrl+K opens search; Escape closes overlays.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '');
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen(true);
-      } else if (e.key === '/' && !typing) {
+      } else if (e.key === "/" && !typing) {
         e.preventDefault();
         setSearchOpen(true);
-      } else if (e.key === 'Escape') {
+      } else if (e.key === "Escape") {
         setMegaOpen(false);
         setMobileOpen(false);
         setSearchOpen(false);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   const openMega = useCallback(() => {
@@ -75,16 +85,13 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
     closeTimer.current = setTimeout(() => setMegaOpen(false), 160);
   }, []);
 
-  const openInquiry = (detail?: { subject?: string }) =>
-    window.dispatchEvent(new CustomEvent('ax:open-inquiry', { detail }));
+  const openInquiry = (detail?: { subject?: string }) => window.dispatchEvent(new CustomEvent("ax:open-inquiry", { detail }));
 
   return (
     <>
-      <header
-        className={cn('ax-header', scrolled && 'is-solid')}
-      >
+      <header className={cn("ax-header", scrolled && "is-solid")}>
         {/* Utility bar — exact supplied copy; no contact details supplied yet */}
-        <div className={cn('ax-utility', scrolled && 'is-collapsed')} aria-hidden={scrolled}>
+        <div className={cn("ax-utility", scrolled && "is-collapsed")} aria-hidden={scrolled}>
           <div className="ax-container flex h-[2.4rem] items-center">
             <p className="truncate">{siteConfig.brand.utilityBarText}</p>
           </div>
@@ -98,27 +105,36 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
             <Logo className="h-9 shrink-0 sm:h-11" />
 
             <nav aria-label="Primary" className="hidden items-center gap-3 min-[1240px]:flex min-[1440px]:gap-5 min-[1680px]:gap-4">
-              {siteConfig.nav.map((link) =>
-                'mega' in link && link.mega ? (
+              {siteConfig.nav.map((link) => {
+                const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`));
+
+                return "mega" in link && link.mega ? (
                   <a
                     key={link.label}
                     href={link.href}
                     aria-expanded={megaOpen}
                     aria-haspopup="true"
+                    aria-current={isActive ? "page" : undefined}
                     onMouseEnter={openMega}
                     onFocus={openMega}
                     onClick={() => setMegaOpen(false)}
-                    className={cn('ax-nav-link flex items-center gap-1.5', megaOpen && 'is-active')}
+                    className={cn("ax-nav-link flex items-center gap-1.5", (isActive || megaOpen) && "is-active")}
                   >
                     {link.label}
-                    <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-300', megaOpen && 'rotate-180')} />
+                    <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", megaOpen && "rotate-180")} />
                   </a>
                 ) : (
-                  <a key={link.label} href={link.href} onMouseEnter={() => setMegaOpen(false)} className="ax-nav-link">
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onMouseEnter={() => setMegaOpen(false)}
+                    className={cn("ax-nav-link", isActive && "is-active")}
+                  >
                     {link.label}
                   </a>
-                ),
-              )}
+                );
+              })}
             </nav>
 
             <div className="flex shrink-0 items-center gap-2.5">
@@ -126,7 +142,7 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search (press /)"
                 className="hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-full border p-3 transition-colors min-[640px]:flex"
-                style={{ borderColor: 'rgba(150,150,150,.45)' }}
+                style={{ borderColor: "rgba(150,150,150,.45)" }}
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -145,8 +161,11 @@ export default function Header({ markets, properties, searchIndex }: { markets: 
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 aria-haspopup="dialog"
-                className={cn('ax-burger min-h-[48px] items-center gap-2.5 rounded-full border px-4 py-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep min-[1240px]:hidden', mobileOpen && 'is-open')}
-                style={{ borderColor: 'rgba(150,150,150,.45)' }}
+                className={cn(
+                  "ax-burger min-h-[48px] items-center gap-2.5 rounded-full border px-4 py-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink transition-colors hover:border-brand-teal hover:text-brand-blue-deep min-[1240px]:hidden",
+                  mobileOpen && "is-open",
+                )}
+                style={{ borderColor: "rgba(150,150,150,.45)" }}
               >
                 <span className="flex flex-col gap-[6px]" aria-hidden="true">
                   <span className="ax-burger-line" />

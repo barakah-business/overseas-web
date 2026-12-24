@@ -1,22 +1,11 @@
-import type { Metadata } from 'next';
-import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
-import Link from 'next/link';
-import {
-  ArrowUpRight,
-  Facebook,
-  Globe,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Twitter,
-  Youtube,
-} from 'lucide-react';
-import { siteConfig } from '@/config/site';
-import ContactForm from '@/components/ContactForm';
-import { WhatsAppIcon } from '@/components/WhatsAppButton';
-import { getGlobalSettings, getMarkets, type SiteSettings } from '@/src/server/queries';
+import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGES } from "@/lib/seo";
+import Link from "next/link";
+import { ArrowUpRight, Facebook, Globe, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import ContactForm from "@/components/ContactForm";
+import WhatsAppButton, { WhatsAppIcon } from "@/components/WhatsAppButton";
+import { getGlobalSettings, getMarkets, type SiteSettings } from "@/src/server/queries";
 
 /**
  * CONTACT — /contact.
@@ -32,23 +21,23 @@ import { getGlobalSettings, getMarkets, type SiteSettings } from '@/src/server/q
  *    supplied; partner locations are never presented as owned offices.
  */
 
-const TITLE = 'Contact | Overseas Property & Business Consultants';
+const TITLE = "Contact | Overseas Property & Business Consultants";
 const DESCRIPTION =
-  'Start a conversation with Overseas Property & Business Consultants. Tell us the destination you are considering and your enquiry purpose, and an advisor will confirm availability, prices and next steps.';
+  "Start a conversation with Overseas Property & Business Consultants. Tell us the destination you are considering and your enquiry purpose, and an advisor will confirm availability, prices and next steps.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: "/contact" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: '/contact',
-    type: 'website',
+    url: "/contact",
+    type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
     images: [...DEFAULT_TWITTER_IMAGES],
@@ -64,45 +53,44 @@ function buildContactData(settings: SiteSettings) {
     socials: settings.socials.length ? settings.socials : siteConfig.contact.socials,
   };
   const whatsappHref = settings.contact.whatsappHref || siteConfig.brand.whatsappHref;
-  const ownedOffices = contact.offices.filter((o) => o.kind === 'owned');
-  const partnerLocations = contact.offices.filter((o) => o.kind === 'partner');
-  const mapAddress = contact.address.trim() || contact.offices.find((o) => o.address.trim())?.address.trim() || '';
+  const ownedOffices = contact.offices.filter((o) => o.kind === "owned");
+  const partnerLocations = contact.offices.filter((o) => o.kind === "partner");
+  const mapAddress = contact.address.trim() || contact.offices.find((o) => o.address.trim())?.address.trim() || "";
 
   const channelRows = [
-    ...(contact.phone ? [{ label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, '')}`, Icon: Phone }] : []),
-    ...(contact.email ? [{ label: 'Email', value: contact.email, href: `mailto:${contact.email}`, Icon: Mail }] : []),
-    ...(whatsappHref ? [{ label: 'WhatsApp', value: 'WhatsApp Us', href: whatsappHref, external: true, Icon: WhatsAppIcon }] : []),
-    ...(contact.address ? [{ label: 'Address', value: contact.address, Icon: MapPin }] : []),
+    ...(contact.phone ? [{ label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, "")}`, Icon: Phone }] : []),
+    ...(contact.email ? [{ label: "Email", value: contact.email, href: `mailto:${contact.email}`, Icon: Mail }] : []),
+    ...(whatsappHref ? [{ label: "WhatsApp", value: "WhatsApp Us", href: whatsappHref, external: true, Icon: WhatsAppIcon }] : []),
+    ...(contact.address ? [{ label: "Address", value: contact.address, Icon: MapPin }] : []),
   ];
 
-  const hasDirectChannels =
-    channelRows.length > 0 || ownedOffices.length > 0 || partnerLocations.length > 0 || contact.socials.length > 0;
+  const hasDirectChannels = channelRows.length > 0 || ownedOffices.length > 0 || partnerLocations.length > 0 || contact.socials.length > 0;
 
   const contactPoints = [
-    ...(contact.phone ? [{ '@type': 'ContactPoint', telephone: contact.phone, contactType: 'customer service' }] : []),
-    ...(contact.email ? [{ '@type': 'ContactPoint', email: contact.email, contactType: 'customer service' }] : []),
+    ...(contact.phone ? [{ "@type": "ContactPoint", telephone: contact.phone, contactType: "customer service" }] : []),
+    ...(contact.email ? [{ "@type": "ContactPoint", email: contact.email, contactType: "customer service" }] : []),
   ];
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        '@type': 'ContactPage',
+        "@type": "ContactPage",
         name: TITLE,
         url: `${siteConfig.seo.url}/contact`,
         description: DESCRIPTION,
       },
       {
-        '@type': 'Organization',
+        "@type": "Organization",
         name: siteConfig.brand.fullName,
         url: siteConfig.seo.url,
         ...(contactPoints.length ? { contactPoint: contactPoints } : {}),
       },
       {
-        '@type': 'BreadcrumbList',
+        "@type": "BreadcrumbList",
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.seo.url },
-          { '@type': 'ListItem', position: 2, name: 'Contact', item: `${siteConfig.seo.url}/contact` },
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.seo.url },
+          { "@type": "ListItem", position: 2, name: "Contact", item: `${siteConfig.seo.url}/contact` },
         ],
       },
     ],
@@ -110,7 +98,7 @@ function buildContactData(settings: SiteSettings) {
   return { contact, whatsappHref, ownedOffices, partnerLocations, mapAddress, channelRows, hasDirectChannels, jsonLd };
 }
 
-type OwnedOffice = { label: string; kind: 'owned' | 'partner'; address: string };
+type OwnedOffice = { label: string; kind: "owned" | "partner"; address: string };
 const SOCIAL_ICONS: Record<string, typeof Globe> = {
   facebook: Facebook,
   instagram: Instagram,
@@ -166,9 +154,8 @@ export default async function ContactPage() {
             Start a <em className="italic text-[#7FD1AE]">conversation</em>
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
-            Share your preferred destination, budget and property requirements. Our team will help you understand
-            the available options and the next steps. Choose a destination and an enquiry purpose below so we can
-            route your message correctly.
+            Share your preferred destination, budget and property requirements. Our team will help you understand the available options and the next
+            steps. Choose a destination and an enquiry purpose below so we can route your message correctly.
           </p>
         </div>
       </section>
@@ -177,10 +164,7 @@ export default async function ContactPage() {
       <section className="bg-paper py-24 md:py-32" aria-labelledby="form-title">
         <div className="ax-container">
           <p className="ax-eyebrow text-brand-blue-deep">ENQUIRY FORM</p>
-          <h2
-            id="form-title"
-            className="ax-h2 mt-5 max-w-3xl font-display font-light leading-[1.1] tracking-[-0.01em] text-ink"
-          >
+          <h2 id="form-title" className="ax-h2 mt-5 max-w-3xl font-display font-light leading-[1.1] tracking-[-0.01em] text-ink">
             Tell Us What You’re <em className="italic text-brand-teal">Considering</em>
           </h2>
           <div className="mt-10 max-w-3xl">
@@ -194,33 +178,37 @@ export default async function ContactPage() {
         <section className="bg-paper-2 py-24 md:py-32" aria-labelledby="channels-title">
           <div className="ax-container">
             <p className="ax-eyebrow text-brand-blue-deep">DIRECT CONTACT</p>
-            <h2
-              id="channels-title"
-              className="ax-h2 mt-5 max-w-3xl font-display font-light leading-[1.1] tracking-[-0.01em] text-ink"
-            >
+            <h2 id="channels-title" className="ax-h2 mt-5 max-w-3xl font-display font-light leading-[1.1] tracking-[-0.01em] text-ink">
               Other Ways to <em className="italic text-brand-teal">Reach Us</em>
             </h2>
 
             {channelRows.length > 0 ? (
               <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-                {channelRows.map((row) => (
-                  <li key={row.label} className="rounded-[12px] border border-[var(--line)] bg-paper px-5 py-4">
-                    <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep">
-                      <row.Icon className="h-4 w-4" aria-hidden="true" /> {row.label}
-                    </p>
-                    {'href' in row && row.href ? (
-                      <a
-                        href={row.href}
-                        {...('external' in row && row.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                        className="mt-1.5 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-ink hover:text-brand-blue-deep"
-                      >
-                        {row.value} <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <p className="mt-1.5 break-all text-sm font-semibold text-ink">{row.value}</p>
-                    )}
-                  </li>
-                ))}
+                <li>
+                  <WhatsAppButton href={whatsappHref} label="WhatsApp Us" className="mt-2.5" />
+                </li>
+                {false &&
+                  channelRows.map((row) => (
+                    <li key={row.label} className="rounded-[12px] border border-[var(--line)] bg-paper px-5 py-4">
+                      <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue-deep">
+                        <row.Icon className="h-4 w-4" aria-hidden="true" /> {row.label}
+                      </p>
+                      {row.label === "WhatsApp" && "href" in row && row.href ? (
+                        /* Same green WhatsApp pill as the homepage (shared button). */
+                        <WhatsAppButton href={row.href} label="WhatsApp Us" className="mt-2.5" />
+                      ) : "href" in row && row.href ? (
+                        <a
+                          href={row.href}
+                          {...("external" in row && row.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                          className="mt-1.5 inline-flex items-center gap-1.5 break-all text-sm font-semibold text-ink hover:text-brand-blue-deep"
+                        >
+                          {row.value} <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <p className="mt-1.5 break-all text-sm font-semibold text-ink">{row.value}</p>
+                      )}
+                    </li>
+                  ))}
               </ul>
             ) : null}
 

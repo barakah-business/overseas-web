@@ -1,7 +1,7 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { siteConfig } from '@/config/site';
-import { cn } from '@/lib/utils';
+import Image from "next/image";
+import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 /**
  * Supplied Overseas Property & Business Consultants logo
@@ -24,33 +24,21 @@ const LOCKUP = { width: 1200, height: 257 };
 const MARK = { width: 600, height: 407 };
 
 /** Swoosh mark (raster crop) — preloader and compact placements. */
-export function LogoMark({
-  variant = 'color',
-  className,
-}: {
-  variant?: 'color' | 'light';
-  className?: string;
-}) {
+export function LogoMark({ variant = "color", className }: { variant?: "color" | "light"; className?: string }) {
   return (
     <Image
-      src={variant === 'light' ? siteConfig.logo.markLight : siteConfig.logo.mark}
+      src={variant === "light" ? siteConfig.logo.markLight : siteConfig.logo.mark}
       alt=""
       width={MARK.width}
       height={MARK.height}
-      className={cn('object-contain', className)}
-      priority={variant === 'color'}
+      className={cn("object-contain", className)}
+      priority={variant === "color"}
     />
   );
 }
 
-export default function Logo({
-  variant = 'color',
-  className,
-}: {
-  variant?: 'color' | 'light';
-  className?: string;
-}) {
-  const src = variant === 'light' ? siteConfig.logo.light : siteConfig.logo.dark;
+export default function Logo({ variant = "color", className }: { variant?: "color" | "light"; className?: string }) {
+  const src = variant === "light" ? siteConfig.logo.light : siteConfig.logo.dark;
   return (
     <Link
       href="/"
@@ -58,24 +46,18 @@ export default function Logo({
       aria-label={`${siteConfig.brand.fullName} — home`}
       className="ax-logo-link relative inline-flex shrink-0 flex-col items-start"
     >
-      <span className={cn('relative block', className ?? 'h-11')} style={{ aspectRatio: '1200 / 257' }}>
+      <span className={cn("relative block", className ?? "h-11")} style={{ aspectRatio: "1200 / 257" }}>
         {/* Greyscale resting layer */}
         <Image
           src={src}
           alt=""
           width={LOCKUP.width}
           height={LOCKUP.height}
-          priority={variant === 'color'}
-          className={cn('ax-logo-base-img absolute inset-0 h-full w-full', variant === 'light' && 'ax-logo-base-light')}
+          priority={variant === "color"}
+          className={cn("ax-logo-base-img absolute inset-0 h-full w-full", variant === "light" && "ax-logo-base-light")}
         />
         {/* Colour layer — single oval clip bloom on hover/focus */}
-        <Image
-          src={src}
-          alt=""
-          width={LOCKUP.width}
-          height={LOCKUP.height}
-          className="ax-logo-colour absolute inset-0 h-full w-full"
-        />
+        <Image src={src} alt="" width={LOCKUP.width} height={LOCKUP.height} className="ax-logo-colour absolute inset-0 h-full w-full" />
         <span className="sr-only">{siteConfig.logo.alt}</span>
       </span>
       {/* Tagline under the wordmark (header + footer, every size). Small but
@@ -83,8 +65,8 @@ export default function Logo({
       <span
         aria-hidden="true"
         className={cn(
-          'mt-1 block whitespace-nowrap text-[8px] font-semibold uppercase leading-none tracking-[0.16em]',
-          variant === 'light' ? 'text-paper/75' : 'text-ink-2',
+          "mt-3 ml-3 block whitespace-nowrap text-[8px] font-semibold uppercase leading-none tracking-[0.16em]",
+          variant === "light" ? "text-paper/75" : "text-ink-2",
         )}
       >
         Property &amp; Business Consultants

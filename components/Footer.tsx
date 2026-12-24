@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import Logo from './Logo';
-import type { Market } from '@/lib/siteTypes';
-import WhatsAppButton from './WhatsAppButton';
-import { siteConfig } from '@/config/site';
-import { globalCopy, footerCopyright } from '@/src/copy/global';
-import { legalLinks } from '@/data/legal';
-import { scrollToTarget } from '@/lib/utils';
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import Logo from "./Logo";
+import type { Market } from "@/lib/siteTypes";
+import WhatsAppButton from "./WhatsAppButton";
+import { siteConfig } from "@/config/site";
+import { globalCopy, footerCopyright } from "@/src/copy/global";
+import { legalLinks } from "@/data/legal";
+import { scrollToTarget } from "@/lib/utils";
 
 const companyLinks = [
-  { label: 'About Us', href: '/about' },
-  { label: 'Our Expertise', href: '/expertise' },
-  { label: 'Properties', href: '/properties' },
-  { label: 'Destinations', href: '/destinations' },
-  { label: 'Partnerships', href: '/partnerships' },
-  { label: 'News & Insights', href: '/news' },
-  { label: 'Careers', href: '/careers' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: "About Us", href: "/about" },
+  { label: "Our Expertise", href: "/expertise" },
+  { label: "Properties", href: "/properties" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "Partnerships", href: "/partnerships" },
+  { label: "News & Insights", href: "/news" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 function AccentLine() {
@@ -34,8 +34,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
   const year = new Date().getFullYear();
   const whatsappHref = siteConfig.brand.whatsappHref;
 
-  const openInquiry = (detail?: { subject?: string; projectName?: string }) =>
-    window.dispatchEvent(new CustomEvent('ax:open-inquiry', { detail }));
+  const openInquiry = (detail?: { subject?: string; projectName?: string }) => window.dispatchEvent(new CustomEvent("ax:open-inquiry", { detail }));
 
   return (
     <footer className="relative overflow-hidden bg-night text-paper" aria-label="Footer">
@@ -58,7 +57,8 @@ export default function Footer({ markets }: { markets: Market[] }) {
             Your Next Property Decision Can Start with a <em className="italic text-[#7FD1AE]">Conversation.</em>
           </h2>
           <p data-reveal className="max-w-2xl text-base leading-relaxed text-paper/75">
-            Share your preferred destination, budget and property requirements. Our team will help you understand the available options and the next steps.
+            Share your preferred destination, budget and property requirements. Our team will help you understand the available options and the next
+            steps.
           </p>
           <div data-reveal className="flex flex-wrap gap-3">
             <button onClick={() => openInquiry()} className="ax-btn ax-btn-brand">
@@ -73,9 +73,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
         <div className="mt-20 grid gap-12 border-t border-white/10 pt-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo variant="light" />
-            <p className="mt-6 max-w-sm font-display text-[21px] font-light leading-snug text-paper/85">
-              {siteConfig.brand.footerTagline}
-            </p>
+            <p className="mt-6 max-w-sm font-display text-[21px] font-light leading-snug text-paper/85">{siteConfig.brand.footerTagline}</p>
             <p id="disclaimer" className="mt-5 max-w-md text-[11px] leading-relaxed text-paper/50">
               {siteConfig.brand.disclaimer}
             </p>
@@ -86,7 +84,10 @@ export default function Footer({ markets }: { markets: Market[] }) {
             <ul className="mt-5 space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70">
+                  <a
+                    href={l.href}
+                    className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70"
+                  >
                     <AccentLine /> <span className="link-line">{l.label}</span>
                   </a>
                 </li>
@@ -98,14 +99,14 @@ export default function Footer({ markets }: { markets: Market[] }) {
             <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-[#7FD1AE]">Markets</h3>
             <ul className="mt-5 space-y-3">
               {markets.map((m) => (
-                  <li key={m.id}>
-                    <a
-                      href={`/destinations/${m.slug}`}
-                      className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70"
-                    >
-                      <AccentLine /> <span className="link-line">{m.label}</span>
-                    </a>
-                  </li>
+                <li key={m.id}>
+                  <a
+                    href={`/destinations/${m.slug}`}
+                    className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] items-center gap-2.5 py-1 text-sm text-paper/70"
+                  >
+                    <AccentLine /> <span className="link-line">{m.label}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </nav>
@@ -113,22 +114,22 @@ export default function Footer({ markets }: { markets: Market[] }) {
           <div className="lg:col-span-3 min-w-0">
             <h3 className="text-[11px] font-semibold uppercase tracking-eyebrow text-[#7FD1AE]">Advisory Desk</h3>
             <p className="mt-5 text-sm leading-relaxed text-paper/65">
-              Tell us the destination and what you are considering. We confirm current availability, prices
-              and next steps with the relevant parties — no obligation.
+              Tell us the destination and what you are considering. We confirm current availability, prices and next steps with the relevant parties —
+              no obligation.
             </p>
             <div className="mt-6 flex flex-col items-start gap-3">
               <button
-                onClick={() => openInquiry({ subject: 'Partnerships' })}
+                onClick={() => openInquiry({ subject: "Partnerships" })}
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-[#7FD1AE]"
               >
                 <span className="link-line">Become a Partner</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
               <p className="pt-2 text-xs leading-relaxed text-paper/50">
-                Careers: roles are published on the{' '}
+                Careers: roles are published on the{" "}
                 <a href="/careers" className="font-semibold text-[#7FD1AE] underline underline-offset-2">
                   Careers page
-                </a>{' '}
+                </a>{" "}
                 when open. To register interest meanwhile, use the application form there.
               </p>
             </div>
@@ -139,7 +140,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-7">
           <p className="text-xs text-paper/45">{footerCopyright(year)}</p>
           <p className="text-xs text-paper/55">
-            Developed &amp; Maintained by{' '}
+            Developed &amp; Maintained by{" "}
             <a
               href="https://www.bluemonkey.agency/"
               target="_blank"
@@ -149,7 +150,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
               BMA
             </a>
           </p>
-          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-paper/55">
+          {/* <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-paper/55">
             {globalCopy.footerLegal.map((label) => {
               const legal = legalLinks.find((l) => l.label === label);
               return (
@@ -165,7 +166,7 @@ export default function Footer({ markets }: { markets: Market[] }) {
                 </a>
               );
             })}
-          </nav>
+          </nav> */}
           <button
             onClick={() => scrollToTarget(0)}
             className="group inline-flex min-h-[44px] items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-[#7FD1AE]"

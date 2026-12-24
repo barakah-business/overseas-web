@@ -31,7 +31,7 @@ export default function ContactForm({ markets }: { markets: Market[] }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [reference, setReference] = useState('');
-  const [country, setCountry] = useState<CountryCode>({ iso: 'GB', name: 'United Kingdom', dial: '+44' });
+  const [country, setCountry] = useState<CountryCode>({ iso: 'IN', name: 'India', dial: '+91' });
   const [countryOfInterest, setCountryOfInterest] = useState(markets.find((m) => m.id === 'turkiye')?.label ?? '');
   const [purpose, setPurpose] = useState<(typeof PURPOSES)[number]>('Sales');
   const [privacyConsent, setPrivacyConsent] = useState(false);

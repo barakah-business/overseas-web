@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
-import LaunchRail from './LaunchRail';
-import Link from 'next/link';
-import type { Market, PropertyOpportunity } from '@/lib/siteTypes';
-import { siteConfig } from '@/config/site';
-import { cn, preloaderIsDone, prefersReducedMotion } from '@/lib/utils';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import LaunchRail from "./LaunchRail";
+import Link from "next/link";
+import type { Market, PropertyOpportunity } from "@/lib/siteTypes";
+import { siteConfig } from "@/config/site";
+import { cn, preloaderIsDone, prefersReducedMotion } from "@/lib/utils";
 
 /**
  * Full-viewport sticky hero. A 4-clip video playlist (config media.heroVideos)
@@ -63,10 +63,10 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
     }
     setCanVideo((v) => v);
     const onDone = () => setReady(true);
-    window.addEventListener('preloader-done', onDone, { once: true });
+    window.addEventListener("preloader-done", onDone, { once: true });
     const safety = setTimeout(() => setReady(true), 7000);
     return () => {
-      window.removeEventListener('preloader-done', onDone);
+      window.removeEventListener("preloader-done", onDone);
       clearTimeout(safety);
     };
   }, []);
@@ -99,10 +99,10 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
     const retry = () => {
       if (!userPausedRef.current) void video.play().catch(() => {});
     };
-    window.addEventListener('pointerdown', retry, { once: true });
+    window.addEventListener("pointerdown", retry, { once: true });
     return () => {
       io.disconnect();
-      window.removeEventListener('pointerdown', retry);
+      window.removeEventListener("pointerdown", retry);
     };
   }, [canVideo, videoIndex]);
 
@@ -127,9 +127,9 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
       });
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -158,17 +158,17 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
     el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
   };
   const onMagnetLeave = () => {
-    if (magnetRef.current) magnetRef.current.style.transform = '';
+    if (magnetRef.current) magnetRef.current.style.transform = "";
   };
 
-  const words = siteConfig.brand.heroTitle.split(' ');
+  const words = siteConfig.brand.heroTitle.split(" ");
   const { brand, media } = siteConfig;
 
   return (
     <section
       id="home"
       ref={rootRef}
-      className={cn('ax-hero-sticky flex flex-col', ready && 'is-ready')}
+      className={cn("ax-hero-sticky flex flex-col", ready && "is-ready")}
       aria-label={`${brand.fullName} — ${brand.tagline}`}
     >
       {/* Media */}
@@ -185,8 +185,8 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
             playsInline
             preload="auto"
             className={cn(
-              'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-reveal',
-              videoFading ? 'opacity-0' : 'opacity-100',
+              "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-reveal",
+              videoFading ? "opacity-0" : "opacity-100",
             )}
             poster={media.heroPoster}
             aria-hidden="true"
@@ -216,6 +216,9 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
           </video>
         )}
       </div>
+      {/* Gray overlay for text readability */}
+      <div className="pointer-events-none absolute inset-0 bg-neutral-800/65" aria-hidden="true" />
+
       <div className="ax-hero-shade-top absolute inset-0" aria-hidden="true" />
       <div className="ax-hero-shade-start absolute inset-0" aria-hidden="true" />
       <div className="ax-hero-shade-bottom absolute inset-0" aria-hidden="true" />
@@ -224,22 +227,18 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
       <div className="ax-container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-44 md:pb-14 [@media(max-height:840px)]:pb-6 [@media(max-height:840px)]:pt-36">
         <div ref={copyRef} className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="ax-hero-fade ax-eyebrow text-[#7FD1AE]">
-              {brand.heroEyebrow}
-            </p>
+            <p className="ax-hero-fade ax-eyebrow text-[#7FD1AE]">{brand.heroEyebrow}</p>
             <h1 aria-label={brand.heroTitle} className="ax-h1 mt-6 font-display font-light leading-[1.04] tracking-[-0.01em] text-[#f5f2ec]">
               <span aria-hidden="true">
                 {words.map((w, i) => (
-                  <span key={i} className="ax-hero-word" style={{ '--i': i } as React.CSSProperties}>
+                  <span key={i} className="ax-hero-word" style={{ "--i": i } as React.CSSProperties}>
                     {w}
-                    {i === words.length - 1 ? '' : ' '}
+                    {i === words.length - 1 ? "" : " "}
                   </span>
                 ))}
               </span>
             </h1>
-            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
-              {brand.heroBody}
-            </p>
+            <p className="ax-hero-fade ax-hero-fade-d1 mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{brand.heroBody}</p>
             <div className="ax-hero-fade ax-hero-fade-d2 mt-9 flex flex-wrap items-center gap-3">
               <Link
                 ref={magnetRef}
@@ -255,10 +254,7 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
                 <ArrowUpRight className="h-4 w-4" />
                 Explore Destinations
               </Link>
-              <button
-                onClick={() => window.dispatchEvent(new CustomEvent('ax:open-inquiry'))}
-                className="ax-btn ax-btn-brand"
-              >
+              <button onClick={() => window.dispatchEvent(new CustomEvent("ax:open-inquiry"))} className="ax-btn ax-btn-brand">
                 <ArrowUpRight className="h-4 w-4" />
                 Speak to an Advisor
               </button>
@@ -277,32 +273,38 @@ export default function Hero({ markets, featuredProperties }: { markets: Market[
           <nav aria-label="Featured destinations" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Destinations</span>
             {markets.map((m) => (
-                <a
-                  key={m.id}
-                  href={m.status === 'coming-soon' ? '/destinations' : `/destinations/${m.slug}`}
-                  onClick={(e) => {
-                    if (m.status !== 'coming-soon') {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent('ax:filter-market', { detail: m.id }));
-                      const el = document.getElementById('properties');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }
-                  }}
-                  className="group inline-flex min-h-[44px] items-center text-[13px] font-medium text-white/85 transition-colors hover:text-[#7FD1AE]"
-                >
-                  <span className="link-line">{m.label}{m.status === 'coming-soon' ? ' (Coming soon)' : ''}</span>
-                </a>
+              <a
+                key={m.id}
+                href={m.status === "coming-soon" ? "/destinations" : `/destinations/${m.slug}`}
+                onClick={(e) => {
+                  if (m.status !== "coming-soon") {
+                    e.preventDefault();
+                    window.dispatchEvent(new CustomEvent("ax:filter-market", { detail: m.id }));
+                    const el = document.getElementById("properties");
+                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="group inline-flex min-h-[44px] items-center text-[13px] font-medium text-white/85 transition-colors hover:text-[#7FD1AE]"
+              >
+                <span className="link-line">
+                  {m.label}
+                  {m.status === "coming-soon" ? " (Coming soon)" : ""}
+                </span>
+              </a>
             ))}
           </nav>
           <div className="flex items-center gap-5">
-            <span className="hidden items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55 sm:inline-flex" aria-hidden="true">
+            <span
+              className="hidden items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/55 sm:inline-flex"
+              aria-hidden="true"
+            >
               Scroll to explore
               <span className="ax-drip-line !h-9" />
             </span>
             {canVideo && (
               <button
                 onClick={togglePlay}
-                aria-label={playing && !userPaused ? 'Pause hero video' : 'Play hero video'}
+                aria-label={playing && !userPaused ? "Pause hero video" : "Play hero video"}
                 className="rounded-full border border-white/30 p-3.5 text-white transition-colors hover:border-brand-green hover:text-brand-green"
               >
                 {playing && !userPaused ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
