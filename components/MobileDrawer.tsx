@@ -131,17 +131,18 @@ export default function MobileDrawer({ open, onClose, markets }: { open: boolean
       </nav>
 
       <div className="space-y-3 border-t border-[var(--line-soft)] px-6 py-5">
-        {/* Sister-site link — the header utility strip carrying it is hidden on mobile */}
-        <p className="ax-mobile-link" style={{ '--i': 8 } as React.CSSProperties}>
+        {/* Sister-site button — full-width here below 1024px; from 1024px up it
+            is in the main header instead, so it is not duplicated in this menu. */}
+        <div className="ax-mobile-link min-[1024px]:hidden" style={{ '--i': 8 } as React.CSSProperties}>
           <a
             href={siteConfig.crossLinks.indoTurkish.homeUrl}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-brand-blue-deep underline-offset-4 transition-colors hover:text-brand-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            className="ax-btn w-full min-w-0 whitespace-nowrap border border-brand-blue-deep/35 bg-transparent px-3 tracking-[0.14em] text-brand-blue-deep hover:border-brand-teal hover:text-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
-            {siteConfig.crossLinks.indoTurkish.label} <span aria-hidden="true">↗</span>
+            Visit indoturkishconsultants.com
           </a>
-        </p>
+        </div>
         <div className="ax-mobile-link flex flex-wrap gap-2.5" style={{ '--i': 9 } as React.CSSProperties}>
           <button onClick={() => openInquiry()} className="ax-btn ax-btn-brand !h-12 flex-1">
             Speak to an Advisor

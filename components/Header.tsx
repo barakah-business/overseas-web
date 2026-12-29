@@ -92,20 +92,8 @@ export default function Header({
       <header className={cn("ax-header", scrolled && "is-solid")}>
         {/* Utility bar — exact supplied copy; no contact details supplied yet */}
         <div className={cn("ax-utility", scrolled && "is-collapsed")} aria-hidden={scrolled}>
-          <div className="ax-container flex h-[2.4rem] items-center justify-between gap-4">
-            <p className="min-w-0 truncate">{siteConfig.brand.utilityBarText}</p>
-            {/* Sister-site link — utility bar is always dark (--night), in both
-                header states; #7FD1AE is the existing accent-on-night colour.
-                Hidden below 1024px with the strip (see MobileDrawer). */}
-            <a
-              href={siteConfig.crossLinks.indoTurkish.homeUrl}
-              target="_blank"
-              rel="noopener"
-              tabIndex={scrolled ? -1 : undefined}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[#7FD1AE] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1AE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F2A]"
-            >
-              {siteConfig.crossLinks.indoTurkish.label} <span aria-hidden="true">↗</span>
-            </a>
+          <div className="ax-container flex h-[2.4rem] items-center">
+            <p className="truncate">{siteConfig.brand.utilityBarText}</p>
           </div>
         </div>
 
@@ -116,7 +104,7 @@ export default function Header({
           <div className="ax-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 md:min-h-[84px] min-[1440px]:gap-x-5">
             <Logo className="h-9 shrink-0 sm:h-11" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-3 min-[1240px]:flex min-[1440px]:gap-5 min-[1680px]:gap-4">
+            <nav aria-label="Primary" className="hidden items-center gap-3 min-[1240px]:flex min-[1680px]:gap-4">
               {siteConfig.nav.map((link) => {
                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`));
 
@@ -158,11 +146,24 @@ export default function Header({
               >
                 <Search className="h-4 w-4" />
               </button>
+              {/* Sister-site button — outline/secondary beside the primary CTA, in the
+                  header from 1024px up (below that, full-width in the menu drawer).
+                  In the crowded 1024–1679px band both header buttons use compact
+                  padding/tracking so the row stays on one line; full .ax-btn
+                  metrics return at 1680px where they fit. */}
+              <a
+                href={siteConfig.crossLinks.indoTurkish.homeUrl}
+                target="_blank"
+                rel="noopener"
+                className="ax-btn hidden min-w-0 whitespace-nowrap border border-[rgba(150,150,150,0.45)] bg-transparent px-3 text-[11px] tracking-[0.06em] text-brand-blue-deep hover:border-brand-teal hover:text-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2 focus-visible:ring-offset-paper min-[1024px]:inline-flex min-[1680px]:px-4 min-[1680px]:tracking-[0.2em] min-[1680px]:text-[0.72rem]"
+              >
+                Visit indoturkishconsultants.com
+              </a>
               {/* Visible from 768px up (below that it lives in the mobile drawer). No fixed
                   height/width: padding + min-height from .ax-btn, 14px fluid label. */}
               <button
                 onClick={() => openInquiry()}
-                className="ax-btn ax-btn-brand hidden min-w-0 px-4 text-sm leading-tight min-[768px]:inline-flex min-[1440px]:px-5"
+                className="ax-btn ax-btn-brand hidden min-w-0 px-4 text-sm leading-tight min-[768px]:inline-flex min-[1024px]:px-3 min-[1024px]:text-[11px] min-[1024px]:tracking-[0.14em] min-[1680px]:px-5 min-[1680px]:text-sm min-[1680px]:tracking-[0.2em]"
               >
                 Speak to an Advisor
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
