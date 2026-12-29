@@ -36,7 +36,7 @@ web/
 │   └── api/forms/inquiry/  # stub POST endpoint (honeypot + reCAPTCHA slot)
 ├── styles/components.css   # ax- CSS incl. the logo swoosh/bloom hover system
 ├── data/
-│   ├── markets.ts          # Türkiye · UAE (incl. Dubai) · United Kingdom · Greece
+│   ├── markets.ts          # Turkey · UAE (incl. Dubai) · United Kingdom · Greece
 │   ├── properties.ts       # typed placeholder opportunities + six H07 categories
 │   └── content.ts          # service principles, H08 disciplines, H09 journey, H10 guides
 ├── lib/                    # motion (WAAPI + spring), search index (generated), utils

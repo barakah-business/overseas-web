@@ -17,8 +17,8 @@ export const siteConfig = {
     heroEyebrow: 'INTERNATIONAL PROPERTY & BUSINESS ADVISORY',
     heroTitle: 'Your Gateway to Global Property Investment',
     heroBody:
-      'Discover carefully selected residential, luxury and commercial property opportunities across Türkiye, the UAE, the United Kingdom and Greece. Whether you are purchasing a home, diversifying your property portfolio or exploring an overseas investment, our team helps you understand the market, assess available options and coordinate the next steps with relevant local professionals.',
-    marketsLine: 'Türkiye · UAE · United Kingdom · Greece',
+      'Discover carefully selected residential, luxury and commercial property opportunities across Turkey, the UAE, the United Kingdom and Greece. Whether you are purchasing a home, diversifying your property portfolio or exploring an overseas investment, our team helps you understand the market, assess available options and coordinate the next steps with relevant local professionals.',
+    marketsLine: 'Turkey · UAE · United Kingdom · Greece',
     utilityBarText: globalCopy.topStrip,
     footerTagline: globalCopy.footerTagline,
     disclaimer: globalCopy.globalDisclaimer,
@@ -86,9 +86,9 @@ export const siteConfig = {
   },
 
   seo: {
-    title: 'Overseas Property Investment | Türkiye and the UAE & UK',
+    title: 'Overseas Property Investment | Turkey and the UAE & UK',
     description:
-      'Explore selected overseas property opportunities in Türkiye, the UAE, the UK and Greece. Get international property guidance, project information and purchase support.',
+      'Explore selected overseas property opportunities in Turkey, the UAE, the UK and Greece. Get international property guidance, project information and purchase support.',
     // Absolute base for canonicals, og:url/image and JSON-LD. Real domain via
     // NEXT_PUBLIC_SITE_URL (Coolify/Vercel env); on Vercel the stable
     // production alias (VERCEL_PROJECT_PRODUCTION_URL) — NOT VERCEL_URL,
@@ -121,13 +121,13 @@ export const siteConfig = {
   },
 
   /**
-   * Sister site — Indo-Turkish Consultants (India–Türkiye Desk).
+   * Sister site — Indo-Turkish Consultants (India–Turkey Desk).
    * Single source for every cross-link to that site; change URLs here only.
    * All links using these open in a new tab (target="_blank" rel="noopener").
    */
   crossLinks: {
     indoTurkish: {
-      label: 'India–Türkiye Desk',
+      label: 'India–Turkey Desk',
       homeUrl: 'https://indo-turkey.onrender.com/',
       businessSetupUrl: 'https://indo-turkey.onrender.com/services/business-setup/',
     },

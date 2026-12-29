@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils';
 
 const TITLE = 'News & Insights | Overseas Property & Business Consultants';
 const DESCRIPTION =
-  'Read practical guides, market updates and property ownership explainers covering Türkiye, Dubai, the wider UAE and the United Kingdom.';
+  'Read practical guides, market updates and property ownership explainers covering Turkey, Dubai, the wider UAE and the United Kingdom.';
 
 export const metadata: Metadata = {
   title: TITLE,

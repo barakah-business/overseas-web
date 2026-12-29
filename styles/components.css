@@ -979,7 +979,7 @@
     transition: opacity 0.3s ease;
   }
   /* Only the selected country's label shows — the four markets cluster closely
-   (UK/Türkiye/Greece/UAE) and permanent labels overlap each other. */
+   (UK/Turkey/Greece/UAE) and permanent labels overlap each other. */
   .ax-globe-marker.is-active .ax-marker-label {
     opacity: 1;
   }
@@ -1108,7 +1108,7 @@
   .gp-marker:focus-visible .gp-marker-chip {
     transform: translate(-50%, 0);
   }
-  /* Greece/Türkiye markers are geographically close — offset Greece's chip left. */
+  /* Greece/Turkey markers are geographically close — offset Greece's chip left. */
   .gp-marker[data-id="greece"] .gp-marker-chip {
     transform: translate(-82%, 0);
   }

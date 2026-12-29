@@ -24,7 +24,7 @@ import PropertyListing, { type PropertyFilterParams } from '@/components/Propert
 
 const TITLE = 'Properties | Overseas Property & Business Consultants';
 const DESCRIPTION =
-  'Browse selected residential, luxury, commercial and investment property opportunities across Türkiye, Dubai, the UAE and the United Kingdom. Filter by destination, stage, property type and city — pricing and availability subject to confirmation.';
+  'Browse selected residential, luxury, commercial and investment property opportunities across Turkey, Dubai, the UAE and the United Kingdom. Filter by destination, stage, property type and city — pricing and availability subject to confirmation.';
 
 export const metadata: Metadata = {
   title: TITLE,

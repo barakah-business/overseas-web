@@ -130,7 +130,7 @@ export default function NewsRotator({ news }: { news: NewsRecord[] }) {
               Market Knowledge for <em className="italic text-brand-teal">Better Property Decisions</em>
             </h2>
             <p data-reveal className="mt-5 max-w-2xl leading-relaxed text-ink-2">
-              Read practical guides, market updates and property ownership explainers covering Türkiye, Dubai, the wider UAE and the United Kingdom.
+              Read practical guides, market updates and property ownership explainers covering Turkey, Dubai, the wider UAE and the United Kingdom.
             </p>
           </div>
           <Link href="/news" className="group hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ink md:inline-flex">

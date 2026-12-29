@@ -22,17 +22,17 @@ export interface NewsRecord {
  * `articleTypeBySlug` classifies each seed record, and
  * `destinationIdsBySlug` maps records to market ids (the Dubai areas guide
  * is filed under category "UAE" in the seed data but is a Dubai article,
- * so it maps to Dubai only; the off-plan guide spans Türkiye · UAE).
+ * so it maps to Dubai only; the off-plan guide spans Turkey · UAE).
  */
 export const news: NewsRecord[] = [
   {
-    title: 'Buying in Türkiye — the process, step by step',
+    title: 'Buying in Turkey — the process, step by step',
     slug: 'guide-turkiye-process',
     date: null,
     excerpt: 'Title deed stages, buying steps for non-residents and the local professionals involved at each point.',
     heroImage: `https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1600&auto=format&fit=crop`,
     readingTime: 'TBD',
-    category: 'Türkiye',
+    category: 'Turkey',
     isPlaceholder: true,
   },
   {
@@ -72,7 +72,7 @@ export const news: NewsRecord[] = [
     excerpt: 'How stage payments typically work, what escrow protects, and which dates are promises vs estimates.',
     heroImage: `https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1600&auto=format&fit=crop`,
     readingTime: 'TBD',
-    category: 'Türkiye · UAE',
+    category: 'Turkey · UAE',
     isPlaceholder: true,
   },
   {

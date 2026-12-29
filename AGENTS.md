@@ -4,7 +4,7 @@
 
 ## Project summary
 
-Website for **Overseas Property & Business Consultants**, an international property & business advisory. Four live markets (**Türkiye, UAE, United Kingdom, Greece**; Greece has no cities supplied yet). Premium advisory site (property listings, destinations, insights, enquiry forms) with a Payload CMS at `/admin` and a forms dashboard for submissions. Do not redesign the frontend; preserve the locked homepage section order and motion system.
+Website for **Overseas Property & Business Consultants**, an international property & business advisory. Four live markets (**Turkey, UAE, United Kingdom, Greece**; Greece has no cities supplied yet). Premium advisory site (property listings, destinations, insights, enquiry forms) with a Payload CMS at `/admin` and a forms dashboard for submissions. Do not redesign the frontend; preserve the locked homepage section order and motion system.
 
 ## Stack
 

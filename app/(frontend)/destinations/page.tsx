@@ -23,7 +23,7 @@ import { siteConfig } from '@/config/site';
 
 const TITLE = 'Destinations | Overseas Property & Business Consultants';
 const DESCRIPTION =
-  'Explore our advisory coverage across Türkiye, Dubai, the UAE, the United Kingdom and Greece. Compare destinations, cities in coverage and local market perspectives before your next overseas property decision.';
+  'Explore our advisory coverage across Turkey, Dubai, the UAE, the United Kingdom and Greece. Compare destinations, cities in coverage and local market perspectives before your next overseas property decision.';
 
 export const metadata: Metadata = {
   title: TITLE,

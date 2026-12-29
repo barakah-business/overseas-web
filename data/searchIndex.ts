@@ -13,7 +13,7 @@ export interface SearchEntry {
 
 const PAGES: Array<Omit<SearchEntry, 'id'>> = [
   { kind: 'Page', title: 'Featured Property Opportunities', subtitle: 'Selected for your consideration', href: '/properties' },
-  { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · UAE · United Kingdom · Greece', href: '/destinations' },
+  { kind: 'Page', title: 'Destinations', subtitle: 'Turkey · UAE · United Kingdom · Greece', href: '/destinations' },
   { kind: 'Page', title: 'About Us', subtitle: 'International Property & Business Advisory', href: '/about' },
   { kind: 'Page', title: 'Our Expertise', subtitle: 'How we help buyers across borders', href: '/expertise' },
   { kind: 'Page', title: 'Partnerships', subtitle: 'Become a Partner', href: '/partnerships' },

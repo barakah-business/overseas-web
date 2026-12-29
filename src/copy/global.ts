@@ -4,7 +4,7 @@
  */
 
 export const globalCopy = {
-  topStrip: 'International Property & Business Advisory | Türkiye · UAE · United Kingdom · Greece',
+  topStrip: 'International Property & Business Advisory | Turkey · UAE · United Kingdom · Greece',
   searchPlaceholder: 'Search properties, locations, projects and insights...',
   searchEmpty: 'No results found. Try another location, destination or keyword.',
   searchPopular: 'Popular searches',

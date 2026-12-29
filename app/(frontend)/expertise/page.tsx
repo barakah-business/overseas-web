@@ -26,7 +26,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 
 const TITLE = 'Our Expertise | Overseas Property & Business Consultants';
 const DESCRIPTION =
-  'Explore international property advisory from Overseas Property & Business Consultants — property advisory, acquisition and sales support, investment assessment and ownership coordination across Türkiye, the UAE, the United Kingdom and Greece.';
+  'Explore international property advisory from Overseas Property & Business Consultants — property advisory, acquisition and sales support, investment assessment and ownership coordination across Turkey, the UAE, the United Kingdom and Greece.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -64,7 +64,7 @@ function buildJsonLd(serviceTypes: string[]) {
         name: siteConfig.brand.fullName,
         url: siteConfig.seo.url,
       },
-      areaServed: ['Türkiye', 'United Arab Emirates', 'United Kingdom'],
+      areaServed: ['Turkey', 'United Arab Emirates', 'United Kingdom'],
       serviceType: serviceTypes,
     },
     {
@@ -91,7 +91,7 @@ function buildJsonLd(serviceTypes: string[]) {
 const segments = [
   {
     title: 'Buyers',
-    text: 'Individuals exploring selected property opportunities across Türkiye, the UAE, the United Kingdom and Greece.',
+    text: 'Individuals exploring selected property opportunities across Turkey, the UAE, the United Kingdom and Greece.',
   },
   {
     title: 'Investors',
@@ -156,7 +156,7 @@ export default async function ExpertisePage() {
           </h2>
           <p className="mt-5 max-w-2xl leading-relaxed text-ink-2">
             Overseas Property &amp; Business Consultants helps individuals, families, investors and
-            entrepreneurs explore selected property opportunities across Türkiye, the UAE, the United
+            entrepreneurs explore selected property opportunities across Turkey, the UAE, the United
             Kingdom and Greece.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">

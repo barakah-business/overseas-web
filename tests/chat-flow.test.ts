@@ -15,7 +15,7 @@ function check(name: string, cond: boolean, extra = '') {
 }
 
 const base = {
-  country: 'Türkiye', district: '', stage: 'Off-Plan' as const, areaRange: '',
+  country: 'Turkey', district: '', stage: 'Off-Plan' as const, areaRange: '',
   summary: '', images: ['', ''] as [string, string], lastVerifiedAt: null,
   sourceStatus: 'subject-to-confirmation' as const, isPlaceholder: false,
 };
@@ -25,7 +25,7 @@ const props: PropertyOpportunity[] = [
   { ...base, id: 'p3', slug: 'p3', title: 'Dubai C', marketId: 'uae', city: 'Dubai', country: 'UAE', propertyType: 'Luxury', unitMix: '3 bedroom residences' },
 ];
 const ctx: ChatContext = {
-  countries: [{ id: 'turkiye', label: 'Türkiye' }, { id: 'uae', label: 'UAE' }],
+  countries: [{ id: 'turkiye', label: 'Turkey' }, { id: 'uae', label: 'UAE' }],
   citiesByCountry: { turkiye: ['Antalya', 'Istanbul'], uae: ['Dubai'] },
 };
 
@@ -40,7 +40,7 @@ check('other country excluded', matchProperties(props, { countryId: 'uae', city:
 check('hot score', scoreLead({ timelineId: 'now', outcome: 'viewing', budgetId: '500k-1m', matchedPropertyIds: ['p1'] }, true).score === 'hot');
 check('cold score', scoreLead({}, false).score === 'cold');
 
-// Full happy path: consent → invest → Türkiye → Istanbul → Residential → budget → bedrooms → timeline → match → viewing
+// Full happy path: consent → invest → Turkey → Istanbul → Residential → budget → bedrooms → timeline → match → viewing
 let s = initialState({ name: 'Test User', phone: '+44 7000' });
 check('start messages include consent question', startMessages(s, ctx).some((m) => m.kind === 'buttons'));
 const answers: [string, string][] = [

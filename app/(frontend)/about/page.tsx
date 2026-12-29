@@ -6,12 +6,12 @@ import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "About Us | Overseas Property & Business Consultants",
   description:
-    "Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Türkiye, UAE, the UK and Greece.",
+    "Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Turkey, UAE, the UK and Greece.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Us | Overseas Property & Business Consultants",
     description:
-      "Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Türkiye, UAE, the UK and Greece.",
+      "Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Turkey, UAE, the UK and Greece.",
     url: "/about",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Us | Overseas Property & Business Consultants",
     description:
-      "Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Türkiye, UAE, the UK and Greece.",
+      "Learn about Overseas Property & Business Consultants, our international property advisory approach, values and destination network across Turkey, UAE, the UK and Greece.",
     images: [...DEFAULT_TWITTER_IMAGES],
   },
 };
@@ -53,7 +53,7 @@ const principles = [
 ];
 
 const markets = [
-  { title: "Türkiye", text: "Istanbul and selected coastal and urban destinations." },
+  { title: "Turkey", text: "Istanbul and selected coastal and urban destinations." },
   { title: "UAE", text: "Selected Emirates beyond Dubai, subject to partner coverage." },
   { title: "United Kingdom", text: "London and selected regional cities." },
   { title: "Greece", text: "Selected residential, luxury and commercial communities." },
@@ -88,7 +88,7 @@ export default function AboutPage() {
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
             Overseas Property &amp; Business Consultants helps individuals, families, investors and entrepreneurs explore selected property
-            opportunities across Türkiye, the UAE, the United Kingdom and Greece. We bring together destination knowledge, property information and
+            opportunities across Turkey, the UAE, the United Kingdom and Greece. We bring together destination knowledge, property information and
             professional relationships to help clients make better-informed decisions about overseas ownership.
           </p>
         </div>
@@ -138,7 +138,7 @@ export default function AboutPage() {
             An International Network Across <em className="italic text-brand-teal">Four Property Markets</em>
           </h2>
           <p className="mt-5 max-w-2xl leading-relaxed text-ink-2">
-            Our destination coverage includes Türkiye, Dubai, selected Emirates across the UAE and the United Kingdom. The availability of local
+            Our destination coverage includes Turkey, Dubai, selected Emirates across the UAE and the United Kingdom. The availability of local
             representation, property inventory and services varies by market and is confirmed at the time of enquiry.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">

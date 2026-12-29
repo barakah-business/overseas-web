@@ -43,7 +43,7 @@ export default function InquiryModal({ markets }: { markets: Market[] }) {
   const [consent, setConsent] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [country, setCountry] = useState<CountryCode>({ iso: 'GB', name: 'United Kingdom', dial: '+44' });
-  const [countryOfInterest, setCountryOfInterest] = useState('Türkiye');
+  const [countryOfInterest, setCountryOfInterest] = useState('Turkey');
   const [subject, setSubject] = useState(SUBJECTS[0]);
   const [projectName, setProjectName] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);

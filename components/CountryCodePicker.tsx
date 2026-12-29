@@ -57,7 +57,7 @@ const COUNTRIES: Array<[string, string, string]> = [
   ['SR', 'Suriname', '+597'], ['SE', 'Sweden', '+46'], ['CH', 'Switzerland', '+41'], ['SY', 'Syria', '+963'],
   ['TW', 'Taiwan', '+886'], ['TJ', 'Tajikistan', '+992'], ['TZ', 'Tanzania', '+255'], ['TH', 'Thailand', '+66'],
   ['TL', 'Timor-Leste', '+670'], ['TG', 'Togo', '+228'], ['TO', 'Tonga', '+676'], ['TT', 'Trinidad and Tobago', '+1-868'],
-  ['TN', 'Tunisia', '+216'], ['TR', 'Türkiye', '+90'], ['TM', 'Turkmenistan', '+993'], ['TC', 'Turks and Caicos', '+1-649'],
+  ['TN', 'Tunisia', '+216'], ['TR', 'Turkey', '+90'], ['TM', 'Turkmenistan', '+993'], ['TC', 'Turks and Caicos', '+1-649'],
   ['TV', 'Tuvalu', '+688'], ['UG', 'Uganda', '+256'], ['UA', 'Ukraine', '+380'], ['AE', 'UAE', '+971'],
   ['GB', 'United Kingdom', '+44'], ['US', 'United States', '+1'], ['UY', 'Uruguay', '+598'], ['UZ', 'Uzbekistan', '+998'],
   ['VU', 'Vanuatu', '+678'], ['VA', 'Vatican City', '+379'], ['VE', 'Venezuela', '+58'], ['VN', 'Vietnam', '+84'],

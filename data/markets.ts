@@ -31,19 +31,19 @@ const img = (id: string) =>
 export const markets: Market[] = [
   {
     id: 'turkiye',
-    label: 'Türkiye',
+    label: 'Turkey',
     slug: 'turkiye',
     cities: ['Istanbul', 'Antalya', 'Bodrum', 'Izmir/Urla', 'Ankara'],
     summary:
       'Explore city apartments, coastal residences, villas and selected commercial opportunities across Istanbul, Antalya, Bodrum and other inventory-backed locations.',
     heroImage: img('photo-1524231757912-21f4fe3a7200'),
-    panelEyebrow: 'Türkiye — City & Coastal Markets',
+    panelEyebrow: 'Turkey — City & Coastal Markets',
     panelCopy:
       'Explore Istanbul, Antalya, Bodrum, Izmir / Urla and other locations where current listings are available.',
-    ctaLabel: 'Explore Türkiye',
+    ctaLabel: 'Explore Turkey',
     lat: 41.0082,
     lng: 28.9784,
-    note: 'Türkiye — Istanbul, Antalya, Bodrum, Izmir / Urla and other inventory-backed locations.',
+    note: 'Turkey — Istanbul, Antalya, Bodrum, Izmir / Urla and other inventory-backed locations.',
   },
   {
     id: 'uae',
@@ -98,10 +98,10 @@ export const markets: Market[] = [
 ];
 
 /** Destination panel order (H05). Dubai is folded under UAE (city level), so
- * the tour/globe stops are United Kingdom, Türkiye, UAE, Greece. */
+ * the tour/globe stops are United Kingdom, Turkey, UAE, Greece. */
 export const tourMarkets: Market[] = [
   markets[2], // United Kingdom
-  markets[0], // Türkiye
+  markets[0], // Turkey
   markets[1], // UAE
   markets[3], // Greece
 ];

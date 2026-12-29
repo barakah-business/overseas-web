@@ -151,7 +151,7 @@ export default async function PartnershipsPage() {
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
             {positioning} We work with developers, project owners, brokers and referral partners across
-            Türkiye, Dubai, the UAE and the United Kingdom — agreeing scope and next steps in writing
+            Turkey, Dubai, the UAE and the United Kingdom — agreeing scope and next steps in writing
             before anything proceeds.
           </p>
         </div>

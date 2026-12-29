@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.seo.url),
   title: siteConfig.seo.title,
   description: siteConfig.seo.description,
-  keywords: ['property investment', 'Türkiye', 'Istanbul', 'Dubai', 'UAE', 'United Kingdom', 'London'],
+  keywords: ['property investment', 'Turkey', 'Istanbul', 'Dubai', 'UAE', 'United Kingdom', 'London'],
   icons: { icon: '/favicon.png' },
   alternates: {
     canonical: '/',
@@ -94,7 +94,7 @@ const jsonLd = {
       url: siteConfig.seo.url,
       description: siteConfig.brand.footerTagline,
       logo: siteConfig.logo.dark,
-      areaServed: ['Türkiye', 'United Arab Emirates', 'United Kingdom'],
+      areaServed: ['Turkey', 'United Arab Emirates', 'United Kingdom'],
     },
   ],
 };

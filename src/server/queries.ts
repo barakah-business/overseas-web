@@ -302,7 +302,7 @@ export async function getMarket(slug: string): Promise<Market | null> {
   return markets.find((m) => m.slug === slug || m.id === slug) ?? null;
 }
 
-/** H05 panel order (UK, Türkiye, UAE, Greece) derived from slugs. Dubai is folded under UAE. */
+/** H05 panel order (UK, Turkey, UAE, Greece) derived from slugs. Dubai is folded under UAE. */
 export async function getTourMarkets(): Promise<Market[]> {
   const order = ['united-kingdom', 'turkiye', 'uae', 'greece'];
   const markets = await getMarkets();
@@ -485,7 +485,7 @@ export async function getSearchIndex(): Promise<SearchEntry[]> {
   const [markets, properties, news] = await Promise.all([getMarkets(), getProperties(), getNews()]);
   const PAGES: Array<Omit<SearchEntry, 'id'>> = [
     { kind: 'Page', title: 'Featured Property Opportunities', subtitle: 'Selected for your consideration', href: '/properties' },
-    { kind: 'Page', title: 'Destinations', subtitle: 'Türkiye · UAE · United Kingdom · Greece', href: '/destinations' },
+    { kind: 'Page', title: 'Destinations', subtitle: 'Turkey · UAE · United Kingdom · Greece', href: '/destinations' },
     { kind: 'Page', title: 'About Us', subtitle: 'International Property & Business Advisory', href: '/about' },
     { kind: 'Page', title: 'Our Expertise', subtitle: 'How we help buyers across borders', href: '/expertise' },
     { kind: 'Page', title: 'Partnerships', subtitle: 'Become a Partner', href: '/partnerships' },

@@ -17,7 +17,7 @@ export const servicePrinciples = [
   },
   {
     title: 'Partner coverage by market',
-    text: 'Coverage across Türkiye, the UAE, the United Kingdom and Greece, with local representatives who check details in-market.',
+    text: 'Coverage across Turkey, the UAE, the United Kingdom and Greece, with local representatives who check details in-market.',
   },
   {
     title: 'Clear next steps, in writing',

@@ -13,7 +13,7 @@ const bg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${H}" fill="url(#g)"/>
   <rect y="${H - 10}" width="${W}" height="10" fill="url(#bar)"/>
   <text x="${W / 2}" y="478" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="8" fill="#7FD1AE">INTERNATIONAL PROPERTY &amp; BUSINESS ADVISORY</text>
-  <text x="${W / 2}" y="528" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#F5F2EC" opacity="0.85">Türkiye · UAE · United Kingdom · Greece</text>
+  <text x="${W / 2}" y="528" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#F5F2EC" opacity="0.85">Turkey · UAE · United Kingdom · Greece</text>
 </svg>`;
 const logoW = 680;
 const logo = await sharp('public/logo-light.png').resize({ width: logoW }).png().toBuffer();
