@@ -120,6 +120,19 @@ export const siteConfig = {
     socials: [] as { label: string; href: string }[],
   },
 
+  /**
+   * Sister site — Indo-Turkish Consultants (India–Türkiye Desk).
+   * Single source for every cross-link to that site; change URLs here only.
+   * All links using these open in a new tab (target="_blank" rel="noopener").
+   */
+  crossLinks: {
+    indoTurkish: {
+      label: 'India–Türkiye Desk',
+      homeUrl: 'https://indo-turkey.onrender.com/',
+      businessSetupUrl: 'https://indo-turkey.onrender.com/services/business-setup/',
+    },
+  },
+
   locales: [
     { code: 'en', label: 'English', dir: 'ltr' as const },
     { code: 'ar', label: 'العربية', dir: 'rtl' as const },

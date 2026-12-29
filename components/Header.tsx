@@ -92,8 +92,20 @@ export default function Header({
       <header className={cn("ax-header", scrolled && "is-solid")}>
         {/* Utility bar — exact supplied copy; no contact details supplied yet */}
         <div className={cn("ax-utility", scrolled && "is-collapsed")} aria-hidden={scrolled}>
-          <div className="ax-container flex h-[2.4rem] items-center">
-            <p className="truncate">{siteConfig.brand.utilityBarText}</p>
+          <div className="ax-container flex h-[2.4rem] items-center justify-between gap-4">
+            <p className="min-w-0 truncate">{siteConfig.brand.utilityBarText}</p>
+            {/* Sister-site link — utility bar is always dark (--night), in both
+                header states; #7FD1AE is the existing accent-on-night colour.
+                Hidden below 1024px with the strip (see MobileDrawer). */}
+            <a
+              href={siteConfig.crossLinks.indoTurkish.homeUrl}
+              target="_blank"
+              rel="noopener"
+              tabIndex={scrolled ? -1 : undefined}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[#7FD1AE] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1AE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F2A]"
+            >
+              {siteConfig.crossLinks.indoTurkish.label} <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
 

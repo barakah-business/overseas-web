@@ -307,6 +307,22 @@ export default async function DestinationDetailPage({
           {/* 7) CTA band */}
           <section className="bg-night px-6 py-20 text-paper md:py-28" aria-labelledby="cta-title">
             <div className="ax-container">
+              {/* Sister-site cross-link — Türkiye page only, despite the shared template */}
+              {market.slug === 'turkiye' ? (
+                <div className="mb-10 flex max-w-full flex-col items-start gap-4">
+                  <p className="max-w-2xl font-display text-[21px] font-light leading-snug text-paper/90">
+                    Planning more than a property purchase in Türkiye?
+                  </p>
+                  <a
+                    href={siteConfig.crossLinks.indoTurkish.businessSetupUrl}
+                    target="_blank"
+                    rel="noopener"
+                    className="ax-btn max-w-full border border-white/35 bg-transparent text-white hover:border-[#7FD1AE] hover:text-[#7FD1AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FD1AE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F2A]"
+                  >
+                    Set Up a Business in Türkiye <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              ) : null}
               <h2
                 id="cta-title"
                 className="ax-h2 max-w-3xl font-display font-light leading-[1.1] tracking-[-0.01em]"

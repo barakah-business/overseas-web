@@ -108,6 +108,20 @@ export default function Footer({ markets }: { markets: Market[] }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={siteConfig.crossLinks.indoTurkish.homeUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="ax-footer-link ax-hit-area group inline-flex min-h-[28px] max-w-full items-center gap-2.5 py-1 text-sm text-paper/70"
+                >
+                  <AccentLine />{' '}
+                  <span className="min-w-0">
+                    <span className="link-line">{siteConfig.crossLinks.indoTurkish.label}</span>{' '}
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </li>
             </ul>
           </nav>
 
